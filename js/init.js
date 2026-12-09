@@ -211,11 +211,19 @@ function getCallToAction() {
 }
 
 /* ---------- Galleries ---------- */
+/* Originals stay in content/gallery; the site serves lighter copies from
+   content/web/gallery (full size for the lightbox, thumb/ for the grid). */
+function webImage(folder, file, thumb) {
+  var name = file.replace(/\.[a-z]+$/i, ".jpg");
+  return encodeURI(`./content/web/gallery/${folder}/${thumb ? "thumb/" : ""}${name}`);
+}
+
 function galleryItem(folder, file, n, total, group, caption) {
-  var src = encodeURI(`./content/gallery/${folder}/${file}`);
+  var full = webImage(folder, file, false);
+  var src = webImage(folder, file, true);
   return `
     <figure class="gal-item" data-fade data-delay="${((n - 1) % 3) * 0.08}">
-      <a href="${src}" class="gal-link" data-lightbox="${group}" data-caption="${caption} · ${n} of ${total}" aria-label="Open ${caption} photo ${n} of ${total}">
+      <a href="${full}" class="gal-link" data-lightbox="${group}" data-caption="${caption} · ${n} of ${total}" aria-label="Open ${caption} photo ${n} of ${total}">
         <img src="${src}" alt="${caption} photo ${n} by Omkara Transport" loading="lazy" decoding="async" />
       </a>
     </figure>`;
@@ -266,10 +274,11 @@ function renderHomeScreenGallery() {
 
   var gallery = randoms
     .map(function (n, i) {
-      var src = encodeURI(`./content/gallery/ODC/ODC (${n}).jpeg`);
+      var full = webImage("ODC", `ODC (${n}).jpeg`, false);
+      var src = webImage("ODC", `ODC (${n}).jpeg`, true);
       return `
       <figure class="hg-item hg-${i + 1}">
-        <a href="${src}" class="hg-frame" data-reveal data-lightbox="home" data-caption="Over Dimension Consignment" aria-label="Open gallery photo ${i + 1}">
+        <a href="${full}" class="hg-frame" data-reveal data-lightbox="home" data-caption="Over Dimension Consignment" aria-label="Open gallery photo ${i + 1}">
           <img src="${src}" alt="Over dimension consignment moved by Omkara Transport" data-zoom loading="lazy" decoding="async" />
         </a>
       </figure>`;
