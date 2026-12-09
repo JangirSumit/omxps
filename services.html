@@ -2,67 +2,58 @@
 <html lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Omkara - Our Services</title>
+    <meta
+      name="description"
+      content="Transportation, supply chain management, parcel service, heavy lift, over dimensional consignments and project handling from Omkara Transport Pvt. Ltd., Delhi."
+    />
+    <meta name="theme-color" content="#0A0A0D" />
 
     <!-- CSS  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="css/materialize.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
-    <link
-      href="css/style.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
+    <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
-  <body>
-    <nav class="page-nav-bar white" role="navigation"></nav>
-    <div class="section no-pad-bot" id="index-banner">
-      <div class="container">
-        <div>
-          <h4 class="center-align teal-text">Our Services</h4>
+  <body data-page="services">
+    <div class="page-nav-bar"></div>
+
+    <main id="main">
+      <section class="page-hero" id="index-banner" data-label="Our Services">
+        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/banner2.jpg" alt="" width="2000" height="1332" /></div>
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Our Services</span></nav>
+          <h1>
+            <span class="disp" data-split>Our Services</span>
+            <span class="serif" data-split data-delay="0.2">from the loading bay to delivery.</span>
+          </h1>
         </div>
-      </div>
-    </div>
-    <br /><br />
-    <div class="" id="index-banner">
-      <div class="parallax-container">
-        <div class="parallax"><img src="./content/banner2.jpg" /></div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="section">
-        <!--   Icon Section   -->
-        <div class="row">
-          <div class="col s12 m6">
-            <div class="icon-block">
-              <p class="light">
-                <img
-                  src="./content/factory.png"
-                  alt=""
-                  srcset=""
-                  class="responsive-img"
-                />
-              </p>
-            </div>
-          </div>
+      </section>
 
-          <div class="col s12 m6">
-            <div class="icon-block">
-              <h5 class="center">Transportation Service</h5>
+      <section class="ribbon compact" aria-hidden="true">
+        <div class="rb-row r1 disp" data-marquee="0,-30">
+          <span><em>Parcel Service</em><i>✦</i><em>Transportation Service</em><i>✦</i><em>Supply Chain Management</em><i>✦</i></span
+          ><span><em>Parcel Service</em><i>✦</i><em>Transportation Service</em><i>✦</i><em>Supply Chain Management</em><i>✦</i></span>
+        </div>
+        <div class="rb-row r2 disp" data-marquee="-32,-6">
+          <span><em class="f">Heavy Lift</em><i>✦</i><em class="f">Over Dimensional Consignments</em><i>✦</i><em class="f">Project Handling</em><i>✦</i></span
+          ><span><em class="f">Heavy Lift</em><i>✦</i><em class="f">Over Dimensional Consignments</em><i>✦</i><em class="f">Project Handling</em><i>✦</i></span>
+        </div>
+      </section>
 
-              <div class="light flow-text">
+      <!-- Services: pinned cinematic sequence on desktop, stacked on smaller screens -->
+      <section class="svc-seq" data-seq style="--n: 3" data-label="Services" aria-label="Our services">
+        <div class="svc-stage">
+          <article class="svc-item" data-seq-item id="transportation">
+            <div class="svc-img" data-scene="ftl"></div>
+            <div class="svc-copy">
+              <p class="svc-num">01 / 03</p>
+              <h2 class="disp svc-name">Transportation Service</h2>
+              <p class="svc-d">
                 Omkara Transport is one of the largest transporter of truckload
                 freight between the nine States of India. With offices
                 throughout north, south, western India, Omkara Transport is
@@ -78,22 +69,20 @@
                 comprehensive transportation and logistics services that bring
                 together thousands of suppliers, plants and customers every day
                 throughout India.
-              </div>
+              </p>
+              <a class="link-arrow" href="contact.html?service=Transportation%20Service#enquiry"
+                >Enquire about transportation
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+              ></a>
             </div>
-          </div>
-        </div>
-      </div>
-      <br /><br />
-    </div>
+          </article>
 
-    <div class="container">
-      <div class="section">
-        <!--   Icon Section   -->
-        <div class="row">
-          <div class="col s12 m6">
-            <div class="icon-block">
-              <h5 class="center">Supply Chain Management Service</h5>
-              <div class="light flow-text">
+          <article class="svc-item" data-seq-item id="supply-chain">
+            <div class="svc-img" data-scene="ctr"></div>
+            <div class="svc-copy">
+              <p class="svc-num">02 / 03</p>
+              <h2 class="disp svc-name">Supply Chain Management Service</h2>
+              <p class="svc-d">
                 When the demands of your supply chain require a depth of
                 knowledge and a level of customization beyond our standard
                 Transportation services, Omkara Transport's Logistics Management
@@ -101,95 +90,111 @@
                 care necessary to gain a comprehensive understanding of your
                 overall warehousing and distribution needs. We never stop
                 advising, optimizing, and searching for new efficiencies, even
-                after putting your solution in motion. . The accountability,
+                after putting your solution in motion. The accountability,
                 competence and ease that come with having Omkara Transport as
                 your single, dedicated logistics partner allow you to focus on
                 your main business priorities.
-              </div>
-            </div>
-          </div>
-          <div class="col s12 m6">
-            <div class="icon-block">
-              <p class="light">
-                <img
-                  src="./content/supply-chain.png"
-                  alt=""
-                  srcset=""
-                  class="responsive-img"
-                />
               </p>
+              <a class="link-arrow" href="contact.html?service=Supply%20Chain%20Management%20Service#enquiry"
+                >Enquire about supply chain
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+              ></a>
             </div>
-          </div>
-        </div>
-      </div>
-      <br /><br />
-    </div>
+          </article>
 
-    <div class="container">
-      <div class="section">
-        <!--   Icon Section   -->
-        <div class="row">
-          <div class="col s12 m6">
-            <div class="icon-block">
-              <p class="light">
-                <img
-                  src="./content/other-services.png"
-                  alt=""
-                  srcset=""
-                  class="responsive-img"
-                />
-              </p>
-            </div>
-          </div>
-          <div class="col s12 m6">
-            <div class="icon-block">
-              <h5 class="center">Other Services</h5>
-              <div class="light flow-text">
-                Prominent & Leading Service Provider from Delhi, we offer Parcel
+          <article class="svc-item" data-seq-item id="other-services">
+            <div class="svc-img" data-scene="odc"></div>
+            <div class="svc-copy">
+              <p class="svc-num">03 / 03</p>
+              <h2 class="disp svc-name">Other Services</h2>
+              <p class="svc-d">
+                Prominent &amp; Leading Service Provider from Delhi, we offer Parcel
                 Service, Transportation Service, Supply Chain Management
                 Service, Heavy Lift, over dimensional Consignments and Project
                 Handling.
-              </div>
+              </p>
+              <ul class="svc-tags" aria-label="Services offered">
+                <li>Parcel Service</li>
+                <li>Transportation Service</li>
+                <li>Supply Chain Management Service</li>
+                <li>Heavy Lift</li>
+                <li>Over Dimensional Consignments</li>
+                <li>Project Handling</li>
+              </ul>
+              <a class="link-arrow" href="contact.html#enquiry"
+                >Enquire about a consignment
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </article>
+
+          <ol class="svc-idx" aria-label="Jump to a service">
+            <li><button type="button" data-seq-go><span class="bar"><i></i></span>Transportation</button></li>
+            <li><button type="button" data-seq-go><span class="bar"><i></i></span>Supply Chain</button></li>
+            <li><button type="button" data-seq-go><span class="bar"><i></i></span>Other Services</button></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Area of Services -->
+      <section class="sec sec-paper" data-label="Area of Services">
+        <svg class="curve" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path data-curve d="M0 140 C 360 0 1080 0 1440 140 Z" /></svg>
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker" data-fade>Scheduled lanes</p>
+            <h2 class="h-lg stack"><span class="disp" data-split>Area of Services</span></h2>
+          </div>
+
+          <div class="route">
+            <div class="route-col from" data-fade>
+              <h3>Starting Location</h3>
+              <ul>
+                <li>BHIWANDI</li>
+                <li>VAPI</li>
+              </ul>
+            </div>
+            <div class="route-lane" aria-hidden="true">
+              <svg class="route-truck" viewBox="0 0 70 38">
+                <rect x="1" y="4" width="43" height="24" rx="2" fill="#fff" stroke="#111114" stroke-width="1.5" />
+                <rect x="1" y="22" width="43" height="3" fill="#E10A0A" />
+                <path d="M46 28V12q0-3 3-3h8q2 0 3 2l6 9q1 1 1 3v5z" fill="#E10A0A" />
+                <path d="M52 12h5l4 7h-9z" fill="#1B232F" />
+                <circle cx="12" cy="31" r="5" fill="#111114" />
+                <circle cx="56" cy="31" r="5" fill="#111114" />
+              </svg>
+            </div>
+            <div class="route-col to" data-fade data-delay="0.15">
+              <h3>Destination</h3>
+              <ul>
+                <li>GURGAON</li>
+                <li>FARIDABAD</li>
+                <li>CHANDIGARH</li>
+              </ul>
             </div>
           </div>
-        </div>
-      </div>
-      <br /><br />
-    </div>
 
-    <div class="container">
-      <h5 class="center-align teal-text">Area of Services</h5>
-      <br /><br />
-      <div class="row">
-        <div class="col s12 m4 center-align">
-          <b>Starting Location</b><br />
-          <ul>
-            <li>BHIWANDI</li>
-            <li>VAPI</li>
-          </ul>
+          <div class="rate" data-fade>
+            <div>
+              <p class="rate-k">Service Charges</p>
+              <p class="rate-v"><span class="disp">5.00</span><span class="serif">Rs per k.g.</span></p>
+            </div>
+            <a class="btn btn-red mag" href="contact.html#enquiry"
+              ><span>Get a quote</span
+              ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+            ></a>
+          </div>
         </div>
-        <div class="col s12 m4 center-align">
-          <b>Destination</b><br />
-          <ul>
-            <li>GURGOAN</li>
-            <li>FARIDABAD</li>
-            <li>CHANDIGARH</li>
-          </ul>
-        </div>
-        <div class="col s12 m4 center-align">
-          <b>Service Charges</b><br />
-          <ul>
-            <ll>5.00 Rs per k.g.</ll>
-          </ul>
-        </div>
-      </div>
-    </div>
+      </section>
 
-    <footer class="page-footer teal darken-1"></footer>
+      <div class="page-cta"></div>
+    </main>
+
+    <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
     <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-    <script src="js/materialize.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
   </body>
 </html>

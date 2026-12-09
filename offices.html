@@ -2,358 +2,192 @@
 <html lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Omkara - Our Offices</title>
+    <meta
+      name="description"
+      content="Omkara Transport head office in Delhi and branch offices in Mumbai, Gurgaon, Faridabad, Chandigarh, Gujarat, Rajasthan, Uttarakhand, Bangalore, Chennai, Hyderabad and more."
+    />
+    <meta name="theme-color" content="#0A0A0D" />
 
     <!-- CSS  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="css/materialize.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
-    <link
-      href="css/style.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
+    <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
-  <body>
-    <nav class="page-nav-bar white" role="navigation"></nav>
-    <div class="section no-pad-bot" id="index-banner">
-      <div class="container">
-        <div>
-          <h4 class="center-align teal-text">Our Offices</h4>
+  <body data-page="offices">
+    <div class="page-nav-bar"></div>
+
+    <main id="main">
+      <section class="page-hero" id="index-banner" data-label="Our Offices">
+        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/banner2.jpg" alt="" width="2000" height="1332" /></div>
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Our Offices</span></nav>
+          <h1>
+            <span class="disp" data-split>Our Offices</span>
+            <span class="serif" data-split data-delay="0.2">across the cities and ports of India.</span>
+          </h1>
         </div>
-      </div>
-    </div>
-    <br /><br />
-    <div class="" id="index-banner">
-      <div class="parallax-container">
-        <div class="parallax"><img src="./content/banner2.jpg" /></div>
-      </div>
-    </div>
-    <br/><br/>
-    <div class="container">
-      <div class="row">
-          <div class="col s12 m4"></div>
-        <div class="col s12 m4">
-          <div class="card blue-grey darken-1">
-            <div class="card-content white-text">
-              <span class="card-title">Headquater</span>
-              <p>
-                <b>Omkara Transport P Ltd</b><br/>
-                The Professional Carriers with Personal Care<br/>
-              <address>Head Office:-660,Sanjay Enclave<br />
-                Opp.G.T.K.Depot.G.T.Karnal Road, Delhi-33<br/>
-                Ph. +91-9350154841, +91-9311310041, +91-7678698709 <br/>
-                Website: <a href="#" target="_blank">www.omkaratransport.com</a><br/>
-                Email: <a href="mailTo:accounts@omkaratransport.com">accounts@omkaratransport.com</a></address>
+      </section>
+
+      <!-- Headquarters -->
+      <section class="sec sec-paper" data-label="Headquarters">
+        <svg class="curve" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path data-curve d="M0 140 C 360 0 1080 0 1440 140 Z" /></svg>
+        <div class="wrap hq">
+          <div>
+            <p class="kicker" data-fade>Head Office · Delhi</p>
+            <h2 class="h-xl stack">
+              <span class="disp" data-split>One head office.</span>
+              <span class="serif accent" data-split data-delay="0.15">22 branches.</span>
+            </h2>
+          </div>
+          <div class="hq-card" data-office-hq data-lon="77.16" data-lat="28.73" data-fade>
+            <p class="kicker">Headquarters</p>
+            <h3 class="disp">Omkara Transport P Ltd</h3>
+            <p class="serif">The Professional Carriers with Personal Care</p>
+            <address>Head Office:-660, Sanjay Enclave<br />Opp. G.T.K. Depot, G.T. Karnal Road, Delhi-33</address>
+            <dl class="hq-lines">
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+91-9350154841">+91-9350154841</a>, <a href="tel:+91-9311310041">+91-9311310041</a>, <a href="tel:+91-7678698709">+91-7678698709</a></dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href="https://www.omkaratransport.com/" target="_blank" rel="noopener">www.omkaratransport.com</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:accounts@omkaratransport.com">accounts@omkaratransport.com</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Branch network -->
+      <section class="sec sec-night" data-label="Branch network">
+        <div class="wrap net">
+          <div class="net-map" data-scene="india-map" data-draw></div>
+
+          <div>
+            <div class="sec-head">
+              <p class="kicker" data-fade>Branch offices</p>
+              <h2 class="h-lg stack">
+                <span class="disp" data-split>Across India,</span>
+                <span class="serif accent" data-split data-delay="0.15">branch to branch.</span>
+              </h2>
+              <p class="lead net-lead" data-fade>
+                Point at a branch to see it on the map.
               </p>
             </div>
+
+            <div class="office-grid">
+              <article class="office" id="office-mumbai" data-office data-name="Mumbai" data-lon="72.84" data-lat="18.96" data-pin-label="-12,5,end">
+                <h3 class="disp">Mumbai</h3>
+                <p>105, Sterling Chamber, Pune Street,<br />MUMBAI- 400009<span class="who">Contact Person: ASHOK</span>Ph- 022-41228651,40028641 F-022-23748845,9321697083</p>
+              </article>
+              <article class="office" id="office-gurgaon" data-office data-name="Gurgaon" data-lon="77.03" data-lat="28.46" data-pin-label="-12,14,end">
+                <h3 class="disp">Gurgaon</h3>
+                <p>Naharpur Road, Near Anaj Mandi Chowk,<br />Gurgaon-122001 (H.R.)<span class="who">Contact Person: GAURI SHANKAR JANGID</span>Ph- 9312403872, 9350584403</p>
+              </article>
+              <article class="office" id="office-faridabad" data-office data-name="Faridabad" data-lon="77.31" data-lat="28.41">
+                <h3 class="disp">Faridabad</h3>
+                <p>17/6, Mathura Road, Sarpanch Colony,<br />Faridabad -121001 (H.R.)<span class="who">Contact Person: SATVEER SINGH</span>Ph- 9588045418,9610650005</p>
+              </article>
+              <article class="office" id="office-chandigarh" data-office data-name="Chandigarh" data-lon="76.8" data-lat="30.71" data-pin-label="-12,5,end">
+                <h3 class="disp">Chandigarh</h3>
+                <p>Plot No.5, Secor-26, Transport Area,<br />Chandigarh-160026<span class="who">Contact Person: SANTOSH</span>Ph- 9356606683, 01724606683</p>
+              </article>
+              <article class="office" id="office-gandhidham" data-office data-name="Gandhidham" data-lon="70.13" data-lat="23.08" data-pin-label="0,-12,middle">
+                <h3 class="disp">Gandhidham</h3>
+                <p>FLAT NO.-105, Vrindavan complex, Near B.M.C.B., SEC.-9A, PLOT NO.20<br />Gandhidham- KUTCH-370201<span class="who">Contact Person: KISHAN SINGH</span>Ph- 9924874841, 9377154841</p>
+              </article>
+              <article class="office" id="office-pant-nagar" data-office data-name="Pant Nagar" data-lon="79.4" data-lat="28.98">
+                <h3 class="disp">Pant Nagar</h3>
+                <p>MIG-495, Awas Vikas, opp.Himshikher property<br />Rudrapur, Udhamsingh Nagar-263153 (U.K.)<span class="who">Contact Person: Trilok Singh</span>Ph- 9358865110, 9634153841, 05944-240025</p>
+              </article>
+              <article class="office" id="office-vapi" data-office data-name="Vapi" data-lon="72.91" data-lat="20.37" data-pin-label="-12,5,end">
+                <h3 class="disp">Vapi</h3>
+                <p>165/98, GIDC Vapi Opp. Way to Dadra Paper Mill, VAPI - 396195 (GUJRAT)<span class="who">Contact Person: RAMESH</span>Ph- 9377926191</p>
+              </article>
+              <article class="office" id="office-pune" data-office data-name="Pune" data-lon="73.77" data-lat="18.65" data-pin-label="10,16,start">
+                <h3 class="disp">Pune</h3>
+                <p>7A, Vineet Residency, Sec-24, Plot N.90, Pradhi Karan<br />Nigdi, Pune-410044,<span class="who">Contact Person: SUBHASH</span>Ph- 09371014573,9326653781,82</p>
+              </article>
+              <article class="office" id="office-bhiwandi" data-office data-name="Bhiwandi" data-lon="73.06" data-lat="19.3" data-pin-label="10,-6,start">
+                <h3 class="disp">Bhiwandi</h3>
+                <p>BGTA Compound, Anjur Phata, Bhiwandi<span class="who">Contact Person: NARESH</span>Ph- 02522-271993,9320253841</p>
+              </article>
+              <article class="office" id="office-delhi" data-office data-name="Delhi" data-lon="77.12" data-lat="28.76" data-pin-label="-12,-6,end">
+                <h3 class="disp">Delhi</h3>
+                <p>AG-468, Sanjay gandhi transport nagar<br />DELHI 110042,<br />Ph- 9311610041</p>
+              </article>
+              <article class="office" id="office-ankleshwar" data-office data-name="Ankleshwar" data-lon="73.0" data-lat="21.63" data-pin-label="-12,5,end">
+                <h3 class="disp">Ankleshwar</h3>
+                <p>Plot No.432, Asian Paint Chowkdi,<br />Near New Deep Chemicals, GIDC<br />Ankleshwar- 393002,<span class="who">Contact Person: KAILASH JANGID</span>Ph- 02646-321797, 220276, 09426740247 , 09376011451</p>
+              </article>
+              <article class="office" id="office-ahmedabad" data-office data-name="Ahmedabad" data-lon="72.6" data-lat="22.99" data-pin-label="-12,5,end">
+                <h3 class="disp">Ahmedabad</h3>
+                <p>603, P.B.Paekh Tower<br />opp.Vanjay Bhawan,Kakankria, Ahmedabad-22<span class="who">Contact Person: Ramesh Sharma</span>Ph- 09426328041, 09228801900, 079-25466923</p>
+              </article>
+              <article class="office" id="office-baroda" data-office data-name="Baroda" data-lon="73.21" data-lat="22.31">
+                <h3 class="disp">Baroda</h3>
+                <p>46 Dhanlyxmi Complex,Harmi Road,<br />Baroda [GUJ]<span class="who">Contact Person: Dr.D.V.Sharma</span>Ph- 09824569824,0265-2481131 9377281139</p>
+              </article>
+              <article class="office" id="office-jaipur" data-office data-name="Jaipur" data-lon="75.79" data-lat="26.97">
+                <h3 class="disp">Jaipur</h3>
+                <p>B-237 E, VKIA ROAD NO. 5, NEAR MANGALA SARIYA,<br />JAIPUR - 302013<span class="who">Contact Person: Shriram Jangid</span>ph- +918503009241</p>
+              </article>
+              <article class="office" id="office-bangalore" data-office data-name="Bangalore" data-lon="77.51" data-lat="13.05" data-pin-label="-12,5,end">
+                <h3 class="disp">Bangalore</h3>
+                <p>No.124,Kudregere main road Madanayakanahalli<br />Madavara post.near Harish Compound, Bangalore-23<span class="who">Contact Person: Satyabir Sharma</span>Ph- 09342743841,09379480136, 080-32432422</p>
+              </article>
+              <article class="office" id="office-sikar" data-office data-name="Sikar" data-lon="75.14" data-lat="27.61" data-pin-label="-12,5,end">
+                <h3 class="disp">Sikar</h3>
+                <p>Opp.Despencery no.2, Devipura Road,<br />Sikar [RAJ]<span class="who">Contact Person: Prithviraj Jangid</span>Ph- 09352310041</p>
+              </article>
+              <article class="office" id="office-haridwar" data-office data-name="Haridwar" data-lon="78.05" data-lat="29.95">
+                <h3 class="disp">Haridwar</h3>
+                <p>Bariar No.06 , Bhadrabad,<br />Haridwar [Uttrakhand]<br />Ph- 09634153841</p>
+              </article>
+              <article class="office" id="office-jharkhand" data-office data-name="Jharkhand" data-lon="86.2" data-lat="22.8">
+                <h3 class="disp">Jharkhand</h3>
+                <p>Room no.16, Transport nagar, Dimna Chowk, Mngo Jamsedpur-831018 [Jharkhand]<span class="who">Contact Person: Shivkumar Agrawal</span>Ph- 09204783995,09334643995,08407000105</p>
+              </article>
+              <article class="office" id="office-bhiwadi" data-office data-name="Bhiwadi" data-lon="76.86" data-lat="28.21" data-pin-label="-12,12,end">
+                <h3 class="disp">Bhiwadi</h3>
+                <p>Shree Ganesh Complex, 1st floor, Office No.2<br />Near MLP High School, Maheshwari,<br />Distt. Rewari(R.J)<span class="who">Contact Person: Vijay Vashist</span>Ph- 9813384646</p>
+              </article>
+              <article class="office" id="office-baddi" data-office data-name="Baddi" data-lon="76.79" data-lat="30.96">
+                <h3 class="disp">Baddi</h3>
+                <p>Near Sangam Hotel,<br />Sai Road,<br />Baddi(H.P)<br />Ph- 9882236683</p>
+              </article>
+              <article class="office" id="office-chennai" data-office data-name="Chennai" data-lon="80.27" data-lat="13.08">
+                <h3 class="disp">Chennai</h3>
+                <p>Rajesh Sharma: 9361571421, 9367627197</p>
+              </article>
+              <article class="office" id="office-hyderabad" data-office data-name="Hyderabad" data-lon="78.47" data-lat="17.38">
+                <h3 class="disp">Hyderabad</h3>
+                <p>Contact Number: 9396272128</p>
+              </article>
+            </div>
           </div>
         </div>
-        <div class="col s12 m4"></div>
-      </div>
-    </div>
+      </section>
 
-    <div class="container">
-        
-        <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                  <span class="card-title">Mumbai</span>
-                  <p>105, Sterling Chamber, Pune Street,<br />
-                    MUMBAI- 400009<br />
-                    Contact Person: ASHOK<br />
-                    Ph- 022-41228651,40028641 F-022-23748845,9321697083
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Gurgaon</span>
-                    <p>Naharpur Road, Near Anaj Mandi Chowk,<br />
-                        Gurgaon-122001  (H.R.)<br />
-                        Contact Person: GAURI SHANKAR JANGID<br />
-                        Ph- 9312403872, 9350584403                        
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Faridabad</span>
-                    <p>17/6, Mathura Road, Sarpanch Colony,<br />
-                        Faridabad -121001  (H.R.)<br />
-                        Contact Person: SATVEER SINGH<br />
-                        Ph- 9588045418,9610650005                        
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Chandigarh</span>
-                    <p>Plot No.5, Secor-26, Transport Area,<br /> 
-                        Chandigarh-160026 <br />
-                        Contact Person: SANTOSH<br />
-                        Ph- 9356606683,  01724606683
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Gandhidham</span>
-                    <p>FLAT NO.-105, Vrindavan complex, Near B.M.C.B., SEC.-9A, PLOT NO.20 <br />
-                        Gandhidham- KUTCH-370201 <br />
-                        Contact Person: KISHAN SINGH <br />
-                        Ph- 9924874841, 9377154841                                              
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Pant Nagar</span>
-                    <p>MIG-495, Awas Vikas, opp.Himshikher property <br />
-                        Rudrapur, Udhamsingh Nagar-263153  (U.K.) <br />
-                        Contact Person: Trilok Singh <br />
-                        Ph- 9358865110, 9634153841, 05944-240025                        
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Vapi</span>
-                    <p>165/98, GIDC Vapi Opp. Way to Dadra Paper Mill,
-                        VAPI - 396195 (GUJRAT) <br>
-                        Contact Person: RAMESH <br />
-                        Ph- 9377926191                                              
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Pune</span>
-                    <p>7A, Vineet Residency, Sec-24, Plot N.90, Pradhi Karan <br />
-                        Nigdi, Pune-410044, <br> 
-                        Contact Person: SUBHASH <br />
-                        Ph- 09371014573,9326653781,82                                               
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Bhiwandi</span>
-                    <p>BGTA Compound, Anjur Phata, Bhiwandi <br />
-                        Contact Person: NARESH <br />
-                        Ph- 02522-271993,9320253841                                                                    
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Delhi</span>
-                    <p>AG-468, Sanjay gandhi transport nagar <br />
-                        DELHI 110042, <br />
-                        Ph- 9311610041                                                                      
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Ankleshwar</span>
-                    <p>Plot No.432, Asian Paint Chowkdi, <br />
-                        Near New Deep Chemicals, GIDC <br />
-                        Ankleshwar- 393002, <br /> 
-                        Contact Person: KAILASH JANGID <br />
-                        Ph- 02646-321797, 220276, 09426740247 , 09376011451                                                                                          
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Ahmedabad</span>
-                    <p>603, P.B.Paekh Tower <br />
-                        opp.Vanjay Bhawan,Kakankria, Ahmedabad-22 <br />
-                        Contact Person: Ramesh Sharma <br />
-                        Ph- 09426328041, 09228801900, 079-25466923                                                                                            
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Baroda</span>
-                    <p>46 Dhanlyxmi Complex,Harmi Road, <br /> 
-                        Baroda [GUJ] <br />
-                        Contact Person: Dr.D.V.Sharma <br />
-                        Ph- 09824569824,0265-2481131
-                        9377281139                                                                                                                 
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Jaipur</span>
-                    <p>B-237 E, VKIA ROAD NO. 5, NEAR MANGALA SARIYA, <br />
-                        JAIPUR - 302013 <br />
-                        Contact Person: Shriram Jangid <br />
-                        ph- +918503009241                                                                                                                  
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Bangalore</span>
-                    <p>No.124,Kudregere main road Madanayakanahalli <br />
-                        Madavara post.near Harish Compound, Bangalore-23 <br />
-                        Contact Person: Satyabir Sharma <br />
-                        Ph- 09342743841,09379480136, 080-32432422                                                                                                                                      
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Sikar</span>
-                    <p>Opp.Despencery no.2, Devipura Road, <br />
-                        Sikar [RAJ] <br />
-                        Contact Person: Prithviraj Jangid <br />
-                        Ph- 09352310041                                                                                                                                        
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Haridwar</span>
-                    <p>Bariar No.06 , Bhadrabad, <br />
-                        Haridwar [Uttrakhand] <br />
-                        Ph- 09634153841                                                                                                                                                            
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Jharkhand</span>
-                    <p>Room no.16, Transport nagar, Dimna Chowk, Mngo 
-                        Jamsedpur-831018 [Jharkhand] <br />
-                        Contact Person: Shivkumar Agrawal <br />
-                        Ph- 09204783995,09334643995,08407000105                                                                                                                                                             
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Bhiwadi</span>
-                    <p>Shree Ganesh Complex, 1st floor, Office No.2 <br />
-                        Near MLP High School, Maheshwari, <br />
-                        Distt. Rewari(R.J) <br />
-                        Contact Person: Vijay Vashist <br />
-                        Ph- 9813384646                                                                                                                                                                             
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Baddi</span>
-                    <p>Near Sangam Hotel, <br />
-                        Sai Road, <br /> 
-                        Baddi(H.P) <br>
-                        Ph- 9882236683
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <div class="row">
-            <div class="col s12 m6">
-              <div class="card blue-grey darken-1">
-                <div class="card-content white-text">
-                    <span class="card-title">Chennai</span>
-                    <p>Rajesh Sharma: 9361571421, 9367627197                                                                                                                                                                            
-                    </p>
-                  </div>
-              </div>
-            </div>
-            <div class="col s12 m6">
-                <div class="card blue-grey darken-1">
-                  <div class="card-content white-text">
-                    <span class="card-title">Hyderabad</span>
-                    <p>Contact Number: 9396272128
-                    </p>
-                  </div>
-                </div>
-              </div>
-          </div>
-    </div>
+      <div class="page-cta"></div>
+    </main>
 
-    <footer class="page-footer teal darken-1"></footer>
+    <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
     <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-    <script src="js/materialize.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
   </body>
 </html>

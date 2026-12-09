@@ -2,70 +2,76 @@
 <html lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Omkara - Gallery</title>
+    <meta
+      name="description"
+      content="Photos of over dimension consignments and everyday freight moved by Omkara Transport Pvt. Ltd."
+    />
+    <meta name="theme-color" content="#0A0A0D" />
 
     <!-- CSS  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="css/materialize.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
-    <link
-      href="css/style.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
+    <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
-  <body>
-    <nav class="page-nav-bar white" role="navigation"></nav>
-    <div class="section no-pad-bot" id="index-banner">
-      <div class="container">
-        <div>
-          <h4 class="center-align teal-text">Gallery</h4>
+  <body data-page="gallery">
+    <div class="page-nav-bar"></div>
+
+    <main id="main">
+      <section class="page-hero" id="index-banner" data-label="Gallery">
+        <div class="page-hero-media"><img data-parallax="0.2" src="./content/gallery/Random/Random%20(1).jpg" alt="" width="1920" height="875" /></div>
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Gallery</span></nav>
+          <h1>
+            <span class="disp" data-split>Gallery</span>
+            <span class="serif" data-split data-delay="0.2">from the road.</span>
+          </h1>
         </div>
-      </div>
-    </div>
-    <br /><br />
-    <nav style="height: 60px; line-height: 60px" class="container">
-      <div class="nav-wrapper teal">
-        <ul class="left">
+      </section>
+
+      <nav class="gal-tabs" aria-label="Gallery sections">
+        <ul>
           <li><a href="#ODC">Over Dimension Consignment</a></li>
           <li><a href="#others">Others</a></li>
         </ul>
-      </div>
-    </nav>
-    <br />
-    <div class="container img-gallery img-gallery-odc" id="ODC">
-      <h5 class="teal-text center-align">Over Dimension Consignment</h5>
-      <br />
-      <div class="progress">
-        <div class="indeterminate"></div>
-      </div>
-    </div>
+      </nav>
 
-    <div class="container img-gallery img-gallery-random" id="others">
-      <h5 class="teal-text center-align">Others</h5>
-      <br />
-      <div class="progress">
-        <div class="indeterminate"></div>
-      </div>
-    </div>
+      <section class="sec sec-night" style="padding-top: 0">
+        <div class="wrap">
+          <div class="img-gallery img-gallery-odc" id="ODC" data-label="Over Dimension Consignment">
+            <div class="gal-section-head">
+              <h2 class="h-md stack"><span class="disp" data-split>Over Dimension Consignment</span></h2>
+              <span class="gal-count"></span>
+            </div>
+            <div class="gal-loading" role="progressbar" aria-label="Loading photos"></div>
+            <div class="gal-grid"></div>
+          </div>
 
-    <footer class="page-footer teal darken-1"></footer>
+          <div class="img-gallery img-gallery-random" id="others" data-label="Others">
+            <div class="gal-section-head">
+              <h2 class="h-md stack"><span class="disp" data-split>Others</span></h2>
+              <span class="gal-count"></span>
+            </div>
+            <div class="gal-loading" role="progressbar" aria-label="Loading photos"></div>
+            <div class="gal-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-cta"></div>
+    </main>
+
+    <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
     <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-    <script src="js/materialize.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
   </body>
 </html>
