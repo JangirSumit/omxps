@@ -121,6 +121,15 @@
                 <td>D-14, Prashant Vihar, Near Santom Hospital, Rohini, New Delhi - 110085</td>
               </tr>
             </table>
+            <p class="bank-warn" role="note">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>
+              <span>
+                <b>Pay only into this account.</b> Omkara Transport will never ask you
+                to pay into a different account by email, SMS or WhatsApp. Before
+                making a payment, confirm these details by calling our head office on
+                <a href="tel:+919350154841">+91-9350154841</a>.
+              </span>
+            </p>
           </div>
         </div>
       </section>
@@ -162,12 +171,16 @@
                 <span class="up">Service</span>
               </label>
               <label class="fld wide"><textarea id="f-load" name="load" rows="2" placeholder=" "></textarea><span>Load details: material, weight, size, dates</span></label>
+              <input type="checkbox" name="botcheck" class="qf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="qf-foot">
                 <button type="submit" class="btn send"
                   ><span>Send enquiry</span
                   ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
                 ></button>
-                <p class="qf-note">Sending opens your email app with the enquiry filled in, addressed to md@omkaratransport.com.</p>
+                <button type="button" class="btn btn-ghost qf-wa" data-enquiry-whatsapp
+                  ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg
+                  ><span>Send on WhatsApp</span></button>
+                <p class="qf-note">Your enquiry goes straight to our head office. Prefer chat? Send the same details on WhatsApp.</p>
               </div>
               <p class="enq-status" id="enquiry-status" role="status" hidden></p>
             </form>

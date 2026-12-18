@@ -3086,6 +3086,154 @@ a.ct:hover {
   }
 }
 
+/* enquiry form: WhatsApp alternative, spam trap, sending + error states */
+.qf-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.qf-wa:hover {
+  background: #0e7c66;
+  border-color: #0e7c66;
+  color: #fff;
+}
+.send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.enq-status.is-error {
+  background: rgba(225, 10, 10, 0.12);
+  border-color: rgba(255, 106, 96, 0.5);
+}
+
+/* bank details: payment-fraud notice */
+.bank-warn {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 26px 0 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(225, 10, 10, 0.1);
+  border: 1px solid rgba(255, 106, 96, 0.4);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+.bank-warn svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--red-l);
+}
+.bank-warn b {
+  color: #fff;
+}
+.bank-warn a {
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* membership card without a website */
+.member-static:hover {
+  transform: none;
+  box-shadow: none;
+}
+.member-static:hover .member-logo img {
+  transform: none;
+}
+
+/* ---------- Quick contact (WhatsApp + Call) ---------- */
+.qc {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  gap: 10px;
+  transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
+}
+/* desktop: appears once the visitor scrolls, so it never covers the hero */
+@media (min-width: 801px) {
+  html:not(.qc-on) .qc {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+html.menu-open .qc,
+html.lb-open .qc {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  visibility: hidden;
+}
+.qc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px 0 18px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sans);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s var(--ease), background-color 0.3s;
+}
+.qc-btn:hover {
+  transform: translateY(-3px);
+}
+.qc-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.qc-wa {
+  background: #0e7c66;
+}
+.qc-wa:hover {
+  background: #0b6e4f;
+}
+.qc-call {
+  display: none;
+  background: var(--red);
+}
+.qc-call:hover {
+  background: var(--red-d);
+}
+@media (max-width: 800px) {
+  .qc {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10, 10, 13, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .qc-call {
+    display: inline-flex;
+  }
+  .qc-btn {
+    min-height: 48px;
+    box-shadow: none;
+  }
+  .qc-btn:hover {
+    transform: none;
+  }
+  /* keep the footer's last line clear of the bar */
+  .foot-bot {
+    padding-bottom: calc(26px + 70px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,

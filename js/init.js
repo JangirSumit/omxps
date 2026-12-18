@@ -24,6 +24,24 @@ var SERVICE_LINKS = [
   "Project Handling",
 ];
 
+/* Contact details used by the quick-contact buttons and the enquiry form.
+   whatsapp: number in international format, digits only (no + or spaces). */
+var CONTACT = {
+  phone: "+919350154841",
+  phoneLabel: "+91-9350154841",
+  whatsapp: "919350154841",
+  whatsappGreeting: "Hello Omkara Transport, I would like a freight quote.",
+};
+
+/* Enquiry form delivery through Web3Forms (https://web3forms.com).
+   Create a free access key for md@omkaratransport.com and paste it here.
+   While this is empty the form falls back to opening the visitor's email app. */
+var WEB3FORMS_ACCESS_KEY = "";
+
+function whatsappLink(text) {
+  return "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(text || CONTACT.whatsappGreeting);
+}
+
 var ARROW =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
 var ARROW_UP_RIGHT =
@@ -34,11 +52,13 @@ $(document).ready(function () {
   $(".page-footer").html(getFooterBar());
   $(".page-membership").replaceWith(getMembership());
   $(".page-cta").replaceWith(getCallToAction());
+  $("body").append(getQuickContact());
   renderGalleryImages();
   renderHomeScreenGallery();
 
   if (window.OmkaraScenes) window.OmkaraScenes.mountAll();
   initMenu();
+  initQuickContact();
   initLightbox();
   initEnquiryForm();
   initOfficeMap();
@@ -147,9 +167,9 @@ function getFooterBar() {
         Head Office:-660, Sanjay Enclave,<br />Opp. G.T.K. Depot, G.T. Karnal Road, Delhi-33
       </address>
       <p class="foot-tel">
-        Ph. <a href="tel:+91 9350154841">+91-9350154841</a>
-        <a href="tel:+91 9311310041">+91-9311310041</a>
-        <a href="tel:+91 7678698709">+91-7678698709</a>
+        Ph. <a href="tel:+919350154841">+91-9350154841</a>
+        <a href="tel:+919311310041">+91-9311310041</a>
+        <a href="tel:+917678698709">+91-7678698709</a>
       </p>
       <p>Website: <a href="https://www.omkaratransport.com/" target="_blank" rel="noopener">www.omkaratransport.com</a><br />
       Email: <a href="mailto:accounts@omkaratransport.com">accounts@omkaratransport.com</a></p>
@@ -164,18 +184,23 @@ function getFooterBar() {
 function getMembership() {
   var members = [
     { href: "https://aimtc.org/", img: "AIMTC LOGO.jpg", name: "ALL INDIA MOTOR TRANSPORT CONGRESS" },
-    { href: "http://bgta.in/", img: "BGTA LOGO.jpg", name: "BOMBAY GOODS TRANSPORT ASSOCIATION" },
-    { href: "#", img: "CGTA LOGO.jpg", name: "CHANDIGARH TRANSPORT ASSOCIATION" },
-    { href: "#", img: "DGTA LOGO.jpg", name: "DELHI GOODS TRANSPORT ASSOCIATION" },
+    { href: "https://bgta.in/", img: "BGTA LOGO.jpg", name: "BOMBAY GOODS TRANSPORT ASSOCIATION" },
+    // No website on record yet: shown as a card without a link.
+    { href: "", img: "CGTA LOGO.jpg", name: "CHANDIGARH TRANSPORT ASSOCIATION" },
+    { href: "", img: "DGTA LOGO.jpg", name: "DELHI GOODS TRANSPORT ASSOCIATION" },
   ];
   var cards = members
     .map(function (m, i) {
-      return `<li data-fade data-delay="${i * 0.08}">
-        <a href="${m.href}" target="_blank" rel="noopener" class="member">
+      var inner = `
           <span class="member-logo"><img src="./content/${m.img}" alt="${m.name} logo" width="200" height="200" loading="lazy" /></span>
-          <span class="member-name">${m.name}</span>
+          <span class="member-name">${m.name}</span>`;
+      var card = m.href
+        ? `<a href="${m.href}" target="_blank" rel="noopener" class="member">${inner}
           <span class="member-go">${ARROW_UP_RIGHT}</span>
-        </a>
+        </a>`
+        : `<div class="member member-static">${inner}</div>`;
+      return `<li data-fade data-delay="${i * 0.08}">
+        ${card}
       </li>`;
     })
     .join("");
@@ -208,6 +233,29 @@ function getCallToAction() {
       </div>
     </div>
   </section>`;
+}
+
+/* ---------- Quick contact: WhatsApp everywhere, Call on phones ---------- */
+var ICON_CHAT =
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+var ICON_PHONE =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>';
+
+function initQuickContact() {
+  var root = document.documentElement;
+  function update() {
+    root.classList.toggle("qc-on", window.scrollY > 320);
+  }
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+function getQuickContact() {
+  return `
+  <div class="qc" role="complementary" aria-label="Quick contact">
+    <a class="qc-btn qc-call" href="tel:${CONTACT.phone}">${ICON_PHONE}<span>Call</span></a>
+    <a class="qc-btn qc-wa" href="${whatsappLink()}" target="_blank" rel="noopener">${ICON_CHAT}<span>WhatsApp<span class="sr-only"> (opens in a new tab)</span></span></a>
+  </div>`;
 }
 
 /* ---------- Galleries ---------- */
@@ -409,12 +457,24 @@ function initLightbox() {
   });
 }
 
-/* ---------- Enquiry form: composes an email to the head office ---------- */
+/* ---------- Enquiry form ----------
+   Sends through Web3Forms when WEB3FORMS_ACCESS_KEY is set; otherwise (or if
+   sending fails) opens the visitor's email app. "Send on WhatsApp" always
+   works and needs no account. */
+function escapeHtml(s) {
+  var d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+
 function initEnquiryForm() {
   var form = document.getElementById("enquiry-form");
   if (!form) return;
   var status = document.getElementById("enquiry-status");
   var to = form.getAttribute("data-mailto");
+  var sendBtn = form.querySelector('button[type="submit"]');
+  var waBtn = form.querySelector("[data-enquiry-whatsapp]");
+  var callLink = `<a href="tel:${CONTACT.phone}">${CONTACT.phoneLabel}</a>`;
 
   var pre = new URLSearchParams(window.location.search).get("service");
   if (pre) {
@@ -424,17 +484,14 @@ function initEnquiryForm() {
     });
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    var v = function (id) {
-      return (form.querySelector("#" + id).value || "").trim();
-    };
-    var subject = `Freight enquiry: ${v("f-from")} to ${v("f-to")} (${v("f-service")})`;
-    var body = [
+  function v(id) {
+    return (form.querySelector("#" + id).value || "").trim();
+  }
+  function subject() {
+    return `Freight enquiry: ${v("f-from")} to ${v("f-to")} (${v("f-service")})`;
+  }
+  function body() {
+    return [
       `Name: ${v("f-name")}`,
       `Company: ${v("f-company") || "-"}`,
       `Phone: ${v("f-phone")}`,
@@ -446,12 +503,92 @@ function initEnquiryForm() {
       "Load details:",
       v("f-load") || "-",
     ].join("\n");
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (status) {
-      status.hidden = false;
-      status.innerHTML = `Thank you, ${$("<span>").text(v("f-name").split(" ")[0]).html()}. Your email app should now open with the enquiry ready to send to <a href="mailto:${to}">${to}</a>. If it does not, please call <a href="tel:+91-9350154841">+91-9350154841</a>.`;
+  }
+  function firstName() {
+    return escapeHtml(v("f-name").split(" ")[0]);
+  }
+  function say(html, isError) {
+    if (!status) return;
+    status.hidden = false;
+    status.classList.toggle("is-error", !!isError);
+    status.innerHTML = html;
+  }
+  function valid() {
+    if (form.checkValidity()) return true;
+    form.reportValidity();
+    return false;
+  }
+  function openEmailApp() {
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`;
+    say(`Thank you, ${firstName()}. Your email app should now open with the enquiry ready to send to <a href="mailto:${to}">${to}</a>. If it does not, please call ${callLink} or use WhatsApp.`);
+  }
+  function busy(on) {
+    form.setAttribute("aria-busy", String(on));
+    if (sendBtn) {
+      sendBtn.disabled = on;
+      sendBtn.querySelector("span").textContent = on ? "Sending…" : "Send enquiry";
     }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!valid()) return;
+
+    // Honeypot: real visitors never see or tick this box.
+    var trap = form.querySelector('[name="botcheck"]');
+    if (trap && trap.checked) return;
+
+    if (!WEB3FORMS_ACCESS_KEY || !window.fetch) {
+      openEmailApp();
+      return;
+    }
+
+    var name = firstName();
+    busy(true);
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: subject(),
+        from_name: "Omkara Transport website",
+        name: v("f-name"),
+        company: v("f-company"),
+        phone: v("f-phone"),
+        email: v("f-email"),
+        pickup_city: v("f-from"),
+        delivery_city: v("f-to"),
+        service: v("f-service"),
+        message: body(),
+      }),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok || !data.success) throw new Error(data.message || "Send failed");
+        });
+      })
+      .then(function () {
+        form.reset();
+        say(`Thank you, ${name}. Your enquiry has reached our head office and our team will contact you shortly. For anything urgent, call ${callLink}.`);
+      })
+      .catch(function () {
+        say(
+          `Sorry, the enquiry could not be sent just now. Please <a href="${whatsappLink(subject() + "\n\n" + body())}" target="_blank" rel="noopener">send it on WhatsApp</a>, email <a href="mailto:${to}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}">${to}</a> or call ${callLink}.`,
+          true
+        );
+      })
+      .then(function () {
+        busy(false);
+      });
   });
+
+  if (waBtn) {
+    waBtn.addEventListener("click", function () {
+      if (!valid()) return;
+      window.open(whatsappLink(subject() + "\n\n" + body()), "_blank", "noopener");
+      say(`Thank you, ${firstName()}. WhatsApp should now open with your enquiry ready to send. If it does not, please call ${callLink}.`);
+    });
+  }
 }
 
 /* ---------- Fleet: previous / next on touch and small screens ---------- */

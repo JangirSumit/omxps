@@ -39,17 +39,27 @@
   };
 
   /* ---------- Split headings into words ---------- */
+  function srText(words) {
+    var tmp = document.createElement("span");
+    tmp.className = "sr-only";
+    tmp.textContent = words.join(" ");
+    return tmp.outerHTML;
+  }
+
   function split() {
     $$("[data-split]").forEach(function (el) {
       if (el.dataset.splitDone) return;
       var base = parseFloat(el.dataset.delay || 0);
       var words = el.textContent.trim().split(/\s+/);
-      el.setAttribute("aria-label", words.join(" "));
-      el.innerHTML = words
-        .map(function (w, i) {
-          return '<span class="w" aria-hidden="true"><span class="wi" style="--i:' + i + ";--d:" + base + 's">' + w + "</span></span>";
-        })
-        .join(" ");
+      // Screen readers ignore aria-label on a plain span, so keep the real
+      // text in a visually hidden copy and hide only the animated words.
+      el.innerHTML =
+        srText(words) +
+        words
+          .map(function (w, i) {
+            return '<span class="w" aria-hidden="true"><span class="wi" style="--i:' + i + ";--d:" + base + 's">' + w + "</span></span>";
+          })
+          .join(" ");
       el.dataset.splitDone = "1";
     });
   }
@@ -233,12 +243,13 @@
     // Statement words darken one by one
     $$("[data-words]").forEach(function (el) {
       var words = el.textContent.trim().split(/\s+/);
-      el.setAttribute("aria-label", words.join(" "));
-      el.innerHTML = words
-        .map(function (w) {
-          return '<span class="sw" aria-hidden="true">' + w + "</span>";
-        })
-        .join(" ");
+      el.innerHTML =
+        srText(words) +
+        words
+          .map(function (w) {
+            return '<span class="sw" aria-hidden="true">' + w + "</span>";
+          })
+          .join(" ");
       var spans = $$(".sw", el);
       var n = spans.length;
       scrubbers.push(function () {
