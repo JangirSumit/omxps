@@ -485,6 +485,7 @@ function quickContactGreeting() {
     return t("greetingTrack");
   }
   var file = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (file === "odc-projects.html") file = "heavy-lift-odc.html"; // case studies: ODC enquiries
   var svc = SERVICE_LINKS.filter(function (s) {
     return s.href === file;
   })[0];
@@ -768,8 +769,21 @@ function initTrackForm() {
   var form = document.getElementById("track-form");
   if (!form) return;
 
-  var lr = new URLSearchParams(window.location.search).get("lr");
-  if (lr) form.querySelector("#t-lr").value = lr;
+  // Arriving from the home page's tracking bar: keep the number, move on to the name.
+  var lr = (new URLSearchParams(window.location.search).get("lr") || "").trim().toUpperCase();
+  if (lr) {
+    form.querySelector("#t-lr").value = lr;
+    var nameField = form.querySelector("#t-name");
+    // Focus requests made while the page is still loading are ignored, so wait for load;
+    // and leave focus alone if the visitor has already clicked into a field.
+    var focusName = function () {
+      if (nameField && !nameField.value && document.activeElement === document.body) {
+        nameField.focus({ preventScroll: true });
+      }
+    };
+    if (document.readyState === "complete") focusName();
+    else window.addEventListener("load", focusName);
+  }
 
   wireLeadForm(form, {
     noun: "tracking request",
