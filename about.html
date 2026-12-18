@@ -27,6 +27,28 @@
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omkaratransport.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About Us",
+      "item": "https://www.omkaratransport.com/about.html"
+    }
+  ]
+}
+    </script>
+
     <!-- CSS  -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +63,7 @@
 
     <main id="main">
       <section class="page-hero" id="index-banner" data-label="About Us">
-        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/banner1.jpg" alt="" width="1280" height="720" /></div>
+        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/hero-about.jpg" alt="" width="1440" height="581" /></div>
         <div class="wrap">
           <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>About Us</span></nav>
           <h1>
@@ -77,7 +99,7 @@
           </div>
           <div class="split-media history-media span-r6">
             <div class="frame" data-reveal>
-              <img data-zoom src="./content/web/history.jpg" alt="Notebook with the word History written in chalk" width="1600" height="1067" loading="lazy" />
+              <img data-zoom src="./content/web/history-truck.jpg" alt="Black and white photo of an Omkara truck" width="1400" height="933" loading="lazy" />
             </div>
             <figure class="mile" aria-hidden="true">
               <div class="mile-img" data-scene="milestone"></div>
@@ -233,11 +255,10 @@
         </div>
         <div class="wrap split leader-next" data-label="From Director's Desk">
           <div class="split-media ceo-media">
-            <div class="arch mono-arch" data-reveal role="img" aria-label="Gauri Shankar Jangid, Director">
-              <div class="mono-in" data-zoom aria-hidden="true">
-                <span class="disp">GSJ</span>
-                <span class="serif">Director</span>
-              </div>
+            <div class="arch" data-reveal>
+              <a href="./content/director.jpg" data-lightbox="director" data-caption="Gauri Shankar Jangid, Director" aria-label="Enlarge photo of Gauri Shankar Jangid">
+                <img data-zoom src="./content/director.jpg" alt="Portrait of Gauri Shankar Jangid, Director" width="800" height="1000" loading="lazy" />
+              </a>
             </div>
             <div class="ceo-sig light" data-fade data-delay="0.4">
               <span class="serif">Gauri Shankar Jangid</span>
