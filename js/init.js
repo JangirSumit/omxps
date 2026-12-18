@@ -38,6 +38,50 @@ var CONTACT = {
    While this is empty the form falls back to opening the visitor's email app. */
 var WEB3FORMS_ACCESS_KEY = "";
 
+/* Google Analytics 4. Paste the Measurement ID (looks like "G-XXXXXXXXXX")
+   from analytics.google.com > Admin > Data streams. While empty, nothing is
+   loaded and no visitor data is collected. */
+var GA4_MEASUREMENT_ID = "";
+
+function initAnalytics() {
+  if (!GA4_MEASUREMENT_ID) return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA4_MEASUREMENT_ID);
+
+  // The clicks that lead to business: calls, WhatsApp, email, quote buttons.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var href = a.getAttribute("href");
+    var where = { link_text: a.textContent.trim().slice(0, 60), page: currentPage() };
+    if (href.indexOf("tel:") === 0) track("click_call", where);
+    else if (href.indexOf("https://wa.me/") === 0) track("click_whatsapp", where);
+    else if (href.indexOf("mailto:") === 0) track("click_email", where);
+    else if (href.indexOf("#enquiry") > -1) track("click_get_quote", where);
+  });
+}
+
+function track(name, params) {
+  if (window.gtag) window.gtag("event", name, params || {});
+}
+
+/* "27+ years": keeps the years-since counter current every January. */
+function initYearsSince() {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-years-since]"), function (el) {
+    var years = new Date().getFullYear() - parseInt(el.getAttribute("data-years-since"), 10);
+    el.setAttribute("data-count", years);
+    el.textContent = years;
+  });
+}
+
 function whatsappLink(text) {
   return "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(text || CONTACT.whatsappGreeting);
 }
@@ -48,6 +92,8 @@ var ARROW_UP_RIGHT =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
 
 $(document).ready(function () {
+  initAnalytics();
+  initYearsSince();
   $(".page-nav-bar").replaceWith(getNavBar());
   $(".page-footer").html(getFooterBar());
   $(".page-membership").replaceWith(getMembership());
@@ -125,31 +171,13 @@ function getFooterBar() {
       </a>
       <h2 class="foot-h">About Us</h2>
       <p>
-        We are very much pleased to introduce ourselves as one of the
-        leading IBA Approved vide Code DLO-1879 transporters in India,
-        having our Head Office at Delhi, Branch Offices and Associated
-        Offices in almost all the major cities and ports of India.
-      </p>
-      <p>In list of our fleet, We have entire range of GOODS VEHICLES i.e. trailers, trucks, LCVs and containerized vehicles.</p>
-      <p>
-        We are providing PARCEL Services from MUMBAI, BHIWANDI, VAPI and
-        SILVASSA to DELHI, GURGAON, BHIWARI, FARIDABAD, NOIDA and vice
-        versa in lowest transit time of 4 days.
+        IBA-approved transporters (Code DLO-1879) since 1999, with our head
+        office in Delhi and 22 branches across India's major cities and ports.
       </p>
       <p>
-        We are providing 48 hours committed fast delivery service for
-        above stations also. We are specialist in the transportation of
-        over dimension cargo and machinery. We are lifting the 20’ &amp;
-        40’ containers of import &amp; export from MUMBAI AND NAHVA SHEVA
-        PORT for various I.C.Ds &amp; C.F.Ss.(dry ports).
-      </p>
-      <p>
-        We have trained staff and skilled labour to handle your
-        consignments and cargo at the very safest method. We trust in view
-        of above facts your good self will consider us &amp; give an
-        opportunity to prove ourselves. We will be highly obliged and
-        grateful to you if you will pass on any enquiry for road freight
-        so that you will find our rates as best and very competitive.
+        Truckload freight, parcel service, heavy lift, over dimension cargo
+        and port container movements on trailers, trucks, LCVs and
+        containerized vehicles.
       </p>
     </div>
     <nav class="foot-col" aria-label="Footer">
@@ -225,7 +253,7 @@ function getCallToAction() {
         <span class="disp" data-split>Let's move</span>
         <span class="serif" data-split data-delay="0.15">your cargo.</span>
       </h2>
-      <p class="cta-p" data-fade>Pass on any enquiry for road freight. You will find our rates the best and very competitive.</p>
+      <p class="cta-p" data-fade>Send us your next road freight enquiry and compare our rates. We are confident you will find them competitive.</p>
       <div class="cta-actions" data-fade data-delay="0.15">
         <a class="btn btn-red mag" href="contact.html#enquiry"><span>Get a quote</span>${ARROW}</a>
         <a class="btn btn-ghost" href="tel:+91-9350154841">+91-9350154841</a>
@@ -519,6 +547,7 @@ function initEnquiryForm() {
     return false;
   }
   function openEmailApp() {
+    track("generate_lead", { method: "email_app", service: v("f-service") });
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`;
     say(`Thank you, ${firstName()}. Your email app should now open with the enquiry ready to send to <a href="mailto:${to}">${to}</a>. If it does not, please call ${callLink} or use WhatsApp.`);
   }
@@ -568,6 +597,7 @@ function initEnquiryForm() {
         });
       })
       .then(function () {
+        track("generate_lead", { method: "form", service: v("f-service") });
         form.reset();
         say(`Thank you, ${name}. Your enquiry has reached our head office and our team will contact you shortly. For anything urgent, call ${callLink}.`);
       })
@@ -585,6 +615,7 @@ function initEnquiryForm() {
   if (waBtn) {
     waBtn.addEventListener("click", function () {
       if (!valid()) return;
+      track("generate_lead", { method: "whatsapp", service: v("f-service") });
       window.open(whatsappLink(subject() + "\n\n" + body()), "_blank", "noopener");
       say(`Thank you, ${firstName()}. WhatsApp should now open with your enquiry ready to send. If it does not, please call ${callLink}.`);
     });

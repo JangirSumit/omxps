@@ -1140,6 +1140,9 @@ html.motion [data-split].in .wi {
 .stats-gap {
   margin-top: clamp(70px, 9vw, 120px);
 }
+.stats-home {
+  margin-top: clamp(56px, 7vw, 96px);
+}
 .ceo-sig.alt,
 .ceo-sig.left {
   left: 0;
@@ -2553,6 +2556,13 @@ html:has(.hdr:not(.hide)) .gal-tabs {
 .rate-v .serif {
   font-size: clamp(20px, 2vw, 30px);
   color: var(--blush);
+}
+.rate-note {
+  margin: 12px 0 0;
+  max-width: 52ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
 }
 @media (max-width: 760px) {
   .route {
