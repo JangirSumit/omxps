@@ -35,6 +35,8 @@ var CONTACT = {
   phoneLabel: "+91-9350154841",
   whatsapp: "919350154841",
   whatsappGreeting: "Hello Omkara Transport, I would like a freight quote.",
+  instagram: "https://www.instagram.com/omkaratransport/",
+  instagramHandle: "@omkaratransport",
 };
 
 /* ---------- Language ----------
@@ -204,14 +206,7 @@ function languageSwitch() {
 
 /* Slide the toggle's knob across before leaving the page. */
 function initLanguageSwitch() {
-  // English pages don't load the Devanagari font: fetch just the glyphs of "हिं".
-  if (LANG === "en") {
-    var font = document.createElement("link");
-    font.rel = "stylesheet";
-    font.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600&text=" +
-      encodeURIComponent("हिं") + "&display=swap";
-    document.head.appendChild(font);
-  }
+  // The letters of "हिं" come from fonts/devanagari-hi.woff2 (see css/style.css).
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a.lang-sw");
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -288,14 +283,30 @@ var ARROW =
 var ARROW_UP_RIGHT =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
 
-$(document).ready(function () {
+/* Small DOM helpers (the site used to load jQuery just for these). */
+function replaceWithHtml(selector, html) {
+  var el = document.querySelector(selector);
+  if (!el) return;
+  el.insertAdjacentHTML("beforebegin", html);
+  el.remove();
+}
+
+function appendHtml(selector, html) {
+  var el = document.querySelector(selector);
+  if (el) el.insertAdjacentHTML("beforeend", html);
+}
+
+/* Build the page as soon as this script runs. It is the last script in
+   <body>, so the page is already parsed and there is no need to wait. */
+function boot() {
   initAnalytics();
   initYearsSince();
-  $(".page-nav-bar").replaceWith(getNavBar());
-  $(".page-footer").html(getFooterBar());
-  $(".page-membership").replaceWith(getMembership());
-  $(".page-cta").replaceWith(getCallToAction());
-  $("body").append(getQuickContact());
+  replaceWithHtml(".page-nav-bar", getNavBar());
+  var footer = document.querySelector(".page-footer");
+  if (footer) footer.innerHTML = getFooterBar();
+  replaceWithHtml(".page-membership", getMembership());
+  replaceWithHtml(".page-cta", getCallToAction());
+  appendHtml("body", getQuickContact());
   renderGalleryImages();
   renderHomeScreenGallery();
 
@@ -311,9 +322,14 @@ $(document).ready(function () {
   initWhatsappLinks();
   initOfficeMap();
   initFleetNav();
+  initVideo();
   if (window.OmkaraMotion) window.OmkaraMotion.init();
-  else document.documentElement.classList.add("loaded");
-});
+  else {
+    // No motion layer: show everything the <head> script had hidden.
+    document.documentElement.classList.remove("motion");
+    document.documentElement.classList.add("loaded");
+  }
+}
 
 function currentPage() {
   return document.body.getAttribute("data-page") || "";
@@ -336,7 +352,7 @@ function getNavBar() {
   <header id="hdr" class="hdr">
     <div class="hdr-in">
       <a id="logo-container" href="${localHref("index.html")}" class="logo-plate" aria-label="${t("home")}">
-        <img src="./content/logo omkara bg.png" alt="Omkara Transport Pvt. Ltd. — The Professional Carrier With Personal Care" width="687" height="381" />
+        <img src="./content/web/logo-omkara.png" alt="Omkara Transport Pvt. Ltd. — The Professional Carrier With Personal Care" width="687" height="381" />
       </a>
       <nav class="hnav" aria-label="Main">${links}</nav>
       ${sw}
@@ -349,7 +365,7 @@ function getNavBar() {
     <div class="menu-foot">
       <p class="menu-lang">${sw}</p>
       <p class="serif">${t("tagline")}</p>
-      <p><a href="tel:+91-9350154841">+91-9350154841</a> · <a href="mailto:md@omkaratransport.com">md@omkaratransport.com</a></p>
+      <p><a href="tel:+91-9350154841">+91-9350154841</a> · <a href="mailto:md@omkaratransport.com">md@omkaratransport.com</a> · <a href="${CONTACT.instagram}" target="_blank" rel="noopener">Instagram ${CONTACT.instagramHandle}<span class="sr-only">${t("newTab")}</span></a></p>
     </div>
   </div>
   <div class="rail" aria-hidden="true">
@@ -372,7 +388,7 @@ function getFooterBar() {
   <div class="wrap foot-grid">
     <div class="foot-about">
       <a href="${localHref("index.html")}" class="logo-plate big" aria-label="${t("home")}">
-        <img src="./content/logo omkara bg.png" alt="Omkara Transport Pvt. Ltd." width="687" height="381" loading="lazy" />
+        <img src="./content/web/logo-omkara.png" alt="Omkara Transport Pvt. Ltd." width="687" height="381" loading="lazy" />
       </a>
       <h2 class="foot-h">${t("footAbout")}</h2>
       <p>${t("footAbout1")}</p>
@@ -398,7 +414,8 @@ function getFooterBar() {
         <a href="tel:+917678698709">+91-7678698709</a>
       </p>
       <p>${t("website")}: <a href="https://www.omkaratransport.com/" target="_blank" rel="noopener">www.omkaratransport.com</a><br />
-      ${t("email")}: <a href="mailto:accounts@omkaratransport.com">accounts@omkaratransport.com</a></p>
+      ${t("email")}: <a href="mailto:accounts@omkaratransport.com">accounts@omkaratransport.com</a><br />
+      Instagram: <a href="${CONTACT.instagram}" target="_blank" rel="noopener">${CONTACT.instagramHandle}<span class="sr-only">${t("newTab")}</span></a></p>
     </div>
   </div>
   <div class="wrap foot-bot">
@@ -508,24 +525,55 @@ function webImage(folder, file, thumb) {
   return encodeURI(`./content/web/gallery/${folder}/${thumb ? "thumb/" : ""}${name}`);
 }
 
+/* Every site photo under content/ has a smaller .avif copy next to its .jpg.
+   Browsers that support AVIF use it; the rest keep the JPG. */
+function avifUrl(src) {
+  return /^\.\/content\/.+\.jpe?g$/i.test(src) ? src.replace(/\.jpe?g$/i, ".avif") : "";
+}
+
+function picture(src, imgAttrs) {
+  var avif = avifUrl(src);
+  var img = `<img src="${src}" ${imgAttrs} />`;
+  return avif ? `<picture><source type="image/avif" srcset="${avif}" />${img}</picture>` : img;
+}
+
+/* Thumbnail sizes (width, height), in photo order, so the grid keeps its
+   shape while photos load. Update these if gallery photos change. */
+var THUMB_SIZES = {
+  ODC: [[720,540],[720,540],[324,720],[324,720],[720,324],[324,720],[324,720],[324,720],[720,324],[540,720],[540,720],[720,540],[720,540],[540,720],[540,720],[540,720],[540,720],[720,540],[720,540]],
+  Random: [[720,290],[349,720],[349,720],[349,720],[349,720],[349,720],[349,720],[349,720],[720,291],[349,720],[629,656],[629,656],[720,291],[349,720],[720,291],[720,291],[349,720],[538,720],[538,720],[538,720],[538,720]],
+};
+
+function sizeAttrs(folder, n) {
+  var wh = THUMB_SIZES[folder] && THUMB_SIZES[folder][n - 1];
+  return wh ? `width="${wh[0]}" height="${wh[1]}"` : "";
+}
+
 function galleryItem(folder, file, n, total, group, caption) {
   var full = webImage(folder, file, false);
   var src = webImage(folder, file, true);
   return `
     <figure class="gal-item" data-fade data-delay="${((n - 1) % 3) * 0.08}">
       <a href="${full}" class="gal-link" data-lightbox="${group}" data-caption="${caption} · ${n} of ${total}" aria-label="Open ${caption} photo ${n} of ${total}">
-        <img src="${src}" alt="${caption} photo ${n} by Omkara Transport" loading="lazy" decoding="async" />
+        ${picture(src, `alt="${caption} photo ${n} by Omkara Transport" ${sizeAttrs(folder, n)} loading="lazy" decoding="async"`)}
       </a>
     </figure>`;
 }
 
 function renderGalleryImages() {
-  if (!$(".img-gallery-odc").length && !$(".img-gallery-random").length) {
+  if (!document.querySelector(".img-gallery-odc") && !document.querySelector(".img-gallery-random")) {
     return;
   }
   renderODCImages();
   renderRandomImages();
-  $(".gal-loading").remove();
+  Array.prototype.forEach.call(document.querySelectorAll(".gal-loading"), function (el) {
+    el.remove();
+  });
+}
+
+function setText(selector, text) {
+  var el = document.querySelector(selector);
+  if (el) el.textContent = text;
 }
 
 function renderODCImages() {
@@ -534,8 +582,8 @@ function renderODCImages() {
   for (let n = 1; n <= total; n++) {
     odc += galleryItem("ODC", `ODC (${n}).jpeg`, n, total, "odc", "Over Dimension Consignment");
   }
-  $(".img-gallery-odc .gal-grid").append(odc);
-  $(".img-gallery-odc .gal-count").text(total + " photos");
+  appendHtml(".img-gallery-odc .gal-grid", odc);
+  setText(".img-gallery-odc .gal-count", total + " photos");
 }
 
 function renderRandomImages() {
@@ -544,13 +592,13 @@ function renderRandomImages() {
   for (let n = 1; n <= total; n++) {
     html += galleryItem("Random", `Random (${n}).jpg`, n, total, "others", "Omkara on the road");
   }
-  $(".img-gallery-random .gal-grid").append(html);
-  $(".img-gallery-random .gal-count").text(total + " photos");
+  appendHtml(".img-gallery-random .gal-grid", html);
+  setText(".img-gallery-random .gal-count", total + " photos");
 }
 
 function renderHomeScreenGallery() {
-  var $target = $(".home-screen-gallery");
-  if (!$target.length) {
+  var target = document.querySelector(".home-screen-gallery");
+  if (!target) {
     return;
   }
 
@@ -569,13 +617,13 @@ function renderHomeScreenGallery() {
       return `
       <figure class="hg-item hg-${i + 1}">
         <a href="${full}" class="hg-frame" data-reveal data-lightbox="home" data-caption="${t("odc")}" aria-label="${t("openPhoto", i + 1)}">
-          <img src="${src}" alt="${t("odcAlt")}" data-zoom loading="lazy" decoding="async" />
+          ${picture(src, `alt="${t("odcAlt")}" ${sizeAttrs("ODC", n)} data-zoom loading="lazy" decoding="async"`)}
         </a>
       </figure>`;
     })
     .join("");
 
-  $target.append(gallery);
+  target.insertAdjacentHTML("beforeend", gallery);
 }
 
 /* ---------- Full-screen menu ---------- */
@@ -611,7 +659,12 @@ function initMenu() {
   });
 }
 
-/* ---------- Lightbox (replaces Materialize materialbox) ---------- */
+/* ---------- Lightbox (replaces Materialize materialbox) ----------
+   Arrows, arrow keys and swipes move between photos with a short slide, and
+   the photos on either side load in advance. On touch screens, swipe left or
+   right to change photo and swipe down to close. */
+var AVIF_TEST = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAKAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAMG1kYXQSAAoIGAAGiAhoNCAyGhlHh4Yhh5555oAAAJBAyRxhSytNj1FFTqSg";
+
 function initLightbox() {
   var box = document.createElement("div");
   box.className = "lb";
@@ -624,31 +677,113 @@ function initLightbox() {
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
     <button type="button" class="lb-btn lb-prev" aria-label="${t("prevImage")}"><span style="display:inline-flex;transform:rotate(180deg)">${ARROW}</span></button>
-    <figure class="lb-fig"><img alt="" hidden /><figcaption></figcaption></figure>
+    <figure class="lb-fig"><img alt="" hidden draggable="false" /><figcaption></figcaption></figure>
     <button type="button" class="lb-btn lb-next" aria-label="${t("nextImage")}">${ARROW}</button>`;
   document.body.appendChild(box);
 
   var img = box.querySelector("img");
   var cap = box.querySelector("figcaption");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var list = [];
   var idx = 0;
   var opener = null;
+  var token = 0; // the latest photo asked for; older loads are ignored
+  var closeT = null;
 
-  function show(i) {
+  /* Loading: use the .avif copy when the browser can show it, and fall back
+     to the JPG if a copy is missing. Each photo is fetched once. */
+  var avifOk = new Promise(function (resolve) {
+    var probe = new Image();
+    probe.onload = function () {
+      resolve(probe.width === 1);
+    };
+    probe.onerror = function () {
+      resolve(false);
+    };
+    probe.src = AVIF_TEST;
+  });
+  function load(url) {
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () {
+        resolve(url);
+      };
+      im.onerror = reject;
+      im.src = url;
+    });
+  }
+  var cache = {};
+  function fetchPhoto(href) {
+    if (!cache[href]) {
+      cache[href] = avifOk
+        .then(function (ok) {
+          var avif = ok && avifUrl(href);
+          return avif ? load(avif).catch(function () { return load(href); }) : load(href);
+        })
+        .catch(function () {
+          return href;
+        });
+    }
+    return cache[href];
+  }
+  function hrefAt(i) {
+    return list[(i + list.length) % list.length].getAttribute("href");
+  }
+  function setImg(transform, opacity, transition) {
+    img.style.transition = transition || "";
+    img.style.transform = transform || "";
+    img.style.opacity = opacity === undefined ? "" : String(opacity);
+  }
+
+  /* dir: 1 = next (comes in from the right), -1 = previous, 0 = no slide.
+     fromX: how far a swipe had already moved the photo. */
+  function show(i, dir, fromX) {
+    if (still.matches) dir = 0;
     idx = (i + list.length) % list.length;
     var a = list[idx];
     var thumb = a.querySelector("img");
-    img.src = a.getAttribute("href");
-    img.hidden = false;
-    img.alt = thumb ? thumb.alt : "";
+    var my = ++token;
+    var shift = Math.min(120, window.innerWidth * 0.2);
     cap.textContent = a.dataset.caption || "";
     box.classList.toggle("single", list.length < 2);
+
+    if (dir && !img.hidden) {
+      var out = Math.max(shift, Math.abs(fromX || 0) + 40);
+      setImg("translateX(" + -dir * out + "px)", 0, "transform 0.2s ease-in, opacity 0.2s ease-in");
+    } else if (!dir) {
+      setImg("", "", "none");
+    }
+    var slow = setTimeout(function () {
+      if (my === token) box.classList.add("is-loading");
+    }, 250);
+    var wait = new Promise(function (resolve) {
+      setTimeout(resolve, dir ? 200 : 0);
+    });
+
+    Promise.all([fetchPhoto(a.getAttribute("href")), wait]).then(function (res) {
+      if (my !== token) return;
+      clearTimeout(slow);
+      box.classList.remove("is-loading");
+      if (dir) setImg("translateX(" + dir * shift + "px)", 0, "none");
+      img.alt = thumb ? thumb.alt : "";
+      img.src = res[0];
+      img.hidden = false;
+      if (dir) {
+        void img.offsetWidth; // start from the side, then slide in
+        setImg("", "", "transform 0.35s var(--ease), opacity 0.3s");
+      }
+      if (list.length > 1) {
+        fetchPhoto(hrefAt(idx + 1));
+        fetchPhoto(hrefAt(idx - 1));
+      }
+    });
   }
   function open(a) {
+    clearTimeout(closeT);
     var group = a.dataset.lightbox;
     list = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox="' + group + '"]'));
     opener = a;
-    show(list.indexOf(a));
+    show(list.indexOf(a), 0);
     box.hidden = false;
     document.documentElement.classList.add("lb-open");
     requestAnimationFrame(function () {
@@ -657,15 +792,78 @@ function initLightbox() {
     box.querySelector(".lb-close").focus();
   }
   function close() {
-    box.classList.remove("open");
+    token++; // ignore any photo still loading
+    box.classList.remove("open", "is-loading");
     document.documentElement.classList.remove("lb-open");
-    setTimeout(function () {
+    closeT = setTimeout(function () {
       box.hidden = true;
       img.removeAttribute("src");
       img.hidden = true;
+      setImg();
+      box.style.backgroundColor = "";
     }, 300);
     if (opener) opener.focus();
   }
+
+  /* Swipes (touch and pen; mouse users have the arrows and keys). */
+  var drag = null;
+  var swiped = false;
+  function resetDrag() {
+    drag = null;
+    box.style.backgroundColor = "";
+    setImg("", "", "transform 0.3s var(--ease)");
+  }
+  box.addEventListener("pointerdown", function (e) {
+    swiped = false;
+    if (e.pointerType === "mouse") return;
+    if (drag) {
+      resetDrag(); // a second finger: leave pinch-zoom to the browser
+      return;
+    }
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return; // zoomed in: panning
+    if (e.target.closest(".lb-btn")) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, axis: "" };
+  });
+  box.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.x;
+    drag.dy = e.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.abs(drag.dx) < 10 && Math.abs(drag.dy) < 10) return;
+      drag.axis = Math.abs(drag.dx) > Math.abs(drag.dy) ? "x" : "y";
+      try {
+        box.setPointerCapture(drag.id);
+      } catch (err) {}
+    }
+    if (drag.axis === "x") {
+      // With one photo there is nowhere to go: resist the pull.
+      var dx = list.length > 1 ? drag.dx : drag.dx * 0.25;
+      setImg("translateX(" + dx + "px)", "", "none");
+    } else {
+      var dy = Math.max(0, drag.dy);
+      setImg("translateY(" + dy + "px)", "", "none");
+      box.style.backgroundColor = "rgba(6, 6, 9, " + (0.94 * (1 - Math.min(dy / 400, 0.6))).toFixed(3) + ")";
+    }
+  });
+  box.addEventListener("pointerup", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag;
+    drag = null;
+    if (!d.axis) return; // a tap: the click handler deals with it
+    swiped = true; // so the click that can follow is not taken as a tap on the backdrop
+    if (d.axis === "x" && list.length > 1 && Math.abs(d.dx) > Math.min(80, window.innerWidth * 0.18)) {
+      box.style.backgroundColor = "";
+      var dir = d.dx < 0 ? 1 : -1;
+      show(idx + dir, dir, d.dx);
+    } else if (d.axis === "y" && d.dy > 100) {
+      close();
+    } else {
+      resetDrag();
+    }
+  });
+  box.addEventListener("pointercancel", function (e) {
+    if (drag && e.pointerId === drag.id) resetDrag();
+  });
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-lightbox]");
@@ -674,15 +872,19 @@ function initLightbox() {
     open(a);
   });
   box.addEventListener("click", function (e) {
+    if (swiped) {
+      swiped = false;
+      return;
+    }
     if (e.target === box || e.target.closest(".lb-close")) close();
-    else if (e.target.closest(".lb-prev")) show(idx - 1);
-    else if (e.target.closest(".lb-next")) show(idx + 1);
+    else if (e.target.closest(".lb-prev")) show(idx - 1, -1);
+    else if (e.target.closest(".lb-next")) show(idx + 1, 1);
   });
   document.addEventListener("keydown", function (e) {
     if (box.hidden) return;
     if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") show(idx - 1);
-    if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "ArrowLeft") show(idx - 1, -1);
+    if (e.key === "ArrowRight") show(idx + 1, 1);
     if (e.key === "Tab") {
       var f = Array.prototype.slice.call(box.querySelectorAll("button")).filter(function (b) {
         return b.offsetParent !== null;
@@ -1008,6 +1210,41 @@ function initWhatsappLinks() {
   });
 }
 
+/* ---------- YouTube video: poster first, player on click ----------
+   The page shows a local poster image with a play button. YouTube's player
+   (about 1 MB) loads only when the visitor presses play. */
+function initVideo() {
+  var buttons = document.querySelectorAll("[data-yt]");
+  if (!buttons.length) return;
+  var warmed = false;
+  // Open the connection as soon as the visitor shows interest.
+  function warm() {
+    if (warmed) return;
+    warmed = true;
+    ["https://www.youtube-nocookie.com", "https://i.ytimg.com"].forEach(function (href) {
+      var l = document.createElement("link");
+      l.rel = "preconnect";
+      l.href = href;
+      document.head.appendChild(l);
+    });
+  }
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener("pointerenter", warm);
+    btn.addEventListener("focus", warm);
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "youtube";
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.getAttribute("data-yt")) + "?autoplay=1";
+      f.title = btn.getAttribute("data-yt-title") || "YouTube video";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+      f.focus();
+      track("play_video", { page: currentPage() });
+    });
+  });
+}
+
 /* ---------- Fleet: previous / next on touch and small screens ---------- */
 function initFleetNav() {
   var track = document.querySelector(".fleet-track");
@@ -1040,4 +1277,12 @@ function initOfficeMap() {
     pin.addEventListener("focus", function () { mark(pin.getAttribute("data-for")); });
     pin.addEventListener("mouseleave", function () { mark(null); });
   });
+}
+
+/* Start last, once every value and function above is defined. */
+if (document.readyState === "loading" && !document.querySelector("footer.page-footer")) {
+  // Only if this script is ever moved above the page content.
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
 }

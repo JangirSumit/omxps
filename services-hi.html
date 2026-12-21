@@ -3,6 +3,20 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Set the animation state before the first paint so content does not
+         flash and then fade in again. js/motion.js takes over; if it has not
+         started within 6 seconds, show everything without animation. -->
+    <script>
+      (function (d) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (window.OmkaraMotion && window.OmkaraMotion.started) return;
+          d.classList.remove("motion");
+          d.classList.add("motion-off");
+        }, 6000);
+      })(document.documentElement);
+    </script>
     <title>हमारी सेवाएँ | ट्रकलोड, पार्सल, हेवी लिफ्ट और ODC | ओमकारा ट्रांसपोर्ट</title>
     <meta
       name="description"
@@ -53,12 +67,14 @@
     </script>
 
     <!-- CSS  -->
+    <!-- Latin fonts are served from fonts/ (@font-face rules in css/style.css).
+         Preload the display and text fonts, which every page uses at the top. -->
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Devanagari lettering for the Hindi pages -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400..800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
     <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
   <body data-page="services">
@@ -66,7 +82,7 @@
 
     <main id="main">
       <section class="page-hero" id="index-banner" data-label="हमारी सेवाएँ">
-        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/hero-services.jpg" alt="" width="1280" height="960" /></div>
+        <div class="page-hero-media"><picture><source type="image/avif" srcset="./content/web/hero-services.avif" /><img data-parallax="0.2" src="./content/web/hero-services.jpg" alt="" width="1280" height="960" /></picture></div>
         <div class="wrap">
           <nav class="crumbs" aria-label="पेज का रास्ता" data-fade><a href="hi.html">होम</a><span aria-hidden="true">/</span><span>हमारी सेवाएँ</span></nav>
           <h1>
@@ -211,7 +227,6 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
     <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>

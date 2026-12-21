@@ -3,6 +3,20 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Set the animation state before the first paint so content does not
+         flash and then fade in again. js/motion.js takes over; if it has not
+         started within 6 seconds, show everything without animation. -->
+    <script>
+      (function (d) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (window.OmkaraMotion && window.OmkaraMotion.started) return;
+          d.classList.remove("motion");
+          d.classList.add("motion-off");
+        }, 6000);
+      })(document.documentElement);
+    </script>
     <title>Our Fleet: Trailers, Trucks &amp; Container Vehicles | Omkara Transport</title>
     <meta
       name="description"
@@ -52,12 +66,10 @@
     </script>
 
     <!-- CSS  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Latin fonts are served from fonts/ (@font-face rules in css/style.css).
+         Preload the display and text fonts, which every page uses at the top. -->
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
   <body data-page="fleet">
@@ -73,7 +85,7 @@
 
     <main id="main">
       <section class="page-hero" id="index-banner" data-label="Our fleet">
-        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/gallery/ODC/ODC%20(9).jpg" alt="" width="1280" height="576" /></div>
+        <div class="page-hero-media"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(9).avif" /><img data-parallax="0.2" src="./content/web/gallery/ODC/ODC%20(9).jpg" alt="" width="1280" height="576" /></picture></div>
         <div class="wrap">
           <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Our fleet</span></nav>
           <h1>
@@ -113,7 +125,7 @@
 
           <div class="fs-grid">
             <article class="fs-card" id="flatbed" data-fade>
-              <div class="fs-media"><img src="./content/web/gallery/ODC/ODC%20(9).jpg" alt="Plant equipment loaded on an Omkara flatbed trailer" width="1280" height="576" loading="lazy" decoding="async" /></div>
+              <div class="fs-media"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(9).avif" /><img src="./content/web/gallery/ODC/ODC%20(9).jpg" alt="Plant equipment loaded on an Omkara flatbed trailer" width="1280" height="576" loading="lazy" decoding="async" /></picture></div>
               <div class="fs-body">
                 <h3 class="disp">Flatbed trailers</h3>
                 <p>Heavy and long loads: machinery, steel, plant equipment and project cargo.</p>
@@ -143,7 +155,7 @@
             </article>
 
             <article class="fs-card" id="open-trucks" data-fade>
-              <div class="fs-media"><img src="./content/web/gallery/ODC/ODC%20(13).jpg" alt="Omkara open-body truck with its load covered by tarpaulin" width="1280" height="960" loading="lazy" decoding="async" /></div>
+              <div class="fs-media"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(13).avif" /><img src="./content/web/gallery/ODC/ODC%20(13).jpg" alt="Omkara open-body truck with its load covered by tarpaulin" width="1280" height="960" loading="lazy" decoding="async" /></picture></div>
               <div class="fs-body">
                 <h3 class="disp">Open-body trucks</h3>
                 <p>Full truckloads of industrial and commercial goods, covered with tarpaulin.</p>
@@ -248,7 +260,7 @@
           </div>
           <div class="split-media">
             <div class="frame svc-frame" data-reveal>
-              <img data-zoom src="./content/web/gallery/ODC/ODC%20(18).jpg" alt="Heavy equipment being lifted onto an Omkara truck by crane" width="1280" height="960" loading="lazy" />
+              <picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(18).avif" /><img data-zoom src="./content/web/gallery/ODC/ODC%20(18).jpg" alt="Heavy equipment being lifted onto an Omkara truck by crane" width="1280" height="960" loading="lazy" /></picture>
             </div>
           </div>
         </div>
@@ -260,7 +272,6 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
     <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>

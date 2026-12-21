@@ -3,6 +3,20 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Set the animation state before the first paint so content does not
+         flash and then fade in again. js/motion.js takes over; if it has not
+         started within 6 seconds, show everything without animation. -->
+    <script>
+      (function (d) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (window.OmkaraMotion && window.OmkaraMotion.started) return;
+          d.classList.remove("motion");
+          d.classList.add("motion-off");
+        }, 6000);
+      })(document.documentElement);
+    </script>
     <title>गोपनीयता नीति | ओमकारा ट्रांसपोर्ट प्रा. लि.</title>
     <meta
       name="description"
@@ -53,12 +67,14 @@
     </script>
 
     <!-- CSS  -->
+    <!-- Latin fonts are served from fonts/ (@font-face rules in css/style.css).
+         Preload the display and text fonts, which every page uses at the top. -->
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Devanagari lettering for the Hindi pages -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400..800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
     <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
   <body data-page="privacy">
@@ -66,7 +82,7 @@
 
     <main id="main">
       <section class="page-hero" id="index-banner" data-label="गोपनीयता नीति">
-        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/gallery/Random/Random%20(15).jpg" alt="" width="1440" height="581" /></div>
+        <div class="page-hero-media"><picture><source type="image/avif" srcset="./content/web/gallery/Random/Random%20(15).avif" /><img data-parallax="0.2" src="./content/web/gallery/Random/Random%20(15).jpg" alt="" width="1440" height="581" /></picture></div>
         <div class="wrap">
           <nav class="crumbs" aria-label="पेज का रास्ता" data-fade><a href="hi.html">होम</a><span aria-hidden="true">/</span><span>गोपनीयता नीति</span></nav>
           <h1>
@@ -97,7 +113,7 @@
             </ol>
           </nav>
           <div class="legal-body">
-            <p class="legal-meta">अंतिम अपडेट: <time datetime="2026-12-18">18 दिसंबर 2026</time> · <a href="privacy.html" hreflang="en" lang="en">Read this policy in English</a></p>
+            <p class="legal-meta">अंतिम अपडेट: <time datetime="2026-12-21">21 दिसंबर 2026</time> · <a href="privacy.html" hreflang="en" lang="en">Read this policy in English</a></p>
             <p class="lead">यह नीति बताती है कि ओमकारा ट्रांसपोर्ट प्रा. लि. इस वेबसाइट के ज़रिए कौन-सी जानकारी लेती है, क्यों लेती है, और आपके पास क्या विकल्प हैं। इसमें बताया गया है कि हम भारत के डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (“DPDP अधिनियम”) के तहत व्यक्तिगत डेटा को कैसे संभालते हैं।</p>
             <h2 class="legal-glance-h">संक्षेप में</h2>
             <ul class="legal-glance">
@@ -145,15 +161,15 @@
 <li><b>Web3Forms</b> हमारी वेबसाइट के फ़ॉर्म हमारे इनबॉक्स तक पहुँचाता है, और हमारी <b>ईमेल सेवा</b> हमें मिले संदेश सँभालकर रखती है।</li>
 <li><b>आपका ईमेल ऐप या WhatsApp (Meta)</b>, अगर आप फ़ॉर्म उस तरीके से भेजते हैं। ये संदेश आपकी ईमेल सेवा और WhatsApp की अपनी गोपनीयता नीतियों के अंतर्गत भी आते हैं।</li>
 <li><b>Google Analytics</b> वेबसाइट पर आने वालों की गिनती करता है (देखें <a href="#cookies">कुकीज़ और एनालिटिक्स</a>)।</li>
-<li><b>Google Maps</b> हमारे संपर्क पेज पर नक्शा दिखाता है, और <b>YouTube</b> हमारे होम पेज पर वीडियो चलाता है। ये केवल अपने-अपने पेज पर लोड होते हैं।</li>
-<li><b>Google Fonts</b> और <b>jQuery CDN</b> वेबसाइट के फ़ॉन्ट और एक स्क्रिप्ट देते हैं। आपका ब्राउज़र इन्हें सीधे लाता है, इसलिए इन सेवाओं को आपका IP पता दिखता है।</li>
+<li><b>Google Maps</b> हमारे संपर्क पेज पर नक्शा दिखाता है, और <b>YouTube</b> हमारे होम पेज पर वीडियो चलाता है। नक्शा केवल उसी पेज पर लोड होता है, और वीडियो केवल तब जब आप उसे चलाते हैं।</li>
+<li><b>Google Fonts</b> हमारे हिंदी पेजों के लिए देवनागरी फ़ॉन्ट देता है। उन पेजों पर आपका ब्राउज़र इन्हें सीधे लाता है, इसलिए Google को आपका IP पता दिखता है। बाकी सभी फ़ॉन्ट हमारी अपनी वेबसाइट से आते हैं।</li>
 </ul>
 <p>इनमें से कुछ सेवाएँ डेटा भारत के बाहर रखती हैं। जब क़ानून की ज़रूरत हो, जैसे पुलिस, अदालत या टैक्स विभाग के लिए, तब भी हम जानकारी साझा कर सकते हैं। हम आपका व्यक्तिगत डेटा न बेचते हैं, न किराये पर देते हैं।</p>
           </section>
           <section class="legal-sec" id="cookies" aria-labelledby="cookies-h">
             <h2 id="cookies-h"><span class="legal-n">05</span>कुकीज़ और एनालिटिक्स</h2>
 <p>हमारी अपनी वेबसाइट कोई कुकी नहीं लगाती और आपके डिवाइस पर कुछ भी सेव नहीं करती।</p>
-<p>Google Analytics कुकीज़ (<code>_ga</code> और <code>_ga_…</code> नाम से) लगाता है, ताकि अलग-अलग विज़िट पहचान सके और दोबारा आने वालों की गिनती कर सके। YouTube वीडियो और Google Map लोड होने पर अपनी कुकीज़ लगा सकते हैं। हम वीडियो YouTube के प्राइवेसी-एन्हांस्ड मोड (youtube-nocookie.com) में लोड करते हैं, जो वीडियो चलाने तक ट्रैकिंग सीमित रखने के लिए बना है।</p>
+<p>Google Analytics कुकीज़ (<code>_ga</code> और <code>_ga_…</code> नाम से) लगाता है, ताकि अलग-अलग विज़िट पहचान सके और दोबारा आने वालों की गिनती कर सके। Google Map लोड होने पर अपनी कुकीज़ लगा सकता है। YouTube वीडियो केवल तब लोड होता है जब आप उसे चलाते हैं, YouTube के प्राइवेसी-एन्हांस्ड मोड (youtube-nocookie.com) में, और तब वह अपनी कुकीज़ लगा सकता है।</p>
 <p>आप अपने ब्राउज़र की सेटिंग में कुकीज़ रोक या हटा सकते हैं, या Google का <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics ऑप्ट-आउट ब्राउज़र ऐड-ऑन</a> लगा सकते हैं। कुकीज़ के बिना भी वेबसाइट पूरी तरह काम करती है।</p>
           </section>
           <section class="legal-sec" id="how-long-we-keep-it" aria-labelledby="how-long-we-keep-it-h">
@@ -215,7 +231,6 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
     <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>

@@ -13,7 +13,7 @@
   "use strict";
 
   var RED = "#E10A0A";
-  var LOGO = "./content/logo%20omkara%20bg.png";
+  var LOGO = "./content/web/logo-omkara.png";
   var seed = 7;
   function rnd() {
     seed = (seed * 16807) % 2147483647;

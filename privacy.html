@@ -3,6 +3,20 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Set the animation state before the first paint so content does not
+         flash and then fade in again. js/motion.js takes over; if it has not
+         started within 6 seconds, show everything without animation. -->
+    <script>
+      (function (d) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (window.OmkaraMotion && window.OmkaraMotion.started) return;
+          d.classList.remove("motion");
+          d.classList.add("motion-off");
+        }, 6000);
+      })(document.documentElement);
+    </script>
     <title>Privacy Policy | Omkara Transport Pvt. Ltd.</title>
     <meta
       name="description"
@@ -53,12 +67,10 @@
     </script>
 
     <!-- CSS  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Latin fonts are served from fonts/ (@font-face rules in css/style.css).
+         Preload the display and text fonts, which every page uses at the top. -->
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link href="css/style.css" type="text/css" rel="stylesheet" />
   </head>
   <body data-page="privacy">
@@ -66,7 +78,7 @@
 
     <main id="main">
       <section class="page-hero" id="index-banner" data-label="Privacy Policy">
-        <div class="page-hero-media"><img data-parallax="0.2" src="./content/web/gallery/Random/Random%20(15).jpg" alt="" width="1440" height="581" /></div>
+        <div class="page-hero-media"><picture><source type="image/avif" srcset="./content/web/gallery/Random/Random%20(15).avif" /><img data-parallax="0.2" src="./content/web/gallery/Random/Random%20(15).jpg" alt="" width="1440" height="581" /></picture></div>
         <div class="wrap">
           <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Privacy Policy</span></nav>
           <h1>
@@ -97,7 +109,7 @@
             </ol>
           </nav>
           <div class="legal-body">
-            <p class="legal-meta">Last updated: <time datetime="2026-12-18">18 December 2026</time> · <a href="privacy-hi.html" hreflang="hi" lang="hi">यह नीति हिंदी में पढ़ें</a></p>
+            <p class="legal-meta">Last updated: <time datetime="2026-12-21">21 December 2026</time> · <a href="privacy-hi.html" hreflang="hi" lang="hi">यह नीति हिंदी में पढ़ें</a></p>
             <p class="lead">This policy explains what information Omkara Transport Pvt. Ltd. collects through this website, why we collect it, and the choices you have. It describes how we handle personal data under India’s Digital Personal Data Protection Act, 2023 (the “DPDP Act”).</p>
             <h2 class="legal-glance-h">In short</h2>
             <ul class="legal-glance">
@@ -145,15 +157,15 @@
 <li><b>Web3Forms</b> delivers our website forms to our inbox, and our <b>email provider</b> stores the messages we receive.</li>
 <li><b>Your email app or WhatsApp (Meta)</b>, if you choose to send a form that way. Those messages are also covered by your email provider’s and WhatsApp’s own privacy policies.</li>
 <li><b>Google Analytics</b> measures website visits (see <a href="#cookies">Cookies and analytics</a>).</li>
-<li><b>Google Maps</b> shows the map on our Contact page, and <b>YouTube</b> plays the video on our home page. Each loads only on that page.</li>
-<li><b>Google Fonts</b> and the <b>jQuery CDN</b> supply the website’s fonts and one script. Your browser fetches them directly, so these providers see your IP address.</li>
+<li><b>Google Maps</b> shows the map on our Contact page, and <b>YouTube</b> plays the video on our home page. The map loads only on that page, and the video only when you press play.</li>
+<li><b>Google Fonts</b> supplies the Hindi lettering on our Hindi pages. On those pages your browser fetches it directly, so Google sees your IP address. All other fonts come from our own website.</li>
 </ul>
 <p>Some of these providers store data outside India. We may also share information when the law requires it, for example with the police, courts or tax authorities. We do not sell or rent your personal data.</p>
           </section>
           <section class="legal-sec" id="cookies" aria-labelledby="cookies-h">
             <h2 id="cookies-h"><span class="legal-n">05</span>Cookies and analytics</h2>
 <p>Our own website does not set cookies and does not store anything on your device.</p>
-<p>Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_…</code>) to tell visits apart and count returning visitors. The YouTube video and the Google Map can set their own cookies when they load. We load the video in YouTube’s privacy-enhanced mode (youtube-nocookie.com), which is designed to limit tracking until you play it.</p>
+<p>Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_…</code>) to tell visits apart and count returning visitors. The Google Map can set its own cookies when it loads. The YouTube video loads only when you press play, in YouTube’s privacy-enhanced mode (youtube-nocookie.com), and can then set its own cookies.</p>
 <p>You can block or delete cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. The website works fully without cookies.</p>
           </section>
           <section class="legal-sec" id="how-long-we-keep-it" aria-labelledby="how-long-we-keep-it-h">
@@ -214,7 +226,6 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
     <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
