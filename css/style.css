@@ -331,6 +331,9 @@ textarea {
 }
 .sec-night {
   background: var(--night);
+  /* soft red light, kept clear of the section's top edge where curves join */
+  background-image: radial-gradient(760px 520px at 100% 62%, rgba(225, 10, 10, 0.11), transparent 70%),
+    radial-gradient(620px 460px at 0% 30%, rgba(255, 106, 96, 0.06), transparent 70%);
   color: #fff;
 }
 .sec-paper {
@@ -482,9 +485,10 @@ html.menu-open .hdr {
 .logo-plate:hover {
   transform: scale(1.04);
 }
+/* header logo: the lockup without its tagline line, so the name reads larger */
 .logo-plate img {
   display: block;
-  height: 46px;
+  height: 40px;
   width: auto;
 }
 .hnav {
@@ -1370,6 +1374,14 @@ html.motion [data-split].in .wi {
   .push-right {
     margin-left: 0;
   }
+  .ceo-media:has(.push-right)::before {
+    left: 0;
+    right: auto;
+  }
+  .ceo-media::before,
+  .ceo-media:has(.push-right)::before {
+    transform: translate(10px, 12px);
+  }
 }
 
 /* ---------- Focus list (home) ---------- */
@@ -1531,6 +1543,108 @@ html.motion [data-split].in .wi {
   gap: 24px;
   margin-bottom: clamp(36px, 5vw, 60px);
 }
+/* Road clip: a short muted loop tucked over the video frame's top-right
+   corner (index.html, hi.html; played by initRoadClip in js/init.js) */
+.road-clip {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: clamp(130px, 13vw, 184px);
+  margin: 0 clamp(10px, 3vw, 44px) calc(-1 * clamp(120px, 13vw, 190px)) auto;
+}
+.road-clip-card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #1c1d22;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: rotate(4deg);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s;
+}
+.road-clip video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.road-clip-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 999px;
+  background: rgba(17, 17, 20, 0.74);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.road-clip-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.road-clip-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 2.4s ease-out infinite;
+}
+.road-clip-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 17, 20, 0.62);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.road-clip-btn[hidden] {
+  display: none;
+}
+.road-clip-btn .i-play,
+.road-clip-btn.is-paused .i-pause {
+  display: none;
+}
+.road-clip-btn.is-paused .i-play {
+  display: block;
+}
+.road-clip-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .road-clip:hover .road-clip-card {
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 40px 90px rgba(225, 10, 10, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+  .road-clip-btn:hover {
+    background: var(--red);
+  }
+}
+/* Phones: no clip (it never downloads, see initRoadClip) */
+@media (max-width: 700px) {
+  .road-clip {
+    display: none;
+  }
+}
 
 /* ---------- CEO ---------- */
 .ceo-media {
@@ -1538,7 +1652,29 @@ html.motion [data-split].in .wi {
   padding-bottom: 70px;
 }
 .ceo-media .arch {
+  position: relative;
+  z-index: 1;
   width: min(100%, 500px);
+}
+.ceo-media .arch img {
+  object-position: var(--pos, 50% 30%);
+}
+.ceo-media::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(100%, 500px);
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--r-lg) var(--r-lg);
+  background: var(--blush);
+  transform: translate(-18px, 18px);
+}
+/* the director's arch sits on the right: its block falls the other way */
+.ceo-media:has(.push-right)::before {
+  left: auto;
+  right: 0;
+  transform: translate(18px, 18px);
 }
 .ceo-media .arch a {
   display: block;
@@ -1547,6 +1683,7 @@ html.motion [data-split].in .wi {
 }
 .ceo-sig {
   position: absolute;
+  z-index: 2; /* above the photo's arch (z-index 1) */
   right: 0;
   bottom: 0;
   background: var(--ink);
@@ -2165,17 +2302,45 @@ html:has(.hdr:not(.hide)) .gal-tabs {
 .sec-night .stats {
   border-color: rgba(255, 255, 255, 0.16);
 }
+.stats > div {
+  position: relative;
+  padding: 4px 0 4px 22px;
+  border-left: 1px solid rgba(17, 17, 20, 0.14);
+}
+/* a short red tick on each divider */
+.stats > div::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 34px;
+  background: var(--red);
+}
+.sec-night .stats > div {
+  border-color: rgba(255, 255, 255, 0.16);
+}
 .stats dt {
-  font-size: clamp(40px, 4vw, 60px);
+  font-size: clamp(42px, 4.4vw, 66px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-plus {
+  color: var(--red);
+  margin-left: 0.04em;
+}
+.sec-night .stat-plus {
+  color: var(--red-l);
 }
 .stats dd {
-  margin: 8px 0 0;
-  font-size: 13.5px;
-  color: #5a5d66;
-  max-width: 22ch;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 24ch;
 }
 .sec-night .stats dd {
-  color: var(--mute);
+  color: rgba(255, 255, 255, 0.74);
 }
 @media (max-width: 800px) {
   .stats {
@@ -3047,56 +3212,9 @@ a.ct:hover {
 .map-frame:focus-within iframe {
   filter: none;
 }
-.bank {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-.bank th,
-.bank td {
-  text-align: left;
-  padding: 20px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  vertical-align: top;
-  font-size: clamp(16px, 1.5vw, 20px);
-}
-.bank tr:last-child th,
-.bank tr:last-child td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-.bank th {
-  width: 34%;
-  font-weight: 500;
-  color: var(--mute);
-  padding-right: 20px;
-}
-.bank td {
-  font-family: var(--display);
-  font-stretch: 108%;
-  font-weight: 700;
-  font-size: clamp(18px, 1.8vw, 24px);
-  letter-spacing: 0.01em;
-}
 @media (max-width: 900px) {
   .contact-trio {
     grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 560px) {
-  .bank th,
-  .bank td {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0 !important;
-  }
-  .bank th {
-    padding-top: 18px;
-    margin-top: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-  }
-  .bank td {
-    padding: 4px 0 18px;
   }
 }
 
@@ -3296,33 +3414,6 @@ a.ct:hover {
 .enq-status.is-error {
   background: rgba(225, 10, 10, 0.12);
   border-color: rgba(255, 106, 96, 0.5);
-}
-
-/* bank details: payment-fraud notice */
-.bank-warn {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin: 26px 0 0;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: rgba(225, 10, 10, 0.1);
-  border: 1px solid rgba(255, 106, 96, 0.4);
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
-}
-.bank-warn svg {
-  flex: none;
-  margin-top: 1px;
-  color: var(--red-l);
-}
-.bank-warn b {
-  color: #fff;
-}
-.bank-warn a {
-  color: #fff;
-  white-space: nowrap;
 }
 
 /* membership card without a website */
@@ -4469,6 +4560,25 @@ html.fx-pointer :is(.office, .member, .dir-branch):hover::after {
   }
   .dir-branch:active {
     transform: translateY(-4px) scale(0.98);
+  }
+}
+
+/* ---------- Grain ----------
+   A fine film grain over the whole page: light specks that show on the dark
+   sections and all but vanish on paper. One fixed layer, so it costs nothing
+   while scrolling; it sits under the lightbox. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: url("../content/web/grain.png");
+  opacity: 0.25;
+}
+@media print {
+  body::after {
+    display: none;
   }
 }
 

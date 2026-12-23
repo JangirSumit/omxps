@@ -96,6 +96,8 @@ var STRINGS = {
     closeViewer: "Close image viewer",
     prevImage: "Previous image",
     nextImage: "Next image",
+    pauseClip: "Pause the road clip",
+    playClip: "Play the road clip",
     sending: "Sending…",
     enquiryNoun: "enquiry",
     sendEnquiry: "Send enquiry",
@@ -157,6 +159,8 @@ var STRINGS = {
     closeViewer: "फ़ोटो व्यूअर बंद करें",
     prevImage: "पिछली फ़ोटो",
     nextImage: "अगली फ़ोटो",
+    pauseClip: "सड़क वाली क्लिप रोकें",
+    playClip: "सड़क वाली क्लिप चलाएँ",
     sending: "भेजा जा रहा है…",
     enquiryNoun: "पूछताछ",
     sendEnquiry: "पूछताछ भेजें",
@@ -323,6 +327,7 @@ function boot() {
   initOfficeMap();
   initFleetNav();
   initVideo();
+  initRoadClip();
   if (window.OmkaraMotion) window.OmkaraMotion.init();
   else {
     // No motion layer: show everything the <head> script had hidden.
@@ -352,7 +357,7 @@ function getNavBar() {
   <header id="hdr" class="hdr">
     <div class="hdr-in">
       <a id="logo-container" href="${localHref("index.html")}" class="logo-plate" aria-label="${t("home")}">
-        <img src="./content/web/logo-omkara.png" alt="Omkara Transport Pvt. Ltd. — The Professional Carrier With Personal Care" width="687" height="381" />
+        <img src="./content/web/logo-omkara-header.png" alt="Omkara Transport Pvt. Ltd. — The Professional Carrier With Personal Care" width="330" height="106" />
       </a>
       <nav class="hnav" aria-label="Main">${links}</nav>
       ${sw}
@@ -537,25 +542,33 @@ function picture(src, imgAttrs) {
   return avif ? `<picture><source type="image/avif" srcset="${avif}" />${img}</picture>` : img;
 }
 
-/* Thumbnail sizes (width, height), in photo order, so the grid keeps its
-   shape while photos load. Update these if gallery photos change. */
+/* Thumbnail sizes (width, height), so the grid keeps its shape while photos
+   load. ODC: in photo order. Random: keyed by file number, because some
+   numbers were removed. Update these if gallery photos change. */
 var THUMB_SIZES = {
   ODC: [[720,540],[720,540],[324,720],[324,720],[720,324],[324,720],[324,720],[324,720],[720,324],[540,720],[540,720],[720,540],[720,540],[540,720],[540,720],[540,720],[540,720],[720,540],[720,540]],
-  Random: [[720,290],[349,720],[349,720],[349,720],[349,720],[349,720],[349,720],[349,720],[720,291],[349,720],[629,656],[629,656],[720,291],[349,720],[720,291],[720,291],[349,720],[538,720],[538,720],[538,720],[538,720]],
+  Random: {1:[720,290],2:[349,720],3:[349,720],4:[349,720],5:[349,720],6:[349,720],7:[349,720],8:[349,720],9:[720,291],15:[720,291],16:[720,291],17:[349,720],22:[720,480],23:[720,495],24:[405,720]},
 };
 
+/* "Others" photos shown on the gallery page, in display order (file numbers
+   in content/web/gallery/Random; 10-14 and 18-21 were taken out). */
+var RANDOM_PHOTOS = [22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 24, 15, 16, 17, 23];
+
 function sizeAttrs(folder, n) {
-  var wh = THUMB_SIZES[folder] && THUMB_SIZES[folder][n - 1];
+  var sizes = THUMB_SIZES[folder];
+  var wh = sizes && (Array.isArray(sizes) ? sizes[n - 1] : sizes[n]);
   return wh ? `width="${wh[0]}" height="${wh[1]}"` : "";
 }
 
-function galleryItem(folder, file, n, total, group, caption) {
+/* n is the position shown to visitors; fileN (optional) the photo's file
+   number when it differs. */
+function galleryItem(folder, file, n, total, group, caption, fileN) {
   var full = webImage(folder, file, false);
   var src = webImage(folder, file, true);
   return `
     <figure class="gal-item" data-fade data-delay="${((n - 1) % 3) * 0.08}">
       <a href="${full}" class="gal-link" data-lightbox="${group}" data-caption="${caption} · ${n} of ${total}" aria-label="Open ${caption} photo ${n} of ${total}">
-        ${picture(src, `alt="${caption} photo ${n} by Omkara Transport" ${sizeAttrs(folder, n)} loading="lazy" decoding="async"`)}
+        ${picture(src, `alt="${caption} photo ${n} by Omkara Transport" ${sizeAttrs(folder, fileN || n)} loading="lazy" decoding="async"`)}
       </a>
     </figure>`;
 }
@@ -587,11 +600,11 @@ function renderODCImages() {
 }
 
 function renderRandomImages() {
-  var total = 21;
+  var total = RANDOM_PHOTOS.length;
   var html = "";
-  for (let n = 1; n <= total; n++) {
-    html += galleryItem("Random", `Random (${n}).jpg`, n, total, "others", "Omkara on the road");
-  }
+  RANDOM_PHOTOS.forEach(function (file, i) {
+    html += galleryItem("Random", `Random (${file}).jpg`, i + 1, total, "others", "Omkara on the road", file);
+  });
   appendHtml(".img-gallery-random .gal-grid", html);
   setText(".img-gallery-random .gal-count", total + " photos");
 }
@@ -1243,6 +1256,66 @@ function initVideo() {
       track("play_video", { page: currentPage() });
     });
   });
+}
+
+/* ---------- Road clip: short muted loop beside "On the road" ----------
+   The clip has no sound track and the element is muted. It never autoplays
+   by attribute: it plays only while on screen, never with
+   prefers-reduced-motion or Save-Data, and downloads nothing until it is
+   near the screen (preload="none"; the poster comes from data-poster).
+   Hidden on phones by CSS, so nothing of it loads there.
+   The button pauses and resumes it. */
+function initRoadClip() {
+  var video = document.querySelector("[data-road-clip]");
+  if (!video) return;
+  var btn = document.querySelector("[data-road-clip-btn]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var userPaused = false;
+  var visible = false;
+  video.muted = true;
+  function canPlay() {
+    return !reduce.matches && !saveData;
+  }
+  function sync() {
+    var play = canPlay() && !userPaused && visible && !document.hidden;
+    if (play && video.paused) {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    } else if (!play && !video.paused) {
+      video.pause();
+    }
+  }
+  function setBtn() {
+    if (!btn) return;
+    btn.hidden = !canPlay();
+    btn.classList.toggle("is-paused", userPaused);
+    btn.setAttribute("aria-label", t(userPaused ? "playClip" : "pauseClip"));
+  }
+  if (btn) {
+    btn.addEventListener("click", function () {
+      userPaused = !userPaused;
+      setBtn();
+      sync();
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible && !video.getAttribute("poster") && video.getAttribute("data-poster")) {
+        video.poster = video.getAttribute("data-poster");
+      }
+      sync();
+    }, { rootMargin: "200px 0px" }).observe(video);
+  }
+  document.addEventListener("visibilitychange", sync);
+  if (reduce.addEventListener) {
+    reduce.addEventListener("change", function () {
+      setBtn();
+      sync();
+    });
+  }
+  setBtn();
 }
 
 /* ---------- Fleet: previous / next on touch and small screens ---------- */

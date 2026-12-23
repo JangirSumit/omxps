@@ -27,9 +27,10 @@
     <link rel="alternate" hreflang="en" href="https://www.omkaratransport.com/" />
     <link rel="alternate" hreflang="hi" href="https://www.omkaratransport.com/hi.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.omkaratransport.com/" />
-    <link rel="icon" type="image/png" sizes="32x32" href="content/web/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="content/web/icon-512.png" />
-    <link rel="apple-touch-icon" href="content/web/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="content/web/icons/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="content/web/icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="content/web/icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="content/web/icons/apple-touch-icon.png" />
 
     <!-- Link previews (WhatsApp, LinkedIn, Facebook, X) -->
     <meta property="og:type" content="website" />
@@ -208,9 +209,9 @@
           </div>
 
           <dl class="stats stats-home">
-            <div data-fade><dt class="disp"><span data-count="27" data-years-since="1999">27</span>+</dt><dd>years on India's highways, since 1999</dd></div>
+            <div data-fade><dt class="disp"><span data-count="27" data-years-since="1999">27</span><span class="stat-plus">+</span></dt><dd>years on India's highways, since 1999</dd></div>
             <div data-fade data-delay="0.08"><dt class="disp"><span data-count="600">600</span></dt><dd>trucks on the road</dd></div>
-            <div data-fade data-delay="0.16"><dt class="disp"><span data-count="500">500</span>+</dt><dd>transport and logistics professionals</dd></div>
+            <div data-fade data-delay="0.16"><dt class="disp"><span data-count="500">500</span><span class="stat-plus">+</span></dt><dd>transport and logistics professionals</dd></div>
             <div data-fade data-delay="0.24"><dt class="disp"><span data-count="22">22</span></dt><dd>branch offices, plus the Delhi head office</dd></div>
           </dl>
 
@@ -329,10 +330,19 @@
               <span class="disp" data-split>On the road</span>
               <span class="serif accent" data-split data-delay="0.15">with Omkara.</span>
             </h2>
+            <div class="road-clip" data-fade data-delay="0.25">
+              <div class="road-clip-card">
+                <video data-road-clip muted loop playsinline disablepictureinpicture preload="none" data-poster="./content/web/road-clip-poster.jpg" width="528" height="944" aria-hidden="true" tabindex="-1">
+                  <source src="./content/web/road-clip.mp4" type="video/mp4" />
+                </video>
+                <span class="road-clip-tag" aria-hidden="true"><span class="road-clip-dot"></span>On the move</span>
+                <button type="button" class="road-clip-btn" data-road-clip-btn aria-label="Pause the road clip" hidden><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg></button>
+              </div>
+            </div>
           </div>
           <div class="video-frame" data-reveal>
             <button type="button" class="yt-facade" data-yt="cP4ya-t9RME" data-yt-title="Omkara Transport on YouTube" aria-label="Play video: Omkara Transport on YouTube">
-              <picture><source type="image/avif" srcset="./content/web/video-poster.avif" /><img src="./content/web/video-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /></picture>
+              <picture><source type="image/avif" srcset="./content/web/video-poster-road.avif" /><img src="./content/web/video-poster-road.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /></picture>
               <span class="yt-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
             </button>
           </div>
@@ -346,7 +356,7 @@
           <div class="split-media ceo-media">
             <div class="arch" data-reveal>
               <a href="./content/md.jpg" data-lightbox="ceo" data-caption="Om Prakash Jangid, Managing Director" aria-label="Enlarge photo of Om Prakash Jangid">
-                <picture><source type="image/avif" srcset="./content/md.avif" /><img data-zoom src="./content/md.jpg" alt="Om Prakash Jangid, Managing Director, at his desk" width="735" height="735" loading="lazy" /></picture>
+                <picture><source type="image/avif" srcset="./content/md.avif" /><img data-zoom src="./content/md.jpg" alt="Portrait of Om Prakash Jangid, Managing Director" width="800" height="1000" loading="lazy" /></picture>
               </a>
             </div>
             <div class="ceo-sig" data-fade data-delay="0.4">
