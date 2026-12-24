@@ -24,7 +24,7 @@
  * Without attributes: .mag buttons lean to the mouse; with a mouse the hero
  * scene shifts by depth, cards (.office, .member, .dir-branch) carry a glow
  * under the pointer and photos (.gal-link, .hg-frame) tilt towards it; on
- * touch screens .focus-it and .pillar take their hover look while centred.
+ * touch screens .pillar takes its hover look while centred.
  *
  * With prefers-reduced-motion everything is shown in its final state.
  */
@@ -331,9 +331,9 @@
       });
     });
 
-    // Touch screens have no hover: focus items and pillars take their hover
+    // Touch screens have no hover: pillars take their hover
     // look while they sit in the middle of the screen.
-    $$(".focus-it, .pillar").forEach(function (el) {
+    $$(".pillar").forEach(function (el) {
       scrubbers.push(function () {
         var on = false;
         if (!hoverable.matches) {

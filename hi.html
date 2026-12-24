@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" class="day">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,10 +9,10 @@
     <script>
       (function (d) {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        d.classList.add("motion");
+        d.classList.add("motion", "world-on");
         setTimeout(function () {
           if (window.OmkaraMotion && window.OmkaraMotion.started) return;
-          d.classList.remove("motion");
+          d.classList.remove("motion", "world-on");
           d.classList.add("motion-off");
         }, 6000);
       })(document.documentElement);
@@ -20,9 +20,9 @@
     <title>ओमकारा ट्रांसपोर्ट प्रा. लि. | रोड फ्रेट, हेवी लिफ्ट और ODC परिवहन, दिल्ली</title>
     <meta
       name="description"
-      content="ओमकारा ट्रांसपोर्ट प्रा. लि. — दिल्ली स्थित IBA-स्वीकृत ट्रांसपोर्टर। ट्रकलोड माल, पार्सल सेवा, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और पूरे भारत में बंदरगाह कंटेनर परिवहन।"
+      content="ओमकारा ट्रांसपोर्ट प्रा. लि. — दिल्ली स्थित IBA-स्वीकृत ट्रांसपोर्टर। ट्रकलोड माल, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और पूरे भारत में बंदरगाह कंटेनर परिवहन।"
     />
-    <meta name="theme-color" content="#0A0A0D" />
+    <meta name="theme-color" content="#F3F1EC" />
     <link rel="canonical" href="https://www.omkaratransport.com/hi.html" />
     <link rel="alternate" hreflang="en" href="https://www.omkaratransport.com/" />
     <link rel="alternate" hreflang="hi" href="https://www.omkaratransport.com/hi.html" />
@@ -36,7 +36,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Omkara Transport Pvt. Ltd." />
     <meta property="og:title" content="ओमकारा ट्रांसपोर्ट प्रा. लि. | रोड फ्रेट, हेवी लिफ्ट और ODC परिवहन, दिल्ली" />
-    <meta property="og:description" content="ओमकारा ट्रांसपोर्ट प्रा. लि. — दिल्ली स्थित IBA-स्वीकृत ट्रांसपोर्टर। ट्रकलोड माल, पार्सल सेवा, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और पूरे भारत में बंदरगाह कंटेनर परिवहन।" />
+    <meta property="og:description" content="ओमकारा ट्रांसपोर्ट प्रा. लि. — दिल्ली स्थित IBA-स्वीकृत ट्रांसपोर्टर। ट्रकलोड माल, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और पूरे भारत में बंदरगाह कंटेनर परिवहन।" />
     <meta property="og:url" content="https://www.omkaratransport.com/hi.html" />
     <meta property="og:image" content="https://www.omkaratransport.com/content/web/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -91,57 +91,63 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
     <link href="css/style.css" type="text/css" rel="stylesheet" />
+    <link href="css/world.css" type="text/css" rel="stylesheet" />
   </head>
   <body data-page="home">
     <div class="page-nav-bar"></div>
 
     <main id="main">
-      <!-- Hero: one overnight run on the national highway -->
-      <section id="home" class="hero" data-label="होम">
-        <div class="hero-scene-wrap" data-scene="hero"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-copy wrap">
-          <h1 class="hero-h">
-            <span class="kicker" data-hero-fade style="--d: 0.1s">ओमकारा ट्रांसपोर्ट प्रा. लि. में आपका स्वागत है</span>
-            <span class="disp l1" data-split data-delay="0.2">भारत को गति,</span>
-            <span class="serif l2" data-split data-delay="0.35">व्यक्तिगत देखभाल के साथ।</span>
-          </h1>
-          <div class="hero-sub" data-hero-fade>
-            <p>
-              ट्रकलोड माल, पार्सल सेवा, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और बंदरगाह कंटेनर परिवहन — पूरे भारत में, ओमकारा ट्रांसपोर्ट प्रा. लि. द्वारा।
-            </p>
-            <div class="hero-actions">
-              <a href="contact-hi.html#enquiry" class="btn btn-red mag"
-                ><span>कोटेशन लें</span
-                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
-              ></a>
-              <a href="services-hi.html" class="btn btn-ghost">हमारी सेवाएँ</a>
+      <!-- The journey: a miniature world that moves with the scroll (js/world.js, css/world.css) -->
+      <section id="home" data-day data-label="होम">
+        <div id="stage">
+          <picture class="w-still"><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/yard-phone.avif" /><source type="image/avif" srcset="./content/web/world/yard-wide.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/yard-phone.jpg" /><img src="./content/web/world/yard-wide.jpg" alt="" width="1800" height="1013" fetchpriority="high" /></picture>
+          <canvas id="world" aria-hidden="true"></canvas>
+          <div class="w-shade"></div>
+          <div class="w-panel w-first" data-panel data-from="0" data-to="0.09"><div>
+            <p class="kicker">ओमकारा ट्रांसपोर्ट प्रा. लि. में आपका स्वागत है</p>
+            <h1><span class="disp">भारत को गति,</span> <span class="serif">व्यक्तिगत देखभाल के साथ।</span></h1>
+            <p class="w-t">ट्रकलोड माल, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और बंदरगाह कंटेनर परिवहन — पूरे भारत में।</p>
+            <div class="w-acts">
+              <a class="btn btn-red mag" href="contact-hi.html#enquiry"><span>कोटेशन लें</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a class="btn btn-outline" href="#after-journey">सीधे आगे जाएँ</a>
             </div>
-          </div>
+            <form class="w-trk" action="track.html#track" method="get">
+              <label for="trk-lr">अपना माल ट्रैक करें</label>
+              <div><input id="trk-lr" name="lr" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LR / GR नंबर" /><button type="submit" class="btn btn-red">ट्रैक करें</button></div>
+            </form>
+            <p class="w-fine"><b>IBA स्वीकृत</b> · कोड DLO-1879</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.12" data-to="0.225"><div>
+            <h2><span class="disp">वेयरहाउसिंग</span> <span class="serif">और लोडिंग।</span></h2>
+            <p class="w-t">प्रशिक्षित स्टाफ़ और कुशल लोडिंग टीमें हर कंसाइनमेंट को पिकअप से डिलीवरी तक सावधानी से संभालती हैं।</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.27" data-to="0.41"><div>
+            <h2><span class="disp">एक राज्य से दूसरे राज्य,</span> <span class="serif">हमारे अपने ट्रकों पर।</span></h2>
+            <p class="w-t">अपने माल के लिए पूरा ट्रक बुक करें। वह पिकअप स्थान से सीधे डिलीवरी स्थान तक जाता है।</p>
+            <div class="w-nums"><div><b class="disp">600</b><span>ट्रक सड़क पर</span></div><div><b class="disp">22</b><span>शाखा कार्यालय</span></div></div>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.46" data-to="0.605"><div>
+            <h2><span class="disp">बहुत लंबा, बहुत चौड़ा,</span> <span class="serif">बहुत भारी। यही हमारी विशेषता है।</span></h2>
+            <p class="w-t">हम हर लोड के लिए सही ट्रेलर चुनते हैं, प्रशिक्षित टीमों से उसे लोड और सुरक्षित कराते हैं, और लोडिंग से अनलोडिंग तक पूरी योजना बनाते हैं।</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.675" data-to="0.845"><div>
+            <h2><span class="disp">न्हावा शेवा और मुंबई से</span> <span class="serif">हर ड्राई पोर्ट तक।</span></h2>
+            <p class="w-t">हम बंदरगाहों और भारत भर के ICD तथा CFS के बीच 20′ और 40′ के आयात-निर्यात कंटेनर ले जाते हैं।</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.89" data-to="1.02"><div>
+            <h2><span class="disp">एक प्रधान कार्यालय,</span> <span class="serif">22 शाखाएँ।</span></h2>
+            <p class="w-t">हमारे ट्रक दिल्ली प्रधान कार्यालय से देश के उत्तर, पश्चिम और दक्षिण की शाखाओं तक चलते हैं।</p>
+            <div class="w-acts"><a class="btn btn-red" href="contact-hi.html#enquiry"><span>कोटेशन लें</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+          </div></div>
+          <nav class="w-marks" aria-label="दृश्य"><a href="#home"><span>यार्ड</span></a><a href="#home"><span>वेयरहाउसिंग</span></a><a href="#home"><span>फुल ट्रकलोड</span></a><a href="#home"><span>ओवर डायमेंशन</span></a><a href="#home"><span>बंदरगाह और कंटेनर</span></a><a href="#home"><span>भारत नेटवर्क</span></a></nav>
         </div>
-        <div class="hero-badge" data-hero-fade style="--d: 0.8s"><i></i><span><b>IBA स्वीकृत</b> · कोड DLO-1879</span></div>
-      </section>
-
-      <!-- Quick tracking: hands the LR / GR number to the (English) Track page -->
-      <section class="trk-bar" aria-labelledby="trk-h">
-        <form class="trk-in wrap" action="track.html#track" method="get" data-fade>
-          <div class="trk-copy">
-            <h2 id="trk-h" class="trk-h">अपना माल ट्रैक करें</h2>
-            <p>कंसाइनमेंट नोट पर लिखा LR / GR नंबर डालें, हमारी टीम आपको स्थिति बताएगी। <span lang="en">(Form opens in English.)</span></p>
-          </div>
-          <div class="trk-box">
-            <label class="sr-only" for="trk-lr">LR / GR नंबर</label>
-            <input id="trk-lr" name="lr" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LR / GR नंबर" />
-            <button type="submit" class="btn btn-red"><span>ट्रैक करें</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
-          </div>
-        </form>
       </section>
 
       <!-- Ribbon of services -->
-      <section class="ribbon" aria-hidden="true">
+      <section class="ribbon" id="after-journey" aria-hidden="true">
         <div class="rb-row r1 disp" data-marquee="0,-28">
-          <span><em>परिवहन</em><i>✦</i><em>पार्सल सेवा</em><i>✦</i><em>हेवी लिफ्ट</em><i>✦</i><em>ओवर डायमेंशन कार्गो</em><i>✦</i></span
-          ><span><em>परिवहन</em><i>✦</i><em>पार्सल सेवा</em><i>✦</i><em>हेवी लिफ्ट</em><i>✦</i><em>ओवर डायमेंशन कार्गो</em><i>✦</i></span>
+          <span><em>परिवहन</em><i>✦</i><em>कंटेनर परिवहन</em><i>✦</i><em>हेवी लिफ्ट</em><i>✦</i><em>ओवर डायमेंशन कार्गो</em><i>✦</i></span
+          ><span><em>परिवहन</em><i>✦</i><em>कंटेनर परिवहन</em><i>✦</i><em>हेवी लिफ्ट</em><i>✦</i><em>ओवर डायमेंशन कार्गो</em><i>✦</i></span>
         </div>
         <div class="rb-row r2 disp" data-marquee="-30,-4">
           <span><em class="f">सप्लाई चेन</em><i>✦</i><em class="f">20’ और 40’ कंटेनर</em><i>✦</i><em class="f">प्रोजेक्ट हैंडलिंग</em><i>✦</i><em class="f">48 घंटे में डिलीवरी</em><i>✦</i></span
@@ -168,7 +174,7 @@
               </div>
               <h3 class="disp">तेज़ डिलीवरी</h3>
               <p>
-                हमारे नियमित रूटों पर 48 घंटे में पक्की डिलीवरी, और मुंबई, भिवंडी, वापी, सिलवासा तथा दिल्ली NCR के बीच 4 दिनों से शुरू होने वाली पार्सल सेवा। हम मुंबई और न्हावा शेवा बंदरगाहों से भारत भर के ICD और CFS तक 20′ और 40′ के आयात-निर्यात कंटेनर भी ले जाते हैं।
+                मुंबई, भिवंडी, वापी, सिलवासा और दिल्ली NCR के बीच हमारे नियमित रूटों पर 48 घंटे में पक्की डिलीवरी। हम मुंबई और न्हावा शेवा बंदरगाहों से भारत भर के ICD और CFS तक 20′ और 40′ के आयात-निर्यात कंटेनर भी ले जाते हैं।
               </p>
             </article>
 
@@ -221,77 +227,43 @@
         </div>
       </section>
 
-      <!-- Our Focus -->
-      <section class="sec sec-night" data-label="हमारा फ़ोकस">
+      <!-- Our Focus: miniatures drawn by js/world.js over still pictures -->
+      <section class="sec sec-paper wf" id="focus" data-label="हमारा फ़ोकस">
         <div class="wrap">
-          <div class="sec-head">
-            <p class="kicker" data-fade>हम क्या ले जाते हैं</p>
-            <h2 class="h-xl stack">
-              <span class="disp" data-split>हमारा फ़ोकस</span>
-              <span class="serif accent" data-split data-delay="0.15">हर रूट पर।</span>
-            </h2>
-          </div>
-
-          <ol class="focus-list">
-            <li class="focus-it" data-fade>
-              <span class="focus-n">01</span>
-              <h3 class="disp">इंजीनियरिंग</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-engineering.avif" /><img src="./content/web/focus-engineering.jpg" alt="क्रेन से ओमकारा ट्रक पर चढ़ाई जा रही प्लांट मशीनरी" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    उत्तर, पश्चिम और दक्षिण भारत की इंजीनियरिंग इकाइयों से मशीनरी, फ़ैब्रिकेटेड स्ट्रक्चर और प्लांट उपकरण — फुल ट्रकलोड या ओवर डायमेंशन कंसाइनमेंट के रूप में।
-                  </p>
-                  <p>
-                    कुशल ड्राइवर, प्रशिक्षित लोडिंग टीमें और हर काम के लिए सही ट्रेलर, क़ीमती उपकरणों को फ़ैक्टरी गेट से इंस्टॉलेशन साइट तक सुरक्षित रखते हैं।
-                  </p>
-                </div>
+          <p class="kicker" data-fade>हम क्या ले जाते हैं</p>
+          <h2><span class="disp" data-split>हमारा फ़ोकस</span> <span class="serif" data-split data-delay="0.15">हर रूट पर।</span></h2>
+          <ol>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">इंजीनियरिंग</h3>
+                <p>उत्तर, पश्चिम और दक्षिण भारत की इंजीनियरिंग इकाइयों से मशीनरी, फ़ैब्रिकेटेड स्ट्रक्चर और प्लांट उपकरण — फुल ट्रकलोड या ओवर डायमेंशन कंसाइनमेंट के रूप में।</p>
+                <p>कुशल ड्राइवर, प्रशिक्षित लोडिंग टीमें और हर काम के लिए सही ट्रेलर, क़ीमती उपकरणों को फ़ैक्टरी गेट से इंस्टॉलेशन साइट तक सुरक्षित रखते हैं।</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/engineering.avif" /><img src="./content/web/world/engineering.jpg" alt="मिनिएचर: फ़ैक्टरी में क्रेन से ट्रक पर रखा जा रहा हीट एक्सचेंजर" width="880" height="660" loading="lazy" /></picture><canvas data-mini="engineering" aria-hidden="true"></canvas></div>
             </li>
-            <li class="focus-it" data-fade>
-              <span class="focus-n">02</span>
-              <h3 class="disp">प्रोजेक्ट असाइनमेंट</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-assignments.avif" /><img src="./content/web/focus-assignments.jpg" alt="प्रोजेक्ट मूव के लिए तैयार लदा हुआ ओमकारा ट्रक" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    कई ट्रकों वाले प्रोजेक्ट और नियमित कॉन्ट्रैक्ट, हर रूट के हिसाब से योजना बनाकर, हमारे दिल्ली प्रधान कार्यालय और 22 शाखाओं से संचालित।
-                  </p>
-                  <p>
-                    600 ट्रकों, 200 से अधिक छोटे यूटिलिटी वाहनों और 500 से अधिक पेशेवरों के साथ, हम हर दिन पूरे भारत में हज़ारों सप्लायरों, प्लांटों और ग्राहकों को जोड़ते हैं।
-                  </p>
-                </div>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">प्रोजेक्ट असाइनमेंट</h3>
+                <p>कई ट्रकों वाले प्रोजेक्ट और नियमित कॉन्ट्रैक्ट, हर रूट के हिसाब से योजना बनाकर, हमारे दिल्ली प्रधान कार्यालय और 22 शाखाओं से संचालित।</p>
+                <p>600 ट्रकों, 200 से अधिक छोटे यूटिलिटी वाहनों और 500 से अधिक पेशेवरों के साथ, हम हर दिन पूरे भारत में हज़ारों सप्लायरों, प्लांटों और ग्राहकों को जोड़ते हैं।</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/projects.avif" /><img src="./content/web/world/projects.jpg" alt="मिनिएचर: निर्माणाधीन प्लांट तक माल लाते ट्रक" width="880" height="660" loading="lazy" /></picture><canvas data-mini="projects" aria-hidden="true"></canvas></div>
             </li>
-            <li class="focus-it" data-fade>
-              <span class="focus-n">03</span>
-              <h3 class="disp">पेट्रोकेमिकल्स</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-petrochemicals.avif" /><img src="./content/web/focus-petrochemicals.jpg" alt="ओमकारा ट्रेलर पर कसकर बंधे हीट एक्सचेंजर" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    रिफ़ाइनरियों और केमिकल प्लांटों के लिए प्लांट उपकरण और नियमित आपूर्ति, जिसमें गुजरात के औद्योगिक क्षेत्रों से आना-जाना भी शामिल है।
-                  </p>
-                  <p>
-                    जब आपकी सप्लाई चेन को सामान्य परिवहन से ज़्यादा चाहिए, तो हमारी लॉजिस्टिक्स टीम आपके वेयरहाउसिंग और वितरण को समझकर उसी के अनुसार योजना बनाती है।
-                  </p>
-                </div>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">पेट्रोकेमिकल्स</h3>
+                <p>रिफ़ाइनरियों और केमिकल प्लांटों के लिए प्लांट उपकरण और नियमित आपूर्ति, जिसमें गुजरात के औद्योगिक क्षेत्रों से आना-जाना भी शामिल है।</p>
+                <p>जब आपकी सप्लाई चेन को सामान्य परिवहन से ज़्यादा चाहिए, तो हमारी लॉजिस्टिक्स टीम आपके वेयरहाउसिंग और वितरण को समझकर उसी के अनुसार योजना बनाती है।</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/petro.avif" /><img src="./content/web/world/petro.jpg" alt="मिनिएचर: रिफ़ाइनरी में कॉलम और टैंकों के पास से गुज़रते ट्रक" width="880" height="660" loading="lazy" /></picture><canvas data-mini="petro" aria-hidden="true"></canvas></div>
             </li>
-            <li class="focus-it" data-fade>
-              <span class="focus-n">04</span>
-              <h3 class="disp">स्टील प्लांट</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-steel.avif" /><img src="./content/web/focus-steel.jpg" alt="प्लांट में गैन्ट्री क्रेन के नीचे ओमकारा ट्रक" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    स्टील प्लांटों में आने-जाने वाला नियमित, बड़ी मात्रा का माल — लोड के अनुसार चुने गए ट्रेलरों और ट्रकों पर, प्रशिक्षित टीमों द्वारा सुरक्षित।
-                  </p>
-                  <p>
-                    योजना चालू होने के बाद भी हम उसे बेहतर बनाते रहते हैं। ओमकारा को अपना एकमात्र, समर्पित लॉजिस्टिक्स पार्टनर बनाकर आप अपने व्यवसाय पर ध्यान दे सकते हैं।
-                  </p>
-                </div>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">स्टील प्लांट</h3>
+                <p>स्टील प्लांटों में आने-जाने वाला नियमित, बड़ी मात्रा का माल — लोड के अनुसार चुने गए ट्रेलरों और ट्रकों पर, प्रशिक्षित टीमों द्वारा सुरक्षित।</p>
+                <p>योजना चालू होने के बाद भी हम उसे बेहतर बनाते रहते हैं। ओमकारा को अपना एकमात्र, समर्पित लॉजिस्टिक्स पार्टनर बनाकर आप अपने व्यवसाय पर ध्यान दे सकते हैं।</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/steel.avif" /><img src="./content/web/world/steel.jpg" alt="मिनिएचर: स्टील मिल में ट्रेलर पर लादे जा रहे स्टील कॉइल" width="880" height="660" loading="lazy" /></picture><canvas data-mini="steel" aria-hidden="true"></canvas></div>
             </li>
           </ol>
         </div>
@@ -437,8 +409,22 @@
         </div>
       </section>
 
-      <!-- Closing call to action (shared, rendered by js/init.js) -->
-      <div class="page-cta"></div>
+      <!-- Closing scene: the same miniature world, one last time -->
+      <section id="closing" data-day data-label="कोटेशन लें">
+        <div class="w-stick">
+          <picture class="w-still"><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/closing-phone.avif" /><source type="image/avif" srcset="./content/web/world/closing-wide.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/closing-phone.jpg" /><img src="./content/web/world/closing-wide.jpg" alt="" width="1800" height="1013" loading="lazy" /></picture>
+          <div class="w-shade"></div>
+          <div class="w-panel" data-panel data-from="1.3" data-to="3"><div>
+            <h2><span class="disp">आइए, आपके व्यवसाय को</span> <span class="serif">आगे बढ़ाएँ।</span></h2>
+            <p class="w-t">हमें माल का प्रकार, वज़न और आकार बताएँ, और यह भी कि उसे कहाँ पहुँचाना है।</p>
+            <div class="w-acts">
+              <a class="btn btn-red mag" href="contact-hi.html#enquiry"><span>कोटेशन लें</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a class="btn btn-outline" href="contact-hi.html">ओमकारा से संपर्क करें</a>
+            </div>
+            <p class="w-fine">या कॉल करें <a href="tel:+919350154841">+91-9350154841</a> · <a href="mailto:md@omkaratransport.com">md@omkaratransport.com</a></p>
+          </div></div>
+        </div>
+      </section>
     </main>
 
     <footer class="page-footer foot"></footer>
@@ -447,5 +433,6 @@
     <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
+    <script src="js/world.js" async onerror="document.documentElement.classList.remove('world-on')"></script>
   </body>
 </html>

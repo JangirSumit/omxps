@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="day">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,10 +9,10 @@
     <script>
       (function (d) {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        d.classList.add("motion");
+        d.classList.add("motion", "world-on");
         setTimeout(function () {
           if (window.OmkaraMotion && window.OmkaraMotion.started) return;
-          d.classList.remove("motion");
+          d.classList.remove("motion", "world-on");
           d.classList.add("motion-off");
         }, 6000);
       })(document.documentElement);
@@ -20,9 +20,9 @@
     <title>Omkara Transport Pvt. Ltd. | Road Freight, Heavy Lift & ODC Transport, Delhi</title>
     <meta
       name="description"
-      content="Omkara Transport Pvt. Ltd. — IBA approved transporters headquartered in Delhi. Truckload freight, parcel services, heavy lift and over dimension cargo, and port container movements across India."
+      content="Omkara Transport Pvt. Ltd. — IBA approved transporters headquartered in Delhi. Truckload freight, heavy lift and over dimension cargo, and port container movements across India."
     />
-    <meta name="theme-color" content="#0A0A0D" />
+    <meta name="theme-color" content="#F3F1EC" />
     <link rel="canonical" href="https://www.omkaratransport.com/" />
     <link rel="alternate" hreflang="en" href="https://www.omkaratransport.com/" />
     <link rel="alternate" hreflang="hi" href="https://www.omkaratransport.com/hi.html" />
@@ -36,7 +36,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Omkara Transport Pvt. Ltd." />
     <meta property="og:title" content="Omkara Transport Pvt. Ltd. | Road Freight, Heavy Lift & ODC Transport, Delhi" />
-    <meta property="og:description" content="Omkara Transport Pvt. Ltd. — IBA approved transporters headquartered in Delhi. Truckload freight, parcel services, heavy lift and over dimension cargo, and port container movements across India." />
+    <meta property="og:description" content="Omkara Transport Pvt. Ltd. — IBA approved transporters headquartered in Delhi. Truckload freight, heavy lift and over dimension cargo, and port container movements across India." />
     <meta property="og:url" content="https://www.omkaratransport.com/" />
     <meta property="og:image" content="https://www.omkaratransport.com/content/web/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -87,59 +87,63 @@
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link href="css/style.css" type="text/css" rel="stylesheet" />
+    <link href="css/world.css" type="text/css" rel="stylesheet" />
   </head>
   <body data-page="home">
     <div class="page-nav-bar"></div>
 
     <main id="main">
-      <!-- Hero: one overnight run on the national highway -->
-      <section id="home" class="hero" data-label="Home">
-        <div class="hero-scene-wrap" data-scene="hero"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-copy wrap">
-          <h1 class="hero-h">
-            <span class="kicker" data-hero-fade style="--d: 0.1s">Welcome to Omkara Transport Pvt. Ltd.</span>
-            <span class="disp l1" data-split data-delay="0.2">Moving India</span>
-            <span class="serif l2" data-split data-delay="0.35">with personal care.</span>
-          </h1>
-          <div class="hero-sub" data-hero-fade>
-            <p>
-              Truckload freight, parcel services, heavy lift and over dimension
-              cargo, and port container movements, carried across India by
-              Omkara Transport Pvt. Ltd.
-            </p>
-            <div class="hero-actions">
-              <a href="contact.html#enquiry" class="btn btn-red mag"
-                ><span>Get a quote</span
-                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
-              ></a>
-              <a href="services.html" class="btn btn-ghost">Our services</a>
+      <!-- The journey: a miniature world that moves with the scroll (js/world.js, css/world.css) -->
+      <section id="home" data-day data-label="Home">
+        <div id="stage">
+          <picture class="w-still"><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/yard-phone.avif" /><source type="image/avif" srcset="./content/web/world/yard-wide.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/yard-phone.jpg" /><img src="./content/web/world/yard-wide.jpg" alt="" width="1800" height="1013" fetchpriority="high" /></picture>
+          <canvas id="world" aria-hidden="true"></canvas>
+          <div class="w-shade"></div>
+          <div class="w-panel w-first" data-panel data-from="0" data-to="0.09"><div>
+            <p class="kicker">Welcome to Omkara Transport Pvt. Ltd.</p>
+            <h1><span class="disp">Moving India</span> <span class="serif">with personal care.</span></h1>
+            <p class="w-t">Truckload freight, heavy lift and over dimension cargo, and port container movements, carried across India.</p>
+            <div class="w-acts">
+              <a class="btn btn-red mag" href="contact.html#enquiry"><span>Get a quote</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a class="btn btn-outline" href="#after-journey">Skip the journey</a>
             </div>
-          </div>
+            <form class="w-trk" action="track.html#track" method="get">
+              <label for="trk-lr">Track a consignment</label>
+              <div><input id="trk-lr" name="lr" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LR / GR number" /><button type="submit" class="btn btn-red">Track</button></div>
+            </form>
+            <p class="w-fine"><b>IBA Approved</b> · Code DLO-1879</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.12" data-to="0.225"><div>
+            <h2><span class="disp">Warehousing</span> <span class="serif">and loading.</span></h2>
+            <p class="w-t">Trained staff and skilled loading crews handle every consignment with care, from pickup to delivery.</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.27" data-to="0.41"><div>
+            <h2><span class="disp">State to state,</span> <span class="serif">on our own fleet.</span></h2>
+            <p class="w-t">Book a full truck for your load and it moves direct from your pickup point to your delivery point.</p>
+            <div class="w-nums"><div><b class="disp">600</b><span>trucks on the road</span></div><div><b class="disp">22</b><span>branch offices</span></div></div>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.46" data-to="0.605"><div>
+            <h2><span class="disp">Too long, too wide,</span> <span class="serif">too heavy. Our speciality.</span></h2>
+            <p class="w-t">We match each load with the right trailer, load and secure it with trained crews, and plan the move from loading to unloading.</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.675" data-to="0.845"><div>
+            <h2><span class="disp">Nhava Sheva and Mumbai,</span> <span class="serif">to every dry port.</span></h2>
+            <p class="w-t">We move 20′ and 40′ import and export containers between the ports and the inland container depots and container freight stations that serve them across India.</p>
+          </div></div>
+          <div class="w-panel" data-panel data-from="0.89" data-to="1.02"><div>
+            <h2><span class="disp">One head office,</span> <span class="serif">22 branches.</span></h2>
+            <p class="w-t">Trucks run from our Delhi head office to branches across the north, west and south of India.</p>
+            <div class="w-acts"><a class="btn btn-red" href="contact.html#enquiry"><span>Get a quote</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+          </div></div>
+          <nav class="w-marks" aria-label="Scenes"><a href="#home"><span>The yard</span></a><a href="#home"><span>Warehousing</span></a><a href="#home"><span>Full truckload</span></a><a href="#home"><span>Over dimension</span></a><a href="#home"><span>Port and containers</span></a><a href="#home"><span>India network</span></a></nav>
         </div>
-        <div class="hero-badge" data-hero-fade style="--d: 0.8s"><i></i><span><b>IBA Approved</b> · Code DLO-1879</span></div>
-      </section>
-
-      <!-- Quick tracking: hands the LR / GR number to the Track page -->
-      <section class="trk-bar" aria-labelledby="trk-h">
-        <form class="trk-in wrap" action="track.html#track" method="get" data-fade>
-          <div class="trk-copy">
-            <h2 id="trk-h" class="trk-h">Track a consignment</h2>
-            <p>Enter the LR / GR number from your consignment note and our team will update you.</p>
-          </div>
-          <div class="trk-box">
-            <label class="sr-only" for="trk-lr">LR / GR number</label>
-            <input id="trk-lr" name="lr" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LR / GR number" />
-            <button type="submit" class="btn btn-red"><span>Track</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
-          </div>
-        </form>
       </section>
 
       <!-- Ribbon of services -->
-      <section class="ribbon" aria-hidden="true">
+      <section class="ribbon" id="after-journey" aria-hidden="true">
         <div class="rb-row r1 disp" data-marquee="0,-28">
-          <span><em>Transportation</em><i>✦</i><em>Parcel Service</em><i>✦</i><em>Heavy Lift</em><i>✦</i><em>Over Dimension Cargo</em><i>✦</i></span
-          ><span><em>Transportation</em><i>✦</i><em>Parcel Service</em><i>✦</i><em>Heavy Lift</em><i>✦</i><em>Over Dimension Cargo</em><i>✦</i></span>
+          <span><em>Transportation</em><i>✦</i><em>Container Transport</em><i>✦</i><em>Heavy Lift</em><i>✦</i><em>Over Dimension Cargo</em><i>✦</i></span
+          ><span><em>Transportation</em><i>✦</i><em>Container Transport</em><i>✦</i><em>Heavy Lift</em><i>✦</i><em>Over Dimension Cargo</em><i>✦</i></span>
         </div>
         <div class="rb-row r2 disp" data-marquee="-30,-4">
           <span><em class="f">Supply Chain</em><i>✦</i><em class="f">Containers 20’ &amp; 40’</em><i>✦</i><em class="f">Project Handling</em><i>✦</i><em class="f">48-Hour Delivery</em><i>✦</i></span
@@ -167,9 +171,8 @@
               </div>
               <h3 class="disp">Fast Delivery</h3>
               <p>
-                Committed 48-hour delivery on our scheduled lanes, and parcel
-                service between Mumbai, Bhiwandi, Vapi, Silvassa and the Delhi
-                NCR in as little as 4 days. We also move 20′ and 40′ import and
+                Committed 48-hour delivery on our scheduled lanes between Mumbai,
+                Bhiwandi, Vapi, Silvassa and the Delhi NCR. We also move 20′ and 40′ import and
                 export containers from Mumbai and Nhava Sheva ports to ICDs and
                 CFSs across India.
               </p>
@@ -230,93 +233,43 @@
         </div>
       </section>
 
-      <!-- Our Focus -->
-      <section class="sec sec-night" data-label="Our Focus">
+      <!-- Our Focus: miniatures drawn by js/world.js over still pictures -->
+      <section class="sec sec-paper wf" id="focus" data-label="Our Focus">
         <div class="wrap">
-          <div class="sec-head">
-            <p class="kicker" data-fade>What we carry</p>
-            <h2 class="h-xl stack">
-              <span class="disp" data-split>Our Focus</span>
-              <span class="serif accent" data-split data-delay="0.15">on every lane.</span>
-            </h2>
-          </div>
-
-          <ol class="focus-list">
-            <li class="focus-it" data-fade>
-              <span class="focus-n">01</span>
-              <h3 class="disp">Engineering</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-engineering.avif" /><img src="./content/web/focus-engineering.jpg" alt="Plant machinery being craned onto an Omkara truck" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    Machinery, fabricated structures and plant equipment from
-                    engineering works across north, west and south India,
-                    carried as full truckloads or over dimension consignments.
-                  </p>
-                  <p>
-                    Skilled drivers, trained loading crews and the right trailer
-                    for each job keep high-value equipment safe from the factory
-                    gate to the installation site.
-                  </p>
-                </div>
+          <p class="kicker" data-fade>What we carry</p>
+          <h2><span class="disp" data-split>Our Focus</span> <span class="serif" data-split data-delay="0.15">on every lane.</span></h2>
+          <ol>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">Engineering</h3>
+                <p>Machinery, fabricated structures and plant equipment from engineering works across north, west and south India, carried as full truckloads or over dimension consignments.</p>
+                <p>Skilled drivers, trained loading crews and the right trailer for each job keep high-value equipment safe from the factory gate to the installation site.</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/engineering.avif" /><img src="./content/web/world/engineering.jpg" alt="Miniature: a heat exchanger being craned onto a truck inside a factory" width="880" height="660" loading="lazy" /></picture><canvas data-mini="engineering" aria-hidden="true"></canvas></div>
             </li>
-            <li class="focus-it" data-fade>
-              <span class="focus-n">02</span>
-              <h3 class="disp">Project Assignments</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-assignments.avif" /><img src="./content/web/focus-assignments.jpg" alt="Loaded Omkara truck ready for a project move" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    Multi-truck project moves and recurring contracts, planned
-                    lane by lane and run from our Delhi head office and 22
-                    branches.
-                  </p>
-                  <p>
-                    With 600 trucks, more than 200 small utility vehicles and
-                    over 500 professionals, we connect thousands of suppliers,
-                    plants and customers across India every day.
-                  </p>
-                </div>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">Project Assignments</h3>
+                <p>Multi-truck project moves and recurring contracts, planned lane by lane and run from our Delhi head office and 22 branches.</p>
+                <p>With 600 trucks, more than 200 small utility vehicles and over 500 professionals, we connect thousands of suppliers, plants and customers across India every day.</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/projects.avif" /><img src="./content/web/world/projects.jpg" alt="Miniature: trucks bringing loads to a plant under construction" width="880" height="660" loading="lazy" /></picture><canvas data-mini="projects" aria-hidden="true"></canvas></div>
             </li>
-            <li class="focus-it" data-fade>
-              <span class="focus-n">03</span>
-              <h3 class="disp">Petrochemicals</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-petrochemicals.avif" /><img src="./content/web/focus-petrochemicals.jpg" alt="Heat exchangers secured on an Omkara trailer" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    Plant equipment and regular supplies for refineries and
-                    chemical plants, including movements to and from the
-                    industrial belts of Gujarat.
-                  </p>
-                  <p>
-                    When your supply chain needs more than standard transport,
-                    our logistics team takes the time to understand your
-                    warehousing and distribution, then plans around it.
-                  </p>
-                </div>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">Petrochemicals</h3>
+                <p>Plant equipment and regular supplies for refineries and chemical plants, including movements to and from the industrial belts of Gujarat.</p>
+                <p>When your supply chain needs more than standard transport, our logistics team takes the time to understand your warehousing and distribution, then plans around it.</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/petro.avif" /><img src="./content/web/world/petro.jpg" alt="Miniature: trucks passing columns and tanks at a refinery" width="880" height="660" loading="lazy" /></picture><canvas data-mini="petro" aria-hidden="true"></canvas></div>
             </li>
-            <li class="focus-it" data-fade>
-              <span class="focus-n">04</span>
-              <h3 class="disp">Steel Plants</h3>
-              <div class="focus-body">
-                <div class="focus-img"><picture><source type="image/avif" srcset="./content/web/focus-steel.avif" /><img src="./content/web/focus-steel.jpg" alt="Omkara truck under a gantry crane at a plant" width="640" height="480" loading="lazy" /></picture></div>
-                <div>
-                  <p>
-                    Steady, high-volume movements in and out of steel plants,
-                    on trailers and trucks matched to the load and secured by
-                    trained crews.
-                  </p>
-                  <p>
-                    We keep improving the plan after it is running. With Omkara
-                    as your single, dedicated logistics partner, you can focus on
-                    your own business.
-                  </p>
-                </div>
+            <li class="wf-it">
+              <div class="wf-copy" data-fade>
+                <h3 class="disp">Steel Plants</h3>
+                <p>Steady, high-volume movements in and out of steel plants, on trailers and trucks matched to the load and secured by trained crews.</p>
+                <p>We keep improving the plan after it is running. With Omkara as your single, dedicated logistics partner, you can focus on your own business.</p>
               </div>
+              <div class="wf-mini"><picture><source type="image/avif" srcset="./content/web/world/steel.avif" /><img src="./content/web/world/steel.jpg" alt="Miniature: steel coils being loaded onto a trailer in a mill" width="880" height="660" loading="lazy" /></picture><canvas data-mini="steel" aria-hidden="true"></canvas></div>
             </li>
           </ol>
         </div>
@@ -483,8 +436,22 @@
         </div>
       </section>
 
-      <!-- Closing call to action (shared, rendered by js/init.js) -->
-      <div class="page-cta"></div>
+      <!-- Closing scene: the same miniature world, one last time -->
+      <section id="closing" data-day data-label="Get a quote">
+        <div class="w-stick">
+          <picture class="w-still"><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/closing-phone.avif" /><source type="image/avif" srcset="./content/web/world/closing-wide.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/closing-phone.jpg" /><img src="./content/web/world/closing-wide.jpg" alt="" width="1800" height="1013" loading="lazy" /></picture>
+          <div class="w-shade"></div>
+          <div class="w-panel" data-panel data-from="1.3" data-to="3"><div>
+            <h2><span class="disp">Let's move your business</span> <span class="serif">forward.</span></h2>
+            <p class="w-t">Tell us the material, weight and size of your load, and where it needs to go.</p>
+            <div class="w-acts">
+              <a class="btn btn-red mag" href="contact.html#enquiry"><span>Get a quote</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+              <a class="btn btn-outline" href="contact.html">Contact Omkara</a>
+            </div>
+            <p class="w-fine">Or call <a href="tel:+919350154841">+91-9350154841</a> · <a href="mailto:md@omkaratransport.com">md@omkaratransport.com</a></p>
+          </div></div>
+        </div>
+      </section>
     </main>
 
     <footer class="page-footer foot"></footer>
@@ -493,5 +460,6 @@
     <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
+    <script src="js/world.js" async onerror="document.documentElement.classList.remove('world-on')"></script>
   </body>
 </html>

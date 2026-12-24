@@ -6,9 +6,13 @@
  * photo galleries, and wires the lightbox, enquiry form and office map.
  * Animations live in js/motion.js; illustrated scenes in js/scenes.js.
  */
+/* extra: left out of the header bar on narrower desktops, where there is no
+   room; always in the full-screen menu and the footer. */
 var NAV_LINKS = [
   { href: "index.html", label: "Home", hi: "होम", page: "home" },
   { href: "services.html", label: "Services", hi: "सेवाएँ", page: "services" },
+  { href: "fleet.html", label: "Fleet", hi: "हमारी गाड़ियाँ", page: "fleet", extra: true },
+  { href: "odc-projects.html", label: "ODC Projects", hi: "ODC प्रोजेक्ट", page: "odc", extra: true },
   { href: "gallery.html", label: "Gallery", hi: "गैलरी", page: "gallery" },
   { href: "offices.html", label: "Our Offices", hi: "हमारे कार्यालय", page: "offices" },
   { href: "about.html", label: "About Us", hi: "हमारे बारे में", page: "about" },
@@ -21,7 +25,6 @@ var FOOTER_LINKS = [{ href: "careers.html", label: "Careers", hi: "करिय�
 
 var SERVICE_LINKS = [
   { href: "truckload-transport.html", label: "Truckload Transport", hi: "ट्रकलोड परिवहन" },
-  { href: "parcel-service.html", label: "Parcel Service", hi: "पार्सल सेवा" },
   { href: "container-transport.html", label: "Container Transport", hi: "कंटेनर परिवहन" },
   { href: "heavy-lift-odc.html", label: "Heavy Lift & ODC", hi: "हेवी लिफ्ट और ODC" },
   { href: "heavy-lift-odc.html#project-handling", label: "Project Handling", hi: "प्रोजेक्ट हैंडलिंग" },
@@ -61,7 +64,7 @@ var STRINGS = {
     tagline: "The Professional Carriers with Personal Care",
     footAbout: "About Us",
     footAbout1: "IBA-approved transporters (Code DLO-1879) since 1999, with our head office in Delhi and 22 branches across India's major cities and ports.",
-    footAbout2: "Truckload freight, parcel service, heavy lift, over dimension cargo and port container movements on trailers, trucks, LCVs and containerized vehicles.",
+    footAbout2: "Truckload freight, heavy lift, over dimension cargo and port container movements on trailers, trucks, LCVs and containerized vehicles.",
     footConnect: "Connect",
     footServices: "Services",
     footHq: "Headquarters",
@@ -125,7 +128,7 @@ var STRINGS = {
     tagline: "पेशेवर परिवहन, व्यक्तिगत देखभाल के साथ",
     footAbout: "हमारे बारे में",
     footAbout1: "1999 से IBA-स्वीकृत ट्रांसपोर्टर (कोड DLO-1879), दिल्ली में प्रधान कार्यालय और भारत के प्रमुख शहरों व बंदरगाहों में 22 शाखाएँ।",
-    footAbout2: "ट्रेलर, ट्रक, LCV और कंटेनर वाहनों से ट्रकलोड माल, पार्सल सेवा, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और बंदरगाह कंटेनर परिवहन।",
+    footAbout2: "ट्रेलर, ट्रक, LCV और कंटेनर वाहनों से ट्रकलोड माल, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और बंदरगाह कंटेनर परिवहन।",
     footConnect: "लिंक",
     footServices: "सेवाएँ",
     footHq: "मुख्यालय",
@@ -322,7 +325,7 @@ function boot() {
   initEnquiryForm();
   initTrackForm();
   initCareersForm();
-  initEstimator();
+  initDaylight();
   initWhatsappLinks();
   initOfficeMap();
   initFleetNav();
@@ -344,7 +347,8 @@ function getNavBar() {
   var page = currentPage();
   var links = NAV_LINKS.map(function (l) {
     var on = l.page === page;
-    return `<a href="${localHref(l.href)}"${on ? ' class="on" aria-current="page"' : ""}><span>${label(l)}</span></a>`;
+    var cls = [on && "on", l.extra && "nav-x"].filter(Boolean).join(" ");
+    return `<a href="${localHref(l.href)}"${cls ? ` class="${cls}"` : ""}${on ? ' aria-current="page"' : ""}><span>${label(l)}</span></a>`;
   }).join("");
   var menuLinks = NAV_LINKS.map(function (l, i) {
     var on = l.page === page;
@@ -936,7 +940,7 @@ function initEnquiryForm() {
       if (o.value === pre) sel.value = pre;
     });
   }
-  // Links such as the parcel estimator can pass the lane and load along.
+  // Links can pass the lane and load along.
   [["from", "#f-from"], ["to", "#f-to"], ["load", "#f-load"]].forEach(function (p) {
     var val = params.get(p[0]);
     if (val) form.querySelector(p[1]).value = val.slice(0, 300);
@@ -1074,41 +1078,25 @@ function initCareersForm() {
   });
 }
 
-/* ---------- Parcel cost estimator ----------
-   Indicative only: weight x the published starting rate for the lanes it
-   lists. The button carries the lane and weight into the enquiry form. */
-function initEstimator() {
-  Array.prototype.forEach.call(document.querySelectorAll("[data-estimator]"), function (box) {
-    var rate = parseFloat(box.getAttribute("data-rate"));
-    var from = box.querySelector("[data-est-from]");
-    var to = box.querySelector("[data-est-to]");
-    var kg = box.querySelector("[data-est-kg]");
-    var out = box.querySelector("[data-est-value]");
-    var quote = box.querySelector("[data-est-quote]");
-    var money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-    var tracked = false;
-
-    function update() {
-      var w = Math.max(0, Math.round(parseFloat(kg.value) || 0));
-      out.textContent = w ? money.format(w * rate) : "—";
-      var q = new URLSearchParams({
-        service: "Parcel Service",
-        from: from.value,
-        to: to.value,
-        load: w ? `Approx. ${w} kg (estimate on the website: ${money.format(w * rate)})` : "",
+/* ---------- Home: header colours over the daylight scenes ---------- */
+function initDaylight() {
+  var scenes = document.querySelectorAll("[data-day]");
+  if (!scenes.length || !("IntersectionObserver" in window)) return;
+  var under = [];
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) {
+        under = under.filter(function (s) {
+          return s !== e.target;
+        });
+        if (e.isIntersecting) under.push(e.target);
       });
-      quote.href = "contact.html?" + q.toString() + "#enquiry";
-    }
-    [from, to, kg].forEach(function (el) {
-      el.addEventListener("input", function () {
-        update();
-        if (!tracked) {
-          track("use_estimator", { page: currentPage() });
-          tracked = true;
-        }
-      });
-    });
-    update();
+      document.documentElement.classList.toggle("day", under.length > 0);
+    },
+    { rootMargin: "-42px 0px -90% 0px" }
+  );
+  Array.prototype.forEach.call(scenes, function (s) {
+    io.observe(s);
   });
 }
 
