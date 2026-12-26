@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { LOGO } from "virtual:site";
 import { initPlate } from "./kit.js";
 import { renderer, reflections } from "./draw.js";
-import { createWorld } from "./world.js";
+import { createWorld, END } from "./world.js";
 import { MINIS } from "./diorama.js";
 
 const $ = (s) => document.querySelector(s), root = document.documentElement, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -13,7 +13,7 @@ const giveUp = () => root.classList.remove("world-on", "world-ready");
 
 async function start() {
   const logo = new Image(); logo.src = LOGO;
-  const fonts = [document.fonts.load("800 40px Archivo"), document.fonts.load("600 44px Inter")]; if (root.lang === "hi") fonts.push(document.fonts.load('600 44px "Noto Sans Devanagari"', "मुंबई"));
+  const fonts = [document.fonts.load("800 40px Archivo"), document.fonts.load("600 44px Inter")];
   await Promise.all([logo.decode(), Promise.race([Promise.all(fonts), new Promise((f) => setTimeout(f, 2500))])]).catch(() => {});
   initPlate(logo);
   const journey = $("#home"), closing = $("#closing"), canvas = $("#world"), panels = [...document.querySelectorAll("[data-panel]")], marks = [...document.querySelectorAll(".w-marks a")];
@@ -41,7 +41,7 @@ async function start() {
     if (W > 900) cam.setViewOffset(W, H, -W * 0.13, -H * 0.02, W, H); else cam.setViewOffset(W, H, 0, H * 0.21, W, H);
     cam.updateProjectionMatrix();
   }
-  const target = (jr, cr) => cr.top < innerHeight ? 1.0001 + clamp((innerHeight - cr.top) / cr.height, 0, 1) * 0.9999 : clamp(-jr.top / (jr.height - innerHeight), 0, 1);
+  const target = (jr, cr) => cr.top < innerHeight ? 1.0001 + clamp((innerHeight - cr.top) / cr.height, 0, 1) * 0.9999 : clamp(-jr.top / (jr.height - innerHeight), 0, 1) * END;
   function text(q) {
     root.classList.toggle("w-end", q > 1);
     panels.forEach((el, i) => {
@@ -89,7 +89,7 @@ async function start() {
   size(); rw = W; p = target(journey.getBoundingClientRect(), closing.getBoundingClientRect());
   text(p); world.update(p, 0, cam, cam.aspect); r.render(world.scene, cam);
   root.classList.add("world-ready"); requestAnimationFrame(frame);
-  marks.forEach((m, i) => m.addEventListener("click", (e) => { e.preventDefault(); const b = panels[i], q = i ? Math.min(0.97, (+b.dataset.from + +b.dataset.to) / 2) : 0; scrollTo({ top: journey.offsetTop + q * (journey.offsetHeight - innerHeight), behavior: "smooth" }); }));
+  marks.forEach((m, i) => m.addEventListener("click", (e) => { e.preventDefault(); const b = panels[i], q = i ? Math.min(0.97, (+b.dataset.from + Math.min(END, +b.dataset.to)) / 2 / END) : 0; scrollTo({ top: journey.offsetTop + q * (journey.offsetHeight - innerHeight), behavior: "smooth" }); }));
   // build the rest while the visitor reads the first screen
   (async () => {
     for (const f of [...world.left().map((k) => () => world.need(k)), ...minis.map((m) => () => needMini(m))]) { await idle(); if (dead) return; f(); }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Omkara miniature world: the home pages, and the page tops of the
+   Omkara miniature world: the home page, and the page tops of the
    services, fleet, offices and track pages (last section)
    --------------------------------------------------------------------------
    html.world-on     set in <head>; the scroll journey, drawn by js/world.js
@@ -228,19 +228,6 @@ html.day:not(.menu-open) .hnav a.on {
 html.day:not(.menu-open) .hdr.solid {
   background: rgba(243, 241, 236, 0.88);
 }
-html.day:not(.menu-open) .hdr .lang-sw {
-  border-color: rgba(17, 17, 20, 0.35);
-  background: rgba(255, 255, 255, 0.5);
-}
-html.day:not(.menu-open) .hdr .lang-sw span:not(.on) {
-  color: var(--ink);
-}
-html.day:not(.menu-open) .hdr .lang-sw span.on {
-  color: #fff;
-}
-html.day:not(.menu-open) .hdr .lang-sw i {
-  background: var(--ink);
-}
 html.day:not(.menu-open) .burger {
   background: var(--ink);
 }
@@ -253,7 +240,7 @@ html.day .rail {
 
 /* ---------- The scroll journey ---------- */
 .world-on #home {
-  height: 1350vh;
+  height: 1150vh;
 }
 .world-on #closing {
   height: 260vh;
@@ -469,17 +456,6 @@ html.w-end .w-marks {
   .w-shade {
     background: linear-gradient(0deg, var(--paper) 0%, rgba(243, 241, 236, 0.96) 66%, rgba(243, 241, 236, 0) 84%);
   }
-}
-
-/* ---------- Hindi ---------- */
-html[lang="hi"] .w-panel h1 .disp {
-  font-size: clamp(36px, 4.2vw, 66px);
-}
-html[lang="hi"] .w-panel h1 .serif {
-  font-size: clamp(26px, 2.9vw, 46px);
-}
-html[lang="hi"] .w-panel h2 {
-  font-size: clamp(28px, 3.1vw, 50px);
 }
 
 /* ---------- Tops of the inner pages: a miniature beside the title ---------- */

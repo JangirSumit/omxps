@@ -28,3 +28,22 @@ export function createClosing(oz, twin) {
     lead.userData.wheels.forEach((w) => (w.rotation.z = -x / lead.userData.r));
   } };
 }
+
+/** The same scene on its own, for the inner pages. Light and camera match the end of the home page (world.js, p above 1). */
+export function closingScene(twin) {
+  const scene = new THREE.Scene(), PAPER = 0xf3f1ec, v = (x, y, z) => new THREE.Vector3(x, y, z), rad = THREE.MathUtils.degToRad;
+  scene.background = new THREE.Color(PAPER); scene.fog = new THREE.Fog(PAPER, 200, 500);
+  const sun = new THREE.DirectionalLight(0xffe2b8, 2.1), box = sun.shadow.camera; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 2.2; sun.shadow.normalBias = 0.05; sun.shadow.bias = -0.0003; sun.shadow.intensity = 0.82;
+  scene.add(new THREE.HemisphereLight(0xe9f0fa, 0xd6cdbd, 2.15), sun, sun.target);
+  const show = createClosing(0, twin); scene.add(show.group);
+  const dir = v(-0.62, 0.74, 0.5).normalize(), right = v(0, 1, 0).cross(dir).normalize(), up = dir.clone().cross(right), tgt = v(), d = v();
+  return { scene, sun, update(c, camera, aspect) {
+    show.update(c);
+    const e = 1 - (1 - c) * (1 - c), dist = (240 - 106 * e) * (aspect < 0.9 ? 1.3 : aspect < 1.4 ? 1.15 : 1), pi = rad(25 - 10 * e), ya = rad(40 - 18 * e); tgt.set(2, 5, 2 * e);
+    camera.position.copy(tgt).addScaledVector(d.set(Math.sin(ya) * Math.cos(pi), Math.sin(pi), Math.cos(ya) * Math.cos(pi)), dist); camera.lookAt(tgt);
+    camera.near = dist * 0.12; camera.far = dist * 3 + 700; camera.updateProjectionMatrix(); scene.fog.near = dist * 1.12; scene.fog.far = dist * 1.87 + 95;
+    const ext = Math.min(190, dist * 0.42 + 14); if (Math.abs(box.right - ext) > ext * 0.04) { box.left = box.bottom = -ext; box.right = box.top = ext; box.near = 10; box.far = 620; box.updateProjectionMatrix(); }
+    const tx = (2 * box.right) / sun.shadow.mapSize.x, snap = (a) => Math.round(tgt.dot(a) / tx) * tx;
+    sun.target.position.set(0, 0, 0).addScaledVector(right, snap(right)).addScaledVector(up, snap(up)).addScaledVector(dir, tgt.dot(dir)); sun.position.copy(sun.target.position).addScaledVector(dir, 300);
+  } };
+}

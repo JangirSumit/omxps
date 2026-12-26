@@ -1,11 +1,11 @@
 import * as THREE from "three";
-import { Kit, C, plate, sign, rng } from "./kit.js";
+import { Kit, C, plate, sign, rng, contact } from "./kit.js";
 import { stage, ringRoad } from "./diorama.js";
 import * as V from "./vehicles.js";
 import { take } from "./fleet.js";
 import { containers, reachStacker } from "./port.js";
 
-/* Miniatures at the top of the inner pages. containerYard and heavyLift move (js/mini.js);
+/* Miniatures at the top of the inner pages. Only servicesDrive moves (js/mini.js);
    the others are drawn once as still pictures (stills.js). */
 const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const GRASS = 0xc3cba6, LINE = 0xf5f3ee;
@@ -33,9 +33,9 @@ export function loadingBay() {
 }
 
 /** Truckload: a stretch of highway with full trucks in both directions. */
-export function highway() {
+export function highway(flow) {
   const S = stage(46, 27, 116, 2.6), { k, root } = S, q = rng(7);
-  k.rbox(45, 0.12, 26, 0, 0, 0, GRASS, 0.05); for (const z of [-2.6, 7.4]) { k.box(45.4, 0.1, 8.2, 0, 0.08, z, C.asphalt); for (const s of [-3.7, 3.7]) k.box(45.4, 0.02, 0.14, 0, 0.18, z + s, LINE); for (let x = -21; x < 22; x += 3.6) k.box(1.7, 0.02, 0.13, x, 0.18, z, LINE); }
+  k.rbox(45, 0.12, 26, 0, 0, 0, GRASS, 0.05); for (const z of flow ? [-2.6] : [-2.6, 7.4]) { k.box(45.4, 0.1, 8.2, 0, 0.08, z, C.asphalt); for (const s of [-3.7, 3.7]) k.box(45.4, 0.02, 0.14, 0, 0.18, z + s, LINE); for (let x = -21; x < 22; x += 3.6) k.box(1.7, 0.02, 0.13, x, 0.18, z, LINE); }
   k.rbox(45, 0.4, 1.1, 0, 0.1, 2.4, 0xd3ccbe, 0.08); for (let i = 0; i < 15; i++) k.add(new THREE.SphereGeometry(0.62, 12, 9), i % 2 ? 0x93a575 : 0x82976a, -21 + i * 3, 0.8, 2.4);
   // low hills behind the road
   for (const [x, w, n] of [[-13, 15, 4], [3, 12, 3], [15.6, 12, 4]]) for (let j = 0; j < n; j++) k.rbox(w * (1 - j * 0.2), 1, 4.6 * (1 - j * 0.17), x + j * 0.4, 0.1 + j * 0.9, -10.3, [0xb7c199, 0xc3cba6, 0xd3d6b8, 0xe6e3cf][j], 0.4);
@@ -43,8 +43,8 @@ export function highway() {
   // overhead sign
   for (const z of [-7.2, 2.4]) k.box(0.4, 7.6, 0.4, 6, 0.1, z, C.steelD); k.box(0.4, 0.5, 10, 6, 7.5, -2.4, C.steelD); root.add(k.build());
   const b = sign("DELHI  ·  JAIPUR  ·  MUMBAI", 8.6, 1.5, "#1f6b4a", "#ffffff"); b.position.set(6.3, 6.7, -2.4); b.rotation.y = Math.PI / 2; root.add(b);
-  put(root, take("box"), 13, 5.4); put(root, take("tarp"), -3.4, 9.4); put(root, take("drums"), -15.6, 5.4); put(root, take("cont"), -9, -4.6, Math.PI); put(root, take("open"), 13.4, -0.6, Math.PI);
-  return { scene: S.scene, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
+  put(root, take("box"), 13, 5.4); if (!flow) put(root, take("tarp"), -3.4, 9.4); put(root, take("drums"), -15.6, 5.4); put(root, take("cont"), -9, -4.6, Math.PI); put(root, take("open"), 13.4, -0.6, Math.PI);
+  return { scene: S.scene, root, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
 }
 
 /** Containers: a yard crane moving a box between the stack and a trailer. */
@@ -114,9 +114,9 @@ export function route() {
 }
 
 /** Supply chain: goods arriving, stored on racks and sent out in smaller vehicles. */
-export function supplyChain() {
+export function supplyChain(flow) {
   const S = stage(43, 32, 121, 3), { k, root } = S, X = 13, Z = -13.4;
-  k.rbox(42, 0.12, 31, 0, 0, 0, C.concrete, 0.05).box(42.2, 0.05, 6.4, 0, 0.1, 11, C.asphalt).box(27, 0.06, 17.6, 0, 0.1, -4.8, 0xe4dccb); for (let x = -20; x < 21; x += 3.4) k.box(1.6, 0.02, 0.14, x, 0.16, 11, LINE);
+  k.rbox(42, 0.12, 31, 0, 0, 0, C.concrete, 0.05).box(27, 0.06, 17.6, 0, 0.1, -4.8, 0xe4dccb); if (!flow) k.box(42.2, 0.05, 6.4, 0, 0.1, 11, C.asphalt); if (!flow) for (let x = -20; x < 21; x += 3.4) k.box(1.6, 0.02, 0.14, x, 0.16, 11, LINE);
   // back and side wall, open towards the viewer
   k.box(X * 2 + 0.4, 7.4, 0.24, 0, 0.1, Z, 0xebe5d8).box(X * 2 + 0.5, 0.5, 0.3, 0, 7.2, Z, C.red).box(0.24, 7.4, 15, -X - 0.1, 0.1, Z + 7.5, 0xebe5d8).box(0.3, 0.5, 15, -X - 0.1, 7.2, Z + 7.5, C.red); for (let x = -X + 0.4; x < X; x += 0.7) k.box(0.08, 7, 0.06, x, 0.1, Z + 0.15, 0xdcd4c3);
   root.add(plate(5.6, 0, 8.9, Z + 0.1)); k.box(5.9, 2.6, 0.24, 0, 7.6, Z - 0.05, 0xd9d3c5);
@@ -127,21 +127,21 @@ export function supplyChain() {
   for (const [x, z, n] of [[8.6, 1.6, 0], [10, 1.6, 0], [8.6, 3, 2], [-9.8, 1.2, 1], [-9.8, 2.6, 0]]) V.pallet(k, x, 0.16, z, n);
   [[-1.4, -1.6], [3.8, -1.5, C.blue], [6.9, 2.4], [-7.6, 3.4, C.white], [1, 4.6, C.blue]].forEach((p) => V.worker(k, p[0], 0.16, p[1], p[2]));
   for (const [x, z] of [[17.6, -12], [18.4, -7], [-18.4, -11], [-18, -4.6]]) tree(k, x, z, 0.85); root.add(k.build());
-  put(root, V.forklift(), -5.4, 0.8, 0.3, 0.16); put(root, take("cont"), -9.4, 11); put(root, take("lcv"), 6.6, 9.8); put(root, take("lcv"), 13.6, 9.8); put(root, take("box"), 16.6, 2.4, -Math.PI / 2 + 0.02).scale.setScalar(0.94);
-  return { scene: S.scene, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
+  put(root, V.forklift(), -5.4, 0.8, 0.3, 0.16); put(root, take("cont"), -9.4, flow ? 8.6 : 11); put(root, take("lcv"), 6.6, flow ? 8.6 : 9.8); put(root, take("lcv"), 13.6, flow ? 8.6 : 9.8); put(root, take("box"), 16.6, flow ? 0.4 : 2.4, -Math.PI / 2 + 0.02).scale.setScalar(0.94);
+  return { scene: S.scene, root, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
 }
 
 /** Other services: containers, a heavy machine and project cargo in one yard. */
-export function everyLoad() {
+export function everyLoad(flow) {
   const S = stage(45, 34, 126, 3.4), { k, root } = S;
   k.rbox(44, 0.14, 33, 0, 0, 0, C.concrete, 0.05).box(44.2, 0.05, 7, 0, 0.12, 1.6, C.asphalt); for (const z of [-1.7, 4.9]) k.box(44.2, 0.02, 0.15, 0, 0.18, z, C.yellow);
   const list = [], hi = [[3, 3], [3, 2], [2, 1]]; [-14.6, -1.9].forEach((x, i) => [-14, -11.4, -8.8].forEach((z, j) => { for (let h = 0; h < hi[j][i]; h++) list.push([x, 0.14 + h * 2.6, z, [0, 3, 2, 4, 0, 5, 8, 1, 3][(i * 4 + j * 2 + h) % 9]]); })); root.add(containers(list)); put(root, reachStacker(), 10.6, -9.8, Math.PI / 12, 0.16);
   // project cargo in front: steel, crates and a vessel on stands
-  for (let h = 0; h < 3; h++) for (let i = 0; i < 4; i++) k.box(7, 0.26, 0.4, -16, 0.16 + h * 0.4, 9 + i * 0.66, [0x8c5a45, 0x7d848a, 0x8c5a45][h]);
-  k.rbox(2.6, 2, 2.2, -9.6, 0.16, 9.6, C.wood, 0.05).rbox(2, 1.5, 1.8, -9.4, 0.16, 12.6, C.wood, 0.05); V.vessel(k, 15.6, 1.95, 11.4, 5.4, 0.95);
-  [[-11.6, 7], [11.4, 8.4, C.blue], [6.2, -5.4], [-18, 6.6, C.white], [9.8, 13.6]].forEach((p) => V.worker(k, p[0], 0.16, p[1], p[2])); root.add(k.build());
-  put(root, V.machineTrailer(), -7, 1.6, 0, 0.17); put(root, V.heavyTractor(C.red), 10.3, 1.6, 0, 0.17); put(root, take("open"), 2.6, 11.2, 0, 0.16);
-  return { scene: S.scene, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
+  for (let h = 0; h < 3; h++) for (let i = 0; i < 4; i++) k.box(7, 0.26, 0.4, -16, 0.16 + h * 0.4, (flow ? 5.5 : 9) + i * 0.66, [0x8c5a45, 0x7d848a, 0x8c5a45][h]);
+  k.rbox(2.6, 2, 2.2, -9.6, 0.16, flow ? 6.5 : 9.6, C.wood, 0.05).rbox(2, 1.5, 1.8, flow ? -6.6 : -9.4, 0.16, flow ? 6.5 : 12.6, C.wood, 0.05); V.vessel(k, 15.6, 1.95, flow ? 6.5 : 11.4, 5.4, 0.95);
+  [[-11.6, 7], [11.4, flow ? 6.6 : 8.4, C.blue], [6.2, -5.4], [flow ? -20.8 : -18, 6.6, C.white], [flow ? 8.4 : 9.8, flow ? 6.2 : 13.6]].forEach((p) => V.worker(k, p[0], 0.16, p[1], p[2])); root.add(k.build());
+  put(root, V.machineTrailer(), -7, 1.6, 0, 0.17); put(root, V.heavyTractor(C.red), 10.3, 1.6, 0, 0.17); put(root, take("open"), 2.6, flow ? 10 : 11.2, 0, 0.16);
+  return { scene: S.scene, root, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
 }
 
 /** Fleet cards: a single vehicle on a small base. */
@@ -149,4 +149,30 @@ export function single(name, L) {
   const S = stage(L + 3, 6.4, (L + 3) * 2.2 + 12, 1, 0.5, 0.36); S.k.rbox(L + 2.2, 0.12, 5.6, 0, 0, 0, C.asphalt, 0.05); for (const z of [-2.4, 2.4]) S.k.box(L + 2, 0.02, 0.12, 0, 0.12, z, LINE); S.root.add(S.k.build());
   const v = put(S.root, take(name), 0, 0, 0, 0.14), b = new THREE.Box3().setFromObject(v.userData.body); v.position.x = -(b.min.x + b.max.x) / 2;
   return { scene: S.scene, update(t, turn, cam, asp) { S.aim(turn, cam, asp); } };
+}
+
+/** Services: the three scenes joined by a road, with one truck driving through them. update(p) takes 0 to 1. */
+export function servicesDrive() {
+  const scene = new THREE.Scene(), X = [0, 68, 134];
+  scene.add(new THREE.HemisphereLight(0xe9f0fa, 0xd6cdbd, 2.2));
+  const sun = new THREE.DirectionalLight(0xfff5e6, 2.1), e = 46; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 2.5; sun.shadow.normalBias = 0.05; sun.shadow.intensity = 0.8;
+  Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 1, far: 150 }); scene.add(sun, sun.target);
+  // each scene is shifted so that its open lane lies on z = 0
+  [[highway, 9.4], [supplyChain, 12.6], [everyLoad, 14]].forEach(([make, lane], i) => { const { root } = make(true); root.position.set(X[i], 0, -lane); scene.add(root); });
+  // one unbroken two-lane road through all three: the truck keeps to z = 0, the others to z = -4
+  const k = new Kit(), A = -60, B = 204, L = B - A, M = (A + B) / 2;
+  k.rbox(L, 1.12, 11.2, M, -1.12, -1.3, 0xe6dcc6, 0.35).box(L, 0.1, 8.2, M, 0.07, -2, C.asphalt).box(L, 0.14, 1.9, M, 0, 3.05, GRASS);
+  for (const z of [-5.7, 1.7]) k.box(L, 0.02, 0.14, M, 0.17, z, LINE); for (let x = A + 2; x < B; x += 3.6) k.box(1.7, 0.02, 0.13, x, 0.17, -2, LINE);
+  for (let x = 25; x < B; x += 5.4) tree(k, x, 3.05, 0.55 + 0.12 * Math.sin(x * 2.3)); scene.add(k.build());
+  const under = contact(L + 3, 15, 0.4); under.position.set(M, -1.14, -0.9); scene.add(under);
+  const lead = put(scene, take("box"), 0, 0, 0, 0.17), T = [[0, -15], [0.2, 4], [0.45, 60], [0.57, 80], [0.8, 126], [1, 144]];
+  const drive = (p) => { let i = 0; while (i < T.length - 2 && p > T[i + 1][0]) i++; const sl = (j) => (j <= 0 || j >= T.length - 1 ? (j <= 0 ? 80 : 60) : (2 * ((T[j][1] - T[j - 1][1]) / (T[j][0] - T[j - 1][0])) * ((T[j + 1][1] - T[j][1]) / (T[j + 1][0] - T[j][0]))) / ((T[j][1] - T[j - 1][1]) / (T[j][0] - T[j - 1][0]) + (T[j + 1][1] - T[j][1]) / (T[j + 1][0] - T[j][0]))), [a, A] = T[i], [b, B] = T[i + 1], h = b - a, t = (p - a) / h, u = t * t, w = u * t; return (2 * w - 3 * u + 1) * A + (w - 2 * u + t) * h * sl(i) + (3 * u - 2 * w) * B + (w - u) * h * sl(i + 1); };
+  return { scene, sun, update(p, cam, asp) {
+    const x = drive(p), c = X[1] * smooth((p - 0.17) / 0.29) + (X[2] - X[1]) * smooth((p - 0.55) / 0.27), away = Math.sin(Math.PI * smooth((p - 0.17) / 0.29)) + Math.sin(Math.PI * smooth((p - 0.55) / 0.27));
+    lead.position.x = x; lead.userData.wheels.forEach((w) => (w.rotation.z = -x / lead.userData.r)); lead.userData.body.position.y = 0.012 * Math.sin(x * 0.9);
+    // between scenes the camera drops a little closer to the truck
+    const d = Math.max(122, 96 / (0.3527 * asp)) * (1 - 0.14 * away), a = 0.62 - 0.1 * away, q = 0.5 - 0.07 * away, tx = c + (x - c) * 0.35 * away, tz = -8.5 + 5 * away;
+    cam.position.set(tx + Math.sin(a) * Math.cos(q) * d, Math.sin(q) * d + 2.6, tz + Math.cos(a) * Math.cos(q) * d); cam.lookAt(tx, 2.6, tz);
+    const s = Math.round(tx); sun.target.position.set(s, 0, -6); sun.position.set(s - 32, 42, 24);
+  } };
 }

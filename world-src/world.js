@@ -3,7 +3,6 @@ import { Kit, C, matte, plate, sign, contact, rng } from "./kit.js";
 import * as V from "./vehicles.js";
 import { take as copy } from "./fleet.js";
 import { createPort, PORT } from "./port.js";
-import { createNetwork } from "./network.js";
 import { createClosing } from "./closing.js";
 
 export const PAPER = 0xf3f1ec;
@@ -319,7 +318,8 @@ const KEYS = [
 // x position by scroll: lead truck, then the machine convoy
 const LEAD = [[0.2, 0], [0.28, 58], [0.36, 176], [0.43, 256], [0.5, 316], [0.56, 366], [0.61, 440], [0.67, 600], [0.735, 700], [0.8, 762], [0.88, 806]];
 const HEAVY = [[0.0, 214], [0.36, 252], [0.5, 318], [0.56, 348], [0.62, 384], [0.7, 440], [1.0, 470]];
-const CLOUD = [0.852, 0.882];
+/** The journey stops here, over the port. */
+export const END = 0.835;
 function key(p, c, K = KEYS) {
   let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
   const A = K[i], B = K[i + 1], h = B[0] - A[0], t = THREE.MathUtils.clamp((p - A[0]) / h, 0, 1);
@@ -349,12 +349,11 @@ export function createWorld(reflect) {
   toll(scene, ts);
 
   const gs = routeS(603), gp = routeAt(gs, 0, 0.1), gq = routeAt(gs + 2, 0, 0.1);
-  const MZ = -6000, CZ = 6000;
-  let port, net, closing;
+  const CZ = 6000;
+  let port, closing;
   // the yard and road come first; the rest is built after the page is showing
   const build = {
     port: () => (port = createPort(scene, { p: gp, r: Math.atan2(-(gq.z - gp.z), gq.x - gp.x) })).update(0),
-    network: () => { net = createNetwork(MZ); scene.add(net.group); },
     closing: () => { closing = createClosing(CZ, copy); scene.add(closing.group); },
   };
   const need = (n) => { if (!build[n]) return; const f = build[n]; delete build[n]; f(); zone = ""; reflect(scene); };
@@ -384,14 +383,14 @@ export function createWorld(reflect) {
 
   function update(p, time, camera, aspect) {
     // 0 to 1 is the journey; above 1 is the closing scene at the end of the page
-    const z = p > 1 ? "close" : p > (CLOUD[0] + CLOUD[1]) / 2 ? "map" : "world";
-    if (z === "close") need("closing"); else if (z === "map") need("network"); else if (p > 0.6) need("port");
+    const z = p > 1 ? "close" : "world";
+    if (z === "close") need("closing"); else if (p > 0.6) need("port");
     if (zone !== z) {
-      zone = z; for (const c of scene.children) if (!c.isLight && c !== sun.target) c.visible = z === (c === net?.group ? "map" : c === closing?.group ? "close" : "world");
+      zone = z; for (const c of scene.children) if (!c.isLight && c !== sun.target) c.visible = z === (c === closing?.group ? "close" : "world");
       sun.color.setHex(z === "close" ? 0xffe2b8 : 0xfff5e6);
     }
-    if (z === "close") closing.update(p - 1); else if (z === "map") net.update(time); else world(p, time);
-    view(p, camera, aspect, z === "map");
+    if (z === "close") closing.update(p - 1); else world(p, time);
+    view(p, camera, aspect);
   }
   function world(p, time) {
     const s = leadS(p);
@@ -417,15 +416,12 @@ export function createWorld(reflect) {
     cyc(fork, 4, -14.6, s > S0 + 3 ? -6.5 : -4.1, 2, 9); cyc(fork2, 12, -13.5, -4.3, 6, 11);
 
   }
-  function view(p, camera, aspect, onMap) {
+  function view(p, camera, aspect) {
     const narrow = aspect < 0.9, ss = THREE.MathUtils.smoothstep;
     let dist, pi, ya;
     if (p > 1) {
       const c = p - 1, e = 1 - (1 - c) * (1 - c);
       tgt.set(2, 5, CZ + 2 * e); dist = (240 - 106 * e) * (narrow ? 1.3 : aspect < 1.4 ? 1.15 : 1); pi = 25 - 10 * e; ya = 40 - 18 * e;
-    } else if (onMap) {
-      const t = (p - 0.867) / 0.133, e = 1 - (1 - t) * (1 - t);
-      tgt.set(4, 0, MZ + 8); dist = (1060 - 250 * e) * (narrow ? 2.4 : aspect < 1.4 ? 1.25 : 1); pi = 58 - 7 * e; ya = 16 - 20 * t;
     } else {
       const w = THREE.MathUtils.clamp(key(p, 4), 0, 1), m = ss(p, 0.4, 0.49) * (1 - ss(p, 0.57, 0.63));
       focus.set(key(p, 1), 0, key(p, 3)); tgt.copy(focus).lerp(lead.position, w).lerp(machine.position, m * 0.85); tgt.y = key(p, 2);
@@ -435,13 +431,10 @@ export function createWorld(reflect) {
     dirV.set(Math.sin(ya) * Math.cos(pi), Math.sin(pi), Math.cos(ya) * Math.cos(pi));
     camera.position.copy(tgt).addScaledVector(dirV, dist); camera.lookAt(tgt);
     camera.near = dist * 0.12; camera.far = dist * 3 + 700; camera.updateProjectionMatrix();
-    // climbing through cloud links the port to the map of India
-    const mid = (CLOUD[0] + CLOUD[1]) / 2, cloud = p < mid ? ss(p, CLOUD[0] - 0.012, mid - 0.004) : 1 - ss(p, mid + 0.004, CLOUD[1] + 0.012);
-    const n = dist * 1.12, f = onMap ? dist * 1.75 : n + 95 + dist * 0.75;
-    scene.fog.near = THREE.MathUtils.lerp(n, dist * 0.3, cloud); scene.fog.far = THREE.MathUtils.lerp(f, dist * 0.62, cloud);
+    scene.fog.near = dist * 1.12; scene.fog.far = dist * 1.87 + 95;
 
     // one sun whose shadow area follows the view, snapped to avoid shimmer
-    const ext = onMap ? 215 : Math.min(190, dist * 0.42 + 14), cam = sun.shadow.camera;
+    const ext = Math.min(190, dist * 0.42 + 14), cam = sun.shadow.camera;
     if (Math.abs(cam.right - ext) > ext * 0.04) { cam.left = cam.bottom = -ext; cam.right = cam.top = ext; cam.near = 10; cam.far = 620; cam.updateProjectionMatrix(); }
     const tx = (2 * cam.right) / sun.shadow.mapSize.x;
     right.set(0, 1, 0).cross(sunDir).normalize(); up.copy(sunDir).cross(right);

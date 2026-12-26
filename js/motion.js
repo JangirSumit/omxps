@@ -381,11 +381,26 @@
             items[k].scrollIntoView({ behavior: "smooth", block: "start" });
             return;
           }
-          var top = sec.getBoundingClientRect().top + global.scrollY;
-          var span = sec.offsetHeight - vh;
-          global.scrollTo({ top: top + (span * (k + 0.5)) / items.length, behavior: "smooth" });
+          jump(k, "smooth");
         });
       });
+      function jump(k, how) {
+        var top = sec.getBoundingClientRect().top + global.scrollY;
+        var span = sec.offsetHeight - vh;
+        global.scrollTo({ top: top + (span * (k + 0.5)) / items.length, behavior: how });
+      }
+      // A link such as services.html#other-services opens at that service. When pinned,
+      // the items share one place on the page, so the names are taken off the items and
+      // the jump is made here; otherwise the browser's own jump would scroll past.
+      var names = items.map(function (it) { var n = it.id; it.removeAttribute("id"); return n; });
+      function fromAddress() {
+        var k = global.location.hash ? names.indexOf(global.location.hash.slice(1)) : -1;
+        if (k < 0) return;
+        if (sec.classList.contains("is-pinned")) jump(k, "instant");
+        else items[k].scrollIntoView({ behavior: "instant", block: "start" });
+      }
+      global.addEventListener("load", function () { setTimeout(fromAddress, 60); });
+      global.addEventListener("hashchange", fromAddress);
       scrubbers.push(function () {
         if (!sec.classList.contains("is-pinned")) return;
         var r = sec.getBoundingClientRect();

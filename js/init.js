@@ -9,27 +9,18 @@
 /* extra: left out of the header bar on narrower desktops, where there is no
    room; always in the full-screen menu and the footer. */
 var NAV_LINKS = [
-  { href: "index.html", label: "Home", hi: "होम", page: "home" },
-  { href: "services.html", label: "Services", hi: "सेवाएँ", page: "services" },
-  { href: "fleet.html", label: "Fleet", hi: "हमारी गाड़ियाँ", page: "fleet", extra: true },
-  { href: "odc-projects.html", label: "ODC Projects", hi: "ODC प्रोजेक्ट", page: "odc", extra: true },
-  { href: "gallery.html", label: "Gallery", hi: "गैलरी", page: "gallery" },
-  { href: "offices.html", label: "Our Offices", hi: "हमारे कार्यालय", page: "offices" },
-  { href: "about.html", label: "About Us", hi: "हमारे बारे में", page: "about" },
-  { href: "track.html", label: "Track", hi: "ट्रैक करें", page: "track" },
-  { href: "contact.html", label: "Contact Us", hi: "संपर्क करें", page: "contact" },
+  { href: "index.html", label: "Home", page: "home" },
+  { href: "services.html", label: "Services", page: "services" },
+  { href: "odc-projects.html", label: "ODC Projects", page: "odc", extra: true },
+  { href: "gallery.html", label: "Gallery", page: "gallery" },
+  { href: "offices.html", label: "Our Offices", page: "offices" },
+  { href: "about.html", label: "About Us", page: "about" },
+  { href: "track.html", label: "Track", page: "track" },
+  { href: "contact.html", label: "Contact Us", page: "contact" },
 ];
 
 /* Footer-only links. */
-var FOOTER_LINKS = [{ href: "careers.html", label: "Careers", hi: "करियर" }];
-
-var SERVICE_LINKS = [
-  { href: "truckload-transport.html", label: "Truckload Transport", hi: "ट्रकलोड परिवहन" },
-  { href: "container-transport.html", label: "Container Transport", hi: "कंटेनर परिवहन" },
-  { href: "heavy-lift-odc.html", label: "Heavy Lift & ODC", hi: "हेवी लिफ्ट और ODC" },
-  { href: "heavy-lift-odc.html#project-handling", label: "Project Handling", hi: "प्रोजेक्ट हैंडलिंग" },
-  { href: "truckload-transport.html#supply-chain", label: "Supply Chain Management", hi: "सप्लाई चेन मैनेजमेंट" },
-];
+var FOOTER_LINKS = [{ href: "careers.html", label: "Careers" }];
 
 /* Contact details used by the quick-contact buttons and the enquiry form.
    whatsapp: number in international format, digits only (no + or spaces). */
@@ -42,194 +33,72 @@ var CONTACT = {
   instagramHandle: "@omkaratransport",
 };
 
-/* ---------- Language ----------
-   Pages with <html lang="hi"> get the Hindi shell. HINDI_PAGES maps each
-   English page to its Hindi version; links to other pages stay in English. */
-var LANG = document.documentElement.lang === "hi" ? "hi" : "en";
-var HINDI_PAGES = {
-  "index.html": "hi.html",
-  "services.html": "services-hi.html",
-  "contact.html": "contact-hi.html",
-  "privacy.html": "privacy-hi.html",
-};
-
+/* Text used in the shared parts of every page. */
 var STRINGS = {
-  en: {
-    skip: "Skip to content",
-    home: "Omkara Transport home",
-    quote: "Get a Quote",
-    quoteLower: "Get a quote",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    tagline: "The Professional Carriers with Personal Care",
-    footAbout: "About Us",
-    footAbout1: "IBA-approved transporters (Code DLO-1879) since 1999, with our head office in Delhi and 22 branches across India's major cities and ports.",
-    footAbout2: "Truckload freight, heavy lift, over dimension cargo and port container movements on trailers, trucks, LCVs and containerized vehicles.",
-    footConnect: "Connect",
-    footServices: "Services",
-    footHq: "Headquarters",
-    phoneShort: "Ph.",
-    website: "Website",
-    email: "Email",
-    iba: "IBA Approved, Code DLO-1879",
-    privacy: "Privacy Policy",
-    langTo: "हिंदी में देखें · View in Hindi",
-    langToHome: "हिंदी वेबसाइट देखें (यह पेज अभी केवल अंग्रेज़ी में है) · Hindi website",
-    developedBy: "Developed by",
-    associations: "Associations",
-    membership: "Our Membership",
-    ctaLabel: "Get in touch",
-    cta1: "Let's move",
-    cta2: "your cargo.",
-    ctaP: "Send us your next road freight enquiry and compare our rates. We are confident you will find them competitive.",
-    quick: "Quick contact",
-    call: "Call",
-    newTab: " (opens in a new tab)",
-    greeting: CONTACT.whatsappGreeting,
-    greetingFor: function (svc) {
-      return `Hello Omkara Transport, I would like a quote for ${svc}.`;
-    },
-    greetingTrack: "Hello Omkara Transport, I would like a status update on my consignment. LR/GR number: ",
-    odc: "Over Dimension Consignment",
-    odcAlt: "Over dimension consignment moved by Omkara Transport",
-    openPhoto: function (n) {
-      return `Open gallery photo ${n}`;
-    },
-    viewer: "Image viewer",
-    closeViewer: "Close image viewer",
-    prevImage: "Previous image",
-    nextImage: "Next image",
-    pauseClip: "Pause the road clip",
-    playClip: "Play the road clip",
-    sending: "Sending…",
-    enquiryNoun: "enquiry",
-    sendEnquiry: "Send enquiry",
-    enquirySent: "Your enquiry has reached our head office and our team will contact you shortly.",
-    msgEmailApp: function (name, noun, to, call) {
-      return `Thank you, ${name}. Your email app should now open with the ${noun} ready to send to <a href="mailto:${to}">${to}</a>. If it does not, please call ${call} or use WhatsApp.`;
-    },
-    msgSent: function (name, sent, call) {
-      return `Thank you, ${name}. ${sent} For anything urgent, call ${call}.`;
-    },
-    msgFailed: function (noun, wa, mail, to, call) {
-      return `Sorry, the ${noun} could not be sent just now. Please <a href="${wa}" target="_blank" rel="noopener">send it on WhatsApp</a>, email <a href="${mail}">${to}</a> or call ${call}.`;
-    },
-    msgWhatsapp: function (name, noun, call) {
-      return `Thank you, ${name}. WhatsApp should now open with your ${noun} ready to send. If it does not, please call ${call}.`;
-    },
+  skip: "Skip to content",
+  home: "Omkara Transport home",
+  quote: "Get a Quote",
+  quoteLower: "Get a quote",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  tagline: "The Professional Carriers with Personal Care",
+  footAbout: "About Us",
+  footAbout1: "IBA-approved transporters (Code DLO-1879) since 1999, with our head office in Delhi and 22 branches across India's major cities and ports.",
+  footAbout2: "Truckload freight, heavy lift, over dimension cargo and port container movements on trailers, trucks, LCVs and containerized vehicles.",
+  footConnect: "Connect",
+  footHq: "Headquarters",
+  phoneShort: "Ph.",
+  website: "Website",
+  email: "Email",
+  iba: "IBA Approved, Code DLO-1879",
+  privacy: "Privacy Policy",
+  developedBy: "Developed by",
+  associations: "Associations",
+  membership: "Our Membership",
+  ctaLabel: "Get in touch",
+  cta1: "Let's move",
+  cta2: "your cargo.",
+  ctaP: "Send us your next road freight enquiry and compare our rates. We are confident you will find them competitive.",
+  quick: "Quick contact",
+  call: "Call",
+  newTab: " (opens in a new tab)",
+  greeting: CONTACT.whatsappGreeting,
+  greetingFor: function (svc) {
+    return `Hello Omkara Transport, I would like a quote for ${svc}.`;
   },
-  hi: {
-    skip: "मुख्य सामग्री पर जाएँ",
-    home: "ओमकारा ट्रांसपोर्ट होम",
-    quote: "कोटेशन लें",
-    quoteLower: "कोटेशन लें",
-    openMenu: "मेनू खोलें",
-    closeMenu: "मेनू बंद करें",
-    tagline: "पेशेवर परिवहन, व्यक्तिगत देखभाल के साथ",
-    footAbout: "हमारे बारे में",
-    footAbout1: "1999 से IBA-स्वीकृत ट्रांसपोर्टर (कोड DLO-1879), दिल्ली में प्रधान कार्यालय और भारत के प्रमुख शहरों व बंदरगाहों में 22 शाखाएँ।",
-    footAbout2: "ट्रेलर, ट्रक, LCV और कंटेनर वाहनों से ट्रकलोड माल, हेवी लिफ्ट, ओवर डायमेंशन कार्गो और बंदरगाह कंटेनर परिवहन।",
-    footConnect: "लिंक",
-    footServices: "सेवाएँ",
-    footHq: "मुख्यालय",
-    phoneShort: "फ़ोन",
-    website: "वेबसाइट",
-    email: "ईमेल",
-    iba: "IBA स्वीकृत, कोड DLO-1879",
-    privacy: "गोपनीयता नीति",
-    langTo: "View in English · अंग्रेज़ी में देखें",
-    developedBy: "निर्माण",
-    associations: "संगठन",
-    membership: "हमारी सदस्यता",
-    ctaLabel: "संपर्क करें",
-    cta1: "आपका माल,",
-    cta2: "हमारी ज़िम्मेदारी।",
-    ctaP: "अपनी अगली रोड फ्रेट पूछताछ हमें भेजें और हमारी दरों की तुलना करें। हमें विश्वास है कि आप उन्हें प्रतिस्पर्धी पाएँगे।",
-    quick: "त्वरित संपर्क",
-    call: "कॉल करें",
-    newTab: " (नए टैब में खुलता है)",
-    greeting: "नमस्ते ओमकारा ट्रांसपोर्ट, मुझे माल भाड़े का कोटेशन चाहिए।",
-    greetingFor: function (svc) {
-      return `नमस्ते ओमकारा ट्रांसपोर्ट, मुझे ${svc} के लिए कोटेशन चाहिए।`;
-    },
-    greetingTrack: "नमस्ते ओमकारा ट्रांसपोर्ट, मुझे अपने माल की स्थिति जाननी है। LR/GR नंबर: ",
-    odc: "ओवर डायमेंशन कंसाइनमेंट",
-    odcAlt: "ओमकारा ट्रांसपोर्ट द्वारा ले जाया गया ओवर डायमेंशन कंसाइनमेंट",
-    openPhoto: function (n) {
-      return `गैलरी फ़ोटो ${n} खोलें`;
-    },
-    viewer: "फ़ोटो व्यूअर",
-    closeViewer: "फ़ोटो व्यूअर बंद करें",
-    prevImage: "पिछली फ़ोटो",
-    nextImage: "अगली फ़ोटो",
-    pauseClip: "सड़क वाली क्लिप रोकें",
-    playClip: "सड़क वाली क्लिप चलाएँ",
-    sending: "भेजा जा रहा है…",
-    enquiryNoun: "पूछताछ",
-    sendEnquiry: "पूछताछ भेजें",
-    enquirySent: "आपकी पूछताछ हमारे प्रधान कार्यालय तक पहुँच गई है और हमारी टीम जल्द ही आपसे संपर्क करेगी।",
-    msgEmailApp: function (name, noun, to, call) {
-      return `धन्यवाद, ${name}। आपका ईमेल ऐप अब आपकी ${noun} के साथ खुलना चाहिए, जो <a href="mailto:${to}">${to}</a> को भेजने के लिए तैयार है। अगर ऐसा न हो, तो कृपया ${call} पर कॉल करें या WhatsApp करें।`;
-    },
-    msgSent: function (name, sent, call) {
-      return `धन्यवाद, ${name}। ${sent} किसी भी ज़रूरी काम के लिए ${call} पर कॉल करें।`;
-    },
-    msgFailed: function (noun, wa, mail, to, call) {
-      return `क्षमा करें, आपकी ${noun} अभी नहीं भेजी जा सकी। कृपया इसे <a href="${wa}" target="_blank" rel="noopener">WhatsApp पर भेजें</a>, <a href="${mail}">${to}</a> पर ईमेल करें या ${call} पर कॉल करें।`;
-    },
-    msgWhatsapp: function (name, noun, call) {
-      return `धन्यवाद, ${name}। WhatsApp अब आपकी ${noun} के साथ खुलना चाहिए। अगर ऐसा न हो, तो कृपया ${call} पर कॉल करें।`;
-    },
+  greetingTrack: "Hello Omkara Transport, I would like a status update on my consignment. LR/GR number: ",
+  odc: "Over Dimension Consignment",
+  odcAlt: "Over dimension consignment moved by Omkara Transport",
+  openPhoto: function (n) {
+    return `Open gallery photo ${n}`;
+  },
+  viewer: "Image viewer",
+  closeViewer: "Close image viewer",
+  prevImage: "Previous image",
+  nextImage: "Next image",
+  pauseClip: "Pause the road clip",
+  playClip: "Play the road clip",
+  sending: "Sending…",
+  enquiryNoun: "enquiry",
+  sendEnquiry: "Send enquiry",
+  enquirySent: "Your enquiry has reached our head office and our team will contact you shortly.",
+  msgEmailApp: function (name, noun, to, call) {
+    return `Thank you, ${name}. Your email app should now open with the ${noun} ready to send to <a href="mailto:${to}">${to}</a>. If it does not, please call ${call} or use WhatsApp.`;
+  },
+  msgSent: function (name, sent, call) {
+    return `Thank you, ${name}. ${sent} For anything urgent, call ${call}.`;
+  },
+  msgFailed: function (noun, wa, mail, to, call) {
+    return `Sorry, the ${noun} could not be sent just now. Please <a href="${wa}" target="_blank" rel="noopener">send it on WhatsApp</a>, email <a href="${mail}">${to}</a> or call ${call}.`;
+  },
+  msgWhatsapp: function (name, noun, call) {
+    return `Thank you, ${name}. WhatsApp should now open with your ${noun} ready to send. If it does not, please call ${call}.`;
   },
 };
 
 function t(key) {
-  var v = STRINGS[LANG][key] !== undefined ? STRINGS[LANG][key] : STRINGS.en[key];
+  var v = STRINGS[key];
   return typeof v === "function" ? v.apply(null, Array.prototype.slice.call(arguments, 1)) : v;
-}
-
-function label(link) {
-  return LANG === "hi" && link.hi ? link.hi : link.label;
-}
-
-/* On Hindi pages, point links at the Hindi version of a page when one exists. */
-function localHref(href) {
-  if (LANG !== "hi") return href;
-  var m = href.match(/^([^?#]*)(.*)$/);
-  return (HINDI_PAGES[m[1]] || m[1]) + m[2];
-}
-
-/* EN | हिं toggle. It links to the same page in the other language (from the
-   page's hreflang links); an English-only page links to the Hindi home page. */
-function languageSwitch() {
-  var other = LANG === "hi" ? "en" : "hi";
-  var link = document.querySelector('link[rel="alternate"][hreflang="' + other + '"]');
-  var file = link ? link.getAttribute("href").split("/").pop() || "index.html" : other === "hi" ? "hi.html" : "index.html";
-  var title = link ? t("langTo") : t("langToHome");
-  return `<a class="lang-sw" href="${file}" hreflang="${other}" title="${title}" aria-label="${title}">` +
-    `<i aria-hidden="true"></i><span lang="en"${LANG === "en" ? ' class="on"' : ""}>EN</span>` +
-    `<span lang="hi"${LANG === "hi" ? ' class="on"' : ""}>हिं</span></a>`;
-}
-
-/* Slide the toggle's knob across before leaving the page. */
-function initLanguageSwitch() {
-  // The letters of "हिं" come from fonts/devanagari-hi.woff2 (see css/style.css).
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a.lang-sw");
-    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    e.preventDefault();
-    a.classList.add("go");
-    setTimeout(function () {
-      location.href = a.href;
-    }, 260);
-  });
-  // Coming back with the browser's back button: reset the knob.
-  window.addEventListener("pageshow", function () {
-    Array.prototype.forEach.call(document.querySelectorAll(".lang-sw.go"), function (a) {
-      a.classList.remove("go");
-    });
-  });
 }
 
 /* Enquiry form delivery through Web3Forms (https://web3forms.com).
@@ -319,12 +188,12 @@ function boot() {
 
   if (window.OmkaraScenes) window.OmkaraScenes.mountAll();
   initMenu();
-  initLanguageSwitch();
   initQuickContact();
   initLightbox();
   initEnquiryForm();
   initTrackForm();
   initCareersForm();
+  initClosingScene();
   initDaylight();
   initWhatsappLinks();
   initOfficeMap();
@@ -348,31 +217,28 @@ function getNavBar() {
   var links = NAV_LINKS.map(function (l) {
     var on = l.page === page;
     var cls = [on && "on", l.extra && "nav-x"].filter(Boolean).join(" ");
-    return `<a href="${localHref(l.href)}"${cls ? ` class="${cls}"` : ""}${on ? ' aria-current="page"' : ""}><span>${label(l)}</span></a>`;
+    return `<a href="${l.href}"${cls ? ` class="${cls}"` : ""}${on ? ' aria-current="page"' : ""}><span>${l.label}</span></a>`;
   }).join("");
   var menuLinks = NAV_LINKS.map(function (l, i) {
     var on = l.page === page;
-    return `<a href="${localHref(l.href)}" style="--i:${i}"${on ? ' aria-current="page"' : ""}><span class="disp">${label(l)}</span>${ARROW}</a>`;
+    return `<a href="${l.href}" style="--i:${i}"${on ? ' aria-current="page"' : ""}><span class="disp">${l.label}</span>${ARROW}</a>`;
   }).join("");
-  var sw = languageSwitch();
 
   return `
   <a class="skip-link" href="#main">${t("skip")}</a>
   <header id="hdr" class="hdr">
     <div class="hdr-in">
-      <a id="logo-container" href="${localHref("index.html")}" class="logo-plate" aria-label="${t("home")}">
+      <a id="logo-container" href="index.html" class="logo-plate" aria-label="${t("home")}">
         <img src="./content/web/logo-omkara-header.png" alt="Omkara Transport Pvt. Ltd. — The Professional Carrier With Personal Care" width="330" height="106" />
       </a>
       <nav class="hnav" aria-label="Main">${links}</nav>
-      ${sw}
-      <a href="${localHref("contact.html")}#enquiry" class="hcta"><span>${t("quote")}</span>${ARROW}</a>
+      <a href="contact.html#enquiry" class="hcta"><span>${t("quote")}</span>${ARROW}</a>
       <button type="button" class="burger" aria-expanded="false" aria-controls="nav-mobile" aria-label="${t("openMenu")}"><span></span><span></span></button>
     </div>
   </header>
   <div id="nav-mobile" class="menu" aria-hidden="true" inert>
     <nav aria-label="Menu" class="menu-in">${menuLinks}</nav>
     <div class="menu-foot">
-      <p class="menu-lang">${sw}</p>
       <p class="serif">${t("tagline")}</p>
       <p><a href="tel:+91-9350154841">+91-9350154841</a> · <a href="mailto:md@omkaratransport.com">md@omkaratransport.com</a> · <a href="${CONTACT.instagram}" target="_blank" rel="noopener">Instagram ${CONTACT.instagramHandle}<span class="sr-only">${t("newTab")}</span></a></p>
     </div>
@@ -385,10 +251,7 @@ function getNavBar() {
 
 function getFooterBar() {
   var connect = NAV_LINKS.concat(FOOTER_LINKS).map(function (l) {
-    return `<li><a href="${localHref(l.href)}">${label(l)}</a></li>`;
-  }).join("");
-  var services = SERVICE_LINKS.map(function (s) {
-    return `<li><a href="${s.href}">${label(s)}</a></li>`;
+    return `<li><a href="${l.href}">${l.label}</a></li>`;
   }).join("");
   var tag = `<span class="serif">${t("tagline")}</span><i aria-hidden="true">✦</i>`;
 
@@ -396,7 +259,7 @@ function getFooterBar() {
   <div class="foot-marq" aria-hidden="true"><div>${tag}${tag}${tag}${tag}</div></div>
   <div class="wrap foot-grid">
     <div class="foot-about">
-      <a href="${localHref("index.html")}" class="logo-plate big" aria-label="${t("home")}">
+      <a href="index.html" class="logo-plate big" aria-label="${t("home")}">
         <img src="./content/web/logo-omkara.png" alt="Omkara Transport Pvt. Ltd." width="687" height="381" loading="lazy" />
       </a>
       <h2 class="foot-h">${t("footAbout")}</h2>
@@ -407,10 +270,6 @@ function getFooterBar() {
       <h2 class="foot-h">${t("footConnect")}</h2>
       <ul>${connect}</ul>
     </nav>
-    <div class="foot-col">
-      <h2 class="foot-h">${t("footServices")}</h2>
-      <ul>${services}</ul>
-    </div>
     <div class="foot-col foot-hq">
       <h2 class="foot-h">${t("footHq")}</h2>
       <p><b>Omkara Transport P Ltd</b><br />${t("tagline")}</p>
@@ -428,7 +287,7 @@ function getFooterBar() {
     </div>
   </div>
   <div class="wrap foot-bot">
-    <span>© ${new Date().getFullYear()} Omkara Transport Pvt. Ltd. · ${t("iba")} · <a href="${localHref("privacy.html")}">${t("privacy")}</a></span>
+    <span>© ${new Date().getFullYear()} Omkara Transport Pvt. Ltd. · ${t("iba")} · <a href="privacy.html">${t("privacy")}</a></span>
     <span class="footer-copyright">${t("developedBy")} <a href="mailto:nancyjangid2001@gmail.com" title="Email Nancy Jangid">Nancy Jangid</a> · <a href="mailto:nancyjangid2001@gmail.com">nancyjangid2001@gmail.com</a></span>
   </div>`;
 }
@@ -470,8 +329,9 @@ function getMembership() {
 
 function getCallToAction() {
   return `
-  <section class="cta-sun" data-label="${t("ctaLabel")}">
-    <div class="sun-scene" data-scene="sunrise"></div>
+  <section class="cta-day" data-day data-label="${t("ctaLabel")}">
+    <div class="cta-stick">
+    <picture class="day-pic"><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/closing-phone.avif" /><source type="image/avif" srcset="./content/web/world/closing-wide.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/closing-phone.jpg" /><img src="./content/web/world/closing-wide.jpg" alt="" width="1800" height="1013" loading="lazy" decoding="async" /></picture>
     <div class="cta-in wrap">
       <h2 class="cta-h">
         <span class="disp" data-split>${t("cta1")}</span>
@@ -479,12 +339,58 @@ function getCallToAction() {
       </h2>
       <p class="cta-p" data-fade>${t("ctaP")}</p>
       <div class="cta-actions" data-fade data-delay="0.15">
-        <a class="btn btn-red mag" href="${localHref("contact.html")}#enquiry"><span>${t("quoteLower")}</span>${ARROW}</a>
-        <a class="btn btn-ghost" href="tel:+91-9350154841">+91-9350154841</a>
-        <a class="btn btn-ghost" href="mailto:md@omkaratransport.com">md@omkaratransport.com</a>
+        <a class="btn btn-red mag" href="contact.html#enquiry"><span>${t("quoteLower")}</span>${ARROW}</a>
+        <a class="btn btn-outline" href="tel:+91-9350154841">+91-9350154841</a>
+        <a class="btn btn-outline" href="mailto:md@omkaratransport.com">md@omkaratransport.com</a>
       </div>
     </div>
+    </div>
   </section>`;
+}
+
+/* The closing picture comes alive as on the home page: js/mini.js draws the moving
+   scene over it. The script is fetched only when the visitor gets near. The picture
+   stays with reduced motion or without 3D. */
+function initClosingScene() {
+  var root = document.documentElement;
+  var pics = document.querySelectorAll(".day-pic");
+  if (!pics.length || !root.classList.contains("motion") || !("IntersectionObserver" in window)) return;
+  var gl = null;
+  try {
+    gl = document.createElement("canvas").getContext("webgl2");
+  } catch (e) {}
+  if (!gl) return;
+  var ext = gl.getExtension("WEBGL_lose_context");
+  if (ext) ext.loseContext();
+  function unpin() {
+    Array.prototype.forEach.call(document.querySelectorAll(".cta-day.pin"), function (s) {
+      s.classList.remove("pin");
+    });
+  }
+  Array.prototype.forEach.call(pics, function (pic) {
+    var c = document.createElement("canvas");
+    c.setAttribute("data-closing", "");
+    c.setAttribute("aria-hidden", "true");
+    pic.appendChild(c);
+    var sec = pic.closest(".cta-day");
+    if (sec) sec.classList.add("pin");
+  });
+  if (document.querySelector('script[src="js/mini.js"]')) return;
+  var io = new IntersectionObserver(
+    function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var s = document.createElement("script");
+      s.src = "js/mini.js";
+      s.async = true;
+      s.onerror = unpin;
+      document.body.appendChild(s);
+    },
+    { rootMargin: "250% 0px" }
+  );
+  Array.prototype.forEach.call(pics, function (pic) {
+    io.observe(pic);
+  });
 }
 
 /* ---------- Quick contact: WhatsApp everywhere, Call on phones ---------- */
@@ -511,11 +417,7 @@ function quickContactGreeting() {
     return t("greetingTrack");
   }
   var file = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-  if (file === "odc-projects.html") file = "heavy-lift-odc.html"; // case studies: ODC enquiries
-  var svc = SERVICE_LINKS.filter(function (s) {
-    return s.href === file;
-  })[0];
-  return svc ? t("greetingFor", label(svc)) : t("greeting");
+  return file === "odc-projects.html" ? t("greetingFor", "Heavy Lift & ODC") : t("greeting");
 }
 
 function getQuickContact() {
@@ -1116,7 +1018,7 @@ function wireLeadForm(form, cfg) {
     return cfg.subject(v);
   }
   function body() {
-    return cfg.body(v) + (LANG === "hi" ? "\n\n(Sent from the Hindi website)" : "");
+    return cfg.body(v);
   }
   function firstName() {
     return escapeHtml(((nameField && nameField.value) || "").trim().split(" ")[0]);

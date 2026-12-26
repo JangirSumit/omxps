@@ -3,7 +3,6 @@ import { Kit, C, contact } from "./kit.js";
 import { OFFICES, OUTLINE } from "virtual:site";
 
 /* India as a relief model. Outline and branch positions are read from the website at build time. */
-const HI = document.documentElement.lang === "hi" ? { Mumbai: "मुंबई", Gandhidham: "गांधीधाम", Ahmedabad: "अहमदाबाद", Jaipur: "जयपुर", Chandigarh: "चंडीगढ़", Pune: "पुणे", Bangalore: "बैंगलोर", Chennai: "चेन्नई", Hyderabad: "हैदराबाद", Jharkhand: "झारखंड", Vapi: "वापी", "Delhi head office": "दिल्ली प्रधान कार्यालय" } : {};
 const S = 10.4, LAT = 22.6, LON = 82.2;
 const pj = (lon, lat) => [(lon - LON) * S, -(lat - LAT) * S * 1.05];
 export function createNetwork(oz) {
@@ -50,8 +49,8 @@ export function createNetwork(oz) {
   // names
   const show = { Mumbai: [-1, 0], Gandhidham: [-1, 0], Ahmedabad: [1, -0.2], Jaipur: [-1, 0], Chandigarh: [-1, 0], Pune: [1, 0.5], Bangalore: [-1, 0.3], Chennai: [1, 0], Hyderabad: [1, 0], Jharkhand: [1, 0], Vapi: [-1, 0] };
   const label = (name, x, z, dir, big) => {
-    const txt = HI[name] || name;
-    const c = document.createElement("canvas"), q = c.getContext("2d"), f = `600 44px Inter, "Noto Sans Devanagari", Arial, sans-serif`; q.font = f; const w = Math.ceil(q.measureText(txt).width) + 44; c.width = w; c.height = 70; q.font = f;
+    const txt = name;
+    const c = document.createElement("canvas"), q = c.getContext("2d"), f = `600 44px Inter, Arial, sans-serif`; q.font = f; const w = Math.ceil(q.measureText(txt).width) + 44; c.width = w; c.height = 70; q.font = f;
     q.fillStyle = big ? "#e10a0a" : "rgba(255,255,255,.94)"; q.beginPath(); q.roundRect(0, 0, w, 70, 35); q.fill(); q.fillStyle = big ? "#fff" : "#111114"; q.textBaseline = "middle"; q.fillText(txt, 22, 38);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true, fog: true })), h = big ? 10 : 8.4; s.scale.set((h * w) / 70, h, 1); s.center.set(dir[0] > 0 ? -0.06 : 1.06, 0.5 - dir[1] * -1); s.position.set(x + dir[0] * 1.6, TOP + (big ? 15 : 6.4), z); s.renderOrder = 5; g.add(s);
   };
