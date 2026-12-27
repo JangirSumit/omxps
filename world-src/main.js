@@ -1,43 +1,30 @@
 import * as THREE from "three";
-import { LOGO } from "virtual:site";
-import { initPlate } from "./kit.js";
-import { renderer, reflections } from "./draw.js";
-import { createWorld, END } from "./world.js";
+import { renderer, plainGlass } from "./draw.js";
+import { prepare, rest, sliced, warm, clamp } from "./run.js";
+import { worldParts, END } from "./world.js";
 import { MINIS } from "./diorama.js";
 
-const $ = (s) => document.querySelector(s), root = document.documentElement, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 60)));
-// back to the still pictures and plain text sections
-const giveUp = () => root.classList.remove("world-on", "world-ready");
+/* The home page on laptops and desktops. Phones get pictures instead (js/init.js) and never load this file.
+   The texts follow the scroll from the first moment. The world is built and sent to the graphics chip in
+   small steps behind the still picture, so the page never stands still while that happens. */
+const $ = (s) => document.querySelector(s), root = document.documentElement;
+// no 3D after all: the journey goes on in pictures (initWorld in js/init.js)
+const giveUp = () => dispatchEvent(new Event("worldpics"));
 
 async function start() {
-  const logo = new Image(); logo.src = LOGO;
-  const fonts = [document.fonts.load("800 40px Archivo"), document.fonts.load("600 44px Inter")];
-  await Promise.all([logo.decode(), Promise.race([Promise.all(fonts), new Promise((f) => setTimeout(f, 2500))])]).catch(() => {});
-  initPlate(logo);
   const journey = $("#home"), closing = $("#closing"), canvas = $("#world"), panels = [...document.querySelectorAll("[data-panel]")], marks = [...document.querySelectorAll(".w-marks a")];
-  let r, r2, reflect2, dead = false;
+  let r, world, ready = false, busy = true, dead = false, basic = true;
+  const cam = new THREE.PerspectiveCamera(20, 1, 5, 1400), cam2 = new THREE.PerspectiveCamera(20, 4 / 3, 5, 400);
+  // Our Focus: these are never on screen together with the big world, so they are drawn in a corner of its canvas and copied
+  const minis = [...document.querySelectorAll("[data-mini]")].map((el) => ({ el, ctx: el.getContext("2d"), n: 0 }));
   const stop = () => { dead = true; giveUp(); };
-  try { r = renderer(canvas, false); } catch (e) { stop(); return; }
-  canvas.addEventListener("webglcontextlost", stop);
+  let W, H, quality = 1, p = 0, forced = null, t0 = performance.now(), last = t0, slow = 0, seen = 0, step = 0, n = 0, turn = 0, shown = true, swap = false;
 
-  const gl = r.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info"), basic = innerWidth < 800 || /intel|uhd|iris|mali|adreno|swiftshader/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "");
-  const reflect = reflections(r), world = createWorld(reflect), cam = new THREE.PerspectiveCamera(20, 1, 5, 1400); reflect(world.scene);
-  // Our Focus: one shared renderer draws whichever miniatures are on screen
-  const cam2 = new THREE.PerspectiveCamera(20, 1, 5, 400), minis = [...document.querySelectorAll("[data-mini]")].map((el) => ({ el, ctx: el.getContext("2d"), n: 0 }));
-  const needMini = (m) => {
-    if (m.d) return;
-    if (!r2) { r2 = renderer(document.createElement("canvas"), true); r2.shadowMap.autoUpdate = false; reflect2 = reflections(r2); }
-    m.d = MINIS[m.el.dataset.mini](); reflect2(m.d.scene);
-    if (basic) m.d.scene.traverse((o) => o.isDirectionalLight && o.shadow.mapSize.set(1280, 1280));
-  };
-  let W, H, quality = 1, p = 0, forced = null, t0 = performance.now(), last = t0, slow = 0, seen = 0, step = 0, n = 0, turn = 0, shown = true;
   function size() {
     W = innerWidth; H = $("#stage").clientHeight;
     r.setPixelRatio(Math.min(devicePixelRatio, basic ? 1.25 : 1.75) * quality); r.setSize(W, H, false);
     cam.aspect = W / H;
-    // keep the subject clear of the text: right of centre on desktop, high on phones
+    // keep the subject clear of the text: right of centre; high up in the tall pictures made for phones
     if (W > 900) cam.setViewOffset(W, H, -W * 0.13, -H * 0.02, W, H); else cam.setViewOffset(W, H, 0, H * 0.21, W, H);
     cam.updateProjectionMatrix();
   }
@@ -53,48 +40,79 @@ async function start() {
     marks.forEach((m, i) => { const on = q >= +panels[i].dataset.from && q < +panels[i].dataset.to; if (m.on !== on) { m.on = on; m.classList.toggle("on", on); on ? m.setAttribute("aria-current", "step") : m.removeAttribute("aria-current"); } });
   }
   function drawMini(it, time) {
-    const b = it.b, k = Math.min(devicePixelRatio, basic ? 1.1 : 2) * (basic ? Math.max(quality, 0.87) : 1), w = Math.round(b.width * k), h = Math.round(b.height * k), gc = r2.domElement;
+    const b = it.b, k = Math.min(devicePixelRatio, basic ? 1.1 : 2) * (basic ? Math.max(quality, 0.87) : 1), w = Math.round(b.width * k), h = Math.round(b.height * k), gc = r.domElement, z = r.getPixelRatio();
     if (it.el.width !== w || it.el.height !== h) { it.el.width = w; it.el.height = h; }
-    if (gc.width !== w || gc.height !== h) r2.setSize(w, h, false);
     cam2.aspect = w / h; cam2.updateProjectionMatrix();
     const g = clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1);
     it.d.update(time, (g - 0.5) * 0.7, cam2, cam2.aspect);
-    r2.shadowMap.needsUpdate = !basic || it.n++ % 3 === 0;
-    r2.render(it.d.scene, cam2); it.ctx.clearRect(0, 0, w, h); it.ctx.drawImage(gc, 0, 0);
+    r.shadowMap.needsUpdate = !basic || it.n++ % 3 === 0;
+    r.setViewport(0, 0, w / z, h / z); r.render(it.d.scene, cam2); r.setViewport(0, 0, W, H); it.ctx.drawImage(gc, 0, gc.height - h, w, h, 0, 0, w, h);
     if (!it.live) { it.live = true; it.el.classList.add("live"); }
   }
+  /* What joins later goes to the graphics chip eight pieces a frame. The big world is drawn over it in the same
+     frame, so nobody sees this. job: { scene, list of meshes, top: a group of the big world } */
+  const queue = [];
+  let moved = 0; addEventListener("scroll", () => (moved = performance.now()), { passive: true });
+  // while the visitor scrolls, only the port is built, and only when the journey is getting close to it
+  const wait = () => performance.now() - moved < 180 && !(p > 0.36 && p <= 1 && !world.ready.port);
+  const calm = async () => { do await rest(); while (wait()); };
+  function feed() {
+    const { scene, list, top, view } = queue[0], few = list.splice(0, 8), was = scene.children.map((c) => c.visible);
+    if (top) scene.children.forEach((c) => { if (!c.isLight) c.visible = c === top; });
+    few.forEach((m) => { m.visible = true; m.frustumCulled = false; });
+    r.shadowMap.needsUpdate = !top && !list.length; r.render(scene, view);
+    few.forEach((m) => { m.frustumCulled = true; m.visible = false; });
+    scene.children.forEach((c, i) => (c.visible = was[i])); queue[0].done.push(...few);
+    if (!list.length) { const q = queue.shift(); q.done.forEach((m) => (m.visible = true)); q.go(); }
+  }
+  const fed = (scene, view, top) => new Promise((go) => { const list = []; (top || scene).traverse((m) => { if (m.isMesh && m.visible) { m.visible = false; list.push(m); } }); queue.push({ scene, list, top, view, go, done: [] }); });
   function frame(now) {
     if (dead) return;
     requestAnimationFrame(frame);
     if (document.hidden || root.classList.contains("menu-open") || root.classList.contains("lb-open")) { last = now; return; }
     const dt = Math.min(0.1, (now - last) / 1000), time = forced?.t ?? (now - t0) / 1000; last = now; n++;
     const jr = journey.getBoundingClientRect(), cr = closing.getBoundingClientRect(), on = jr.bottom > 0 || (cr.top < innerHeight && cr.bottom > 0);
-    if (on !== shown) { shown = on; canvas.style.visibility = on ? "" : "hidden"; }
-    const view = []; for (const it of minis) { it.b = it.el.getBoundingClientRect(); if (it.b.bottom > 0 && it.b.top < innerHeight) view.push(it); }
-    if (on) {
-      const q = forced?.p ?? target(jr, cr); p = forced || q > 1 !== p > 1 ? q : p + (q - p) * (1 - Math.exp(-dt * 5.5));
-      text(q); world.update(p, time, cam, cam.aspect);
-      if (step) { r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = n % 3 === 0; }
-      r.render(world.scene, cam);
-    }
+    const q = forced?.p ?? target(jr, cr);
+    if (on) text(q);
+    if (!ready) return;
+    if (world.ready.closing && !swap && cr.top >= innerHeight) { swap = true; root.classList.add("closing-ready"); } // never while it is being looked at
+    const live = on && (q <= 1 || swap);
+    if (live !== shown) { shown = live; canvas.style.visibility = live ? "" : "hidden"; }
+    if (live) { p = forced || q > 1 !== p > 1 ? q : p + (q - p) * (1 - Math.exp(-dt * 5.5)); world.update(p, time, cam, cam.aspect); }
+    if (queue.length && !wait()) feed();
+    if (live) { r.shadowMap.needsUpdate = !step || n % 3 === 0; r.render(world.scene, cam); }
     // miniatures take turns: at most one per frame, and every other frame on basic graphics
-    if (view.length && (!basic || n % 2 === 0)) { const it = view[turn++ % view.length]; if (it.d) drawMini(it, time); else if (!busy) { needMini(it); } }
+    const view = []; for (const it of minis) { if (!it.d) continue; it.b = it.el.getBoundingClientRect(); if (it.b.bottom > 0 && it.b.top < innerHeight) view.push(it); }
+    if (view.length && (!basic || n % 2 === 0)) drawMini(view[turn++ % view.length], time);
     // step resolution down if this device cannot keep up
-    if (!forced && !busy && (on || view.length) && ++seen > 30) { slow = slow * 0.95 + dt * 1000 * 0.05; if (slow > 24 && step < 3) { step++; if (step === 1) world.lowShadow(); else { quality -= 0.13; size(); } slow = 16; seen = 0; } }
+    if (!forced && !busy && (live || view.length) && ++seen > 30) { slow = slow * 0.95 + dt * 1000 * 0.05; if (slow > 20 && step < 3) { step++; if (step === 1) world.lowShadow(); else { quality -= 0.13; size(); } slow = 16; seen = 0; } }
   }
-  let busy = true, rw = 0;
-  if (basic) { step = 1; world.lowShadow(); }
-  // phones resize when the address bar slides away: redraw only for real changes
-  addEventListener("resize", () => { if (innerWidth !== rw || Math.abs($("#stage").clientHeight - H) > 1) { rw = innerWidth; size(); } });
-  size(); rw = W; p = target(journey.getBoundingClientRect(), closing.getBoundingClientRect());
-  text(p); world.update(p, 0, cam, cam.aspect); r.render(world.scene, cam);
-  root.classList.add("world-ready"); requestAnimationFrame(frame);
   marks.forEach((m, i) => m.addEventListener("click", (e) => { e.preventDefault(); const b = panels[i], q = i ? Math.min(0.97, (+b.dataset.from + Math.min(END, +b.dataset.to)) / 2 / END) : 0; scrollTo({ top: journey.offsetTop + q * (journey.offsetHeight - innerHeight), behavior: "smooth" }); }));
-  // build the rest while the visitor reads the first screen
-  (async () => {
-    for (const f of [...world.left().map((k) => () => world.need(k)), ...minis.map((m) => () => needMini(m))]) { await idle(); if (dead) return; f(); }
-    busy = false;
-  })();
-  window.OmkaraWorld = { pending: () => busy, set: (v) => (forced = v), info: () => ({ ...r.info.render, quality, step, basic }) };
+  window.OmkaraWorld = { pending: () => busy, set: (v) => (forced = v), info: () => ({ ...r?.info.render, quality, step, basic }) };
+  requestAnimationFrame(frame);
+
+  await prepare(); await rest();
+  world = await sliced(worldParts(), 10); plainGlass(world.scene); await rest();
+  try { r = renderer(canvas, false); } catch (e) { stop(); return; }
+  canvas.addEventListener("webglcontextlost", stop);
+  const gl = r.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info"); basic = innerWidth < 800 || /intel|uhd|iris|mali|adreno|swiftshader/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "");
+  if (basic) { step = 1; world.lowShadow(); }
+  size(); let rw = W; addEventListener("resize", () => { if (innerWidth !== rw || Math.abs($("#stage").clientHeight - H) > 1) { rw = innerWidth; size(); } });
+  const place = () => (p = Math.min(1, forced?.p ?? target(journey.getBoundingClientRect(), closing.getBoundingClientRect())));
+  r.shadowMap.autoUpdate = false; world.update(place(), 0, cam, cam.aspect); await warm(r, world.scene, cam);
+  world.update(place(), 0, cam, cam.aspect); r.shadowMap.needsUpdate = true; r.render(world.scene, cam);
+  ready = true; root.classList.add("world-ready");
+
+  // the rest, while the visitor reads the first screen
+  const part = async (name) => {
+    const top = await sliced(world.parts[name](), 5, calm); plainGlass(top); await calm(); await r.compileAsync(top, cam, world.scene); await calm();
+    top.visible = false; world.scene.add(top); await fed(world.scene, cam, top); world.show(name, top);
+  };
+  const mini = async (m) => {
+    const d = await sliced(MINIS[m.el.dataset.mini](), 5, calm); plainGlass(d.scene); if (basic) d.scene.traverse((o) => o.isDirectionalLight && o.shadow.mapSize.set(1280, 1280));
+    await calm(); d.update(0, 0, cam2, 4 / 3); await r.compileAsync(d.scene, cam2); await calm(); await fed(d.scene, cam2); m.d = d;
+  };
+  await part("port"); for (const m of minis) await mini(m); await part("closing");
+  busy = false;
 }
 if (root.classList.contains("world-on")) start().catch((e) => { console.error(e); giveUp(); });

@@ -123,7 +123,7 @@ export function vessel(k, x, y, z, L, r) {
   }
 }
 /** Low-bed trailer carrying an over-dimension vessel. */
-export function lowbed() {
+export function lowbed(loaded = true) {
   const k = new Kit();
   chassis(k, 4.4, 10.6);
   k.box(3.6, 0.35, 2.3, 5.6, 1.25, 0, C.yellow);                                   // gooseneck
@@ -133,8 +133,8 @@ export function lowbed() {
   k.profile([[0, 0], [0.9, 0.52], [0.9, 0.84], [0, 0.34]].map((p) => [-p[0], p[1]]).reverse(), 3.0, -6.0, 0.44, 0, C.yellow, 0.02);
   for (const s of [-1, 1]) for (let i = 0; i < 16; i++) k.box(0.34, 0.16, 0.03, -7.3 + i * 0.68, 0.53, s * 1.515, i % 2 ? C.dark : C.white);
   for (let i = 0; i < 6; i++) k.box(0.04, 0.26, 0.5, -11.47, 1.0, -1.25 + i * 0.5, i % 2 ? C.red : C.white);
-  vessel(k, -2.3, 2.62, 0, 8.6, 1.36);
-  for (const s of [-1, 1]) k.bar([-11.2, 1.28, s * 1.4], [-11.2, 2.5, s * 1.4], 0.05, C.dark).box(0.5, 0.36, 0.04, -11.46, 2.14, s * 1.4, C.red);
+  if (loaded) vessel(k, -2.3, 2.62, 0, 8.6, 1.36);
+  if (loaded) for (const s of [-1, 1]) k.bar([-11.2, 1.28, s * 1.4], [-11.2, 2.5, s * 1.4], 0.05, C.dark).box(0.5, 0.36, 0.04, -11.46, 2.14, s * 1.4, C.red);
   cab(k, 8.6, C.red);
   return finish(k, [[9.95, false], [6.6, true], [5.4, true], [-7.4, true], [-8.55, true], [-9.7, true], [-10.85, true]], 0.5, 23);
 }

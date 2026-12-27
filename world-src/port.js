@@ -23,7 +23,7 @@ export function containers(list) {
 }
 
 /* ---------- The ship: a lofted hull, bow towards +x, about 230 long ---------- */
-function ship() {
+function* ship() {
   const g = new THREE.Group(), k = new Kit(), L = 232, B = 16, N = 56, DECK = 11;
   const half = (t, y) => {                                       // half-breadth along the hull at a height
     const flare = 0.5 + 0.5 * smooth((y + 3) / (DECK + 3)), bow = smooth((1 - t) / (0.2 - 0.09 * flare)), stern = 0.72 + 0.28 * smooth(t / 0.14);
@@ -45,6 +45,7 @@ function ship() {
   for (let i = 0; i <= N; i++) pts.push(new THREE.Vector2(xAt(i / N, DECK), half(i / N, DECK)));
   for (let i = N; i >= 0; i--) pts.push(new THREE.Vector2(xAt(i / N, DECK), -half(i / N, DECK)));
   const dg = new THREE.ShapeGeometry(new THREE.Shape(pts)); dg.rotateX(-Math.PI / 2); k.add(dg, 0x9a6a58, 0, DECK, 0);
+  yield;
   // accommodation block, bridge wings, funnel, masts
   const HX = -58;
   k.rbox(11, 27, 25, HX, DECK, 0, C.white, 0.3).rbox(8, 3.4, 33, HX + 1, DECK + 27, 0, C.white, 0.3).pane(0.2, 1.5, 32, HX + 5.05, DECK + 28.1, 0).pane(8.1, 1.5, 0.2, HX + 1, DECK + 28.1, 16.5).rbox(9, 0.4, 34, HX + 1, DECK + 30.4, 0, 0xd9d3c5, 0.1);
@@ -61,7 +62,7 @@ function ship() {
     k.box(0.7, base * 2.6 + 1.2, rows * 2.5, x + 6.75, DECK, 0, C.steelD);
     for (let r = 0; r < rows; r++) { const n = Math.max(2, base - (q() < 0.3 ? 1 : 0)); let c = Math.floor(q() * 9); for (let h = 0; h < n; h++) { if (q() < 0.7) c = Math.floor(q() * 9); list.push([x, DECK + 0.6 + h * 2.6, (r - (rows - 1) / 2) * 2.5, c]); } }
   }
-  g.add(k.build(), containers(list));
+  yield; g.add(yield* k.pieces(), containers(list));
   return g;
 }
 
@@ -106,7 +107,7 @@ export function reachStacker() {
 }
 
 export const PORT = { x: 748, lane: -26.5, shipX: 762 };
-export function createPort(scene, gate) {
+export function* portParts(scene, gate) {
   const k = new Kit(), X0 = 556, X1 = 985;
   const poly = [[X0, QZ], [X1, QZ], [X1, 84], [820, 72], [720, 54], [650, 34], [606, 17], [X0, 6]].map((p) => new THREE.Vector2(p[0], -p[1])).reverse();
   const sg = new THREE.ExtrudeGeometry(new THREE.Shape(poly), { depth: 0.16, bevelEnabled: false }); sg.rotateX(-Math.PI / 2); k.add(sg, 0xcbc7bd, 0, -0.05, 0);
@@ -115,6 +116,7 @@ export function createPort(scene, gate) {
   for (let x = X0 + 8; x < X1; x += 13) k.cyl(0.4, 0.55, 0.9, x, 0.5, QZ + 1.6, C.dark, "y", 12).cyl(1, 1, 2.6, x + 4, -1, QZ - 1.6, C.tyre, "z", 18);
   for (const z of [-37, -18]) k.box(X1 - X0 - 6, 0.05, 0.3, (X0 + X1) / 2, 0.11, z, C.steelD);
   for (const z of [-34.8, -29.4, -23.6]) for (let x = 640; x < X1 - 4; x += 8) k.box(4, 0.02, 0.18, x, 0.12, z, 0xf8f6f0);
+  yield;
   // stacks on the land side, kept clear of the view to the quay
   const q = rng(5), list = [];
   for (const [x0, n, z0, rows] of [[700, 5, 14, 6], [790, 7, 14, 6], [790, 7, 44, 6], [905, 5, -10, 5]]) for (let i = 0; i < n; i++) {
@@ -123,33 +125,39 @@ export function createPort(scene, gate) {
   }
   scene.add(containers(list));
   gantry(k, 727, 20.7); gantry(k, 830, 20.7); gantry(k, 858, 50.7);
+  yield;
   // terminal office, light masts, people
   k.rbox(24, 7, 11, 632, 0.1, 9, C.white, 0.1).rbox(24.6, 0.4, 11.6, 632, 7.1, 9, 0xd9d3c5, 0.1).box(24.1, 0.5, 11.1, 632, 3.5, 9, C.rust); for (const y of [1.2, 4.7]) for (let i = 0; i < 8; i++) k.pane(2, 1.5, 0.1, 622.6 + i * 2.7, y, 14.53);
   for (const x of [672, 775, 885]) { k.cyl(0.25, 0.5, 30, x, 15, 6, 0xa9aeb2, "y", 10).cyl(1.8, 1.8, 0.5, x, 30, 6, C.steelD); for (let i = 0; i < 6; i++) k.box(0.8, 0.6, 0.5, x + 2 * Math.cos(i), 29.4, 6 + 2 * Math.sin(i), C.white); }
   [[741, -21], [752, -22], [760, -35.4], [701, -21], [811, -21.5], [646, 1], [790, -20]].forEach((p, i) => V.worker(k, p[0], 0.1, p[1], i % 2 ? C.blue : undefined));
+  yield;
   // tug
   k.profile([[-9, 0], [8, 0], [10.5, 3.4], [-9.5, 2.4]], 7, 648, WATER - 0.6, -70, C.dark, 0.3).rbox(17, 0.5, 6.4, 648, WATER + 2, -70, C.rust, 0.2).rbox(6, 3.4, 4.4, 650, WATER + 2.4, -70, C.white, 0.2).pane(4.2, 1.2, 4.5, 650.6, WATER + 6.2, -70).rbox(4.4, 0.6, 4.6, 650.6, WATER + 7.4, -70, C.white, 0.1).cyl(0.7, 0.8, 4, 645.6, WATER + 4.4, -70, C.rust);
-  scene.add(k.build(true, 70));
+  yield; scene.add(yield* k.pieces(true, 70));
+  yield;
   // gate over the access road
   const ag = new THREE.Group(), a = new Kit(); for (const z of [-7, 7]) a.rbox(1.4, 8, 1.4, 0, 0, z, C.white, 0.1); a.rbox(1.2, 2.2, 15.4, 0, 7.4, 0, C.white, 0.1).box(1.3, 0.3, 15.5, 0, 7.2, 0, C.rust); ag.add(a.build());
   for (const s of [-1, 1]) { const b = sign("CONTAINER TERMINAL", 12.5, 1.3, "#ffffff", "#25262b"); b.position.set(s * 0.62, 8.5, 0); b.rotation.y = (s * Math.PI) / 2; ag.add(b); }
   ag.position.copy(gate.p); ag.rotation.y = gate.r; scene.add(ag);
 
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1300), new THREE.MeshStandardMaterial({ color: 0x92b8c3, roughness: 0.24, metalness: 0.1 }));
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1300), new THREE.MeshPhongMaterial({ color: 0xb4deeb, specular: 0x10181a, shininess: 40 }));
   sea.rotation.x = -Math.PI / 2; sea.position.set(1230, WATER, -640); sea.receiveShadow = true; scene.add(sea);
+  yield;
   // soft ripples
   const w = new Kit(), r = rng(8); for (let i = 0; i < 260; i++) w.box(5 + r() * 14, 0.03, 0.22 + r() * 0.2, 560 + r() * 520, WATER + 0.02, -82 - r() * r() * 330, 0xb9d3d9); const ripples = w.build(false); scene.add(ripples);
 
-  const s1 = ship(); s1.position.set(PORT.shipX, 0, QZ - 18.6); scene.add(s1);
+  yield; const s1 = yield* ship(); s1.position.set(PORT.shipX, 0, QZ - 18.6); scene.add(s1);
   const s2 = new THREE.Group(); s1.children.forEach((c) => s2.add(c.clone())); s2.position.set(890, -0.6, -330); s2.rotation.y = 0.35; scene.add(s2);
-  const cranes = [-62, 0, 62].map((d) => { const c = crane(); c.position.set(PORT.x + d, 0.1, 0); scene.add(c); return c; });
+  const cranes = []; for (const d of [-62, 0, 62]) { yield; const c = crane(); c.position.set(PORT.x + d, 0.1, 0); scene.add(c); cranes.push(c); }
   const rs = [reachStacker(), reachStacker()]; rs.forEach((v) => scene.add(v));
 
+  yield;
   // trucks step under the middle crane, take a box each, and move on
-  const queue = Array.from({ length: 6 }, () => {
+  const queue = [], one = () => {
     const v = V.containerTruck(null), b = new Kit(); b.corrugated(12.2, 2.6, 2.44, 0, 0, 0, C.rust, C.rustD);
     const box = b.build(); box.add(plate(4.4, 0, 1.36, 1.25)); box.position.set(-1.9, 1.24, 0); v.add(box); v.userData.box = box; scene.add(v); return v;
-  });
+  };
+  for (let i = 0; i < 6; i++) { queue.push(one()); yield; }
   const cyc = 13, step = 44, shipZ = QZ - 12.35, laneZ = -31.8, top = 29.6 - 3;
   return {
     update(time) {

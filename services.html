@@ -104,7 +104,7 @@
       <section class="svc-seq" data-seq data-day style="--n: 4.6" data-label="Services" aria-label="Our services">
         <div class="svc-stage">
           <!-- One truck drives through all three scenes (js/mini.js); the pictures below are the fallback -->
-          <canvas class="svc-drive" data-drive aria-hidden="true"></canvas>
+          <canvas class="svc-drive" data-drive data-mini aria-hidden="true"></canvas>
           <article class="svc-item" data-seq-item id="transportation">
             <div class="svc-img"><picture><source type="image/avif" srcset="./content/web/world/top-truckload.avif" /><img src="./content/web/world/top-truckload.jpg" alt="Miniature: Omkara trucks on a highway" width="1400" height="1050" loading="lazy" decoding="async" /></picture></div>
             <div class="svc-copy">
@@ -149,6 +149,79 @@
         </div>
       </section>
 
+      <!-- ODC Projects. Client, route, size and weight are private: do not add them here.
+           A load is lifted, chained and driven away with the scroll (js/mini.js, world-src/lift.js).
+           On phones, with reduced motion or without 3D: four still pictures with the same words. -->
+      <section class="story story-lift" id="odc-projects" data-day data-label="ODC Projects" aria-labelledby="odc-h">
+        <div class="story-stick">
+          <canvas data-lift data-mini aria-hidden="true"></canvas>
+          <div class="wrap story-in">
+            <h2 class="story-h" id="odc-h">
+              <span class="disp">ODC Projects</span>
+              <span class="serif">loads that don't fit a normal truck.</span>
+            </h2>
+            <p class="story-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+            <ol class="story-steps">
+              <li class="story-step on" data-step>
+                <picture><source type="image/avif" srcset="./content/web/world/lift-1-wide.avif" media="(min-width: 901px)" /><source type="image/avif" srcset="./content/web/world/lift-1.avif" /><source media="(min-width: 901px)" srcset="./content/web/world/lift-1-wide.jpg" /><img src="./content/web/world/lift-1.jpg" alt="Miniature: a gantry crane lifting a large vessel beside an empty trailer" width="1000" height="750" loading="lazy" decoding="async" /></picture>
+                <h3 class="disp">Lifted by crane</h3>
+                <p>The overhead crane picks the load up inside the works.</p>
+              </li>
+              <li class="story-step" data-step>
+                <picture><source type="image/avif" srcset="./content/web/world/lift-2.avif" /><img src="./content/web/world/lift-2.jpg" alt="Miniature: the vessel being lowered onto a low trailer" width="1000" height="750" loading="lazy" decoding="async" /></picture>
+                <h3 class="disp">Set on the right trailer</h3>
+                <p>Every over dimension move is planned on its own: the right trailer, the route, the permits and the crew.</p>
+              </li>
+              <li class="story-step" data-step>
+                <picture><source type="image/avif" srcset="./content/web/world/lift-3.avif" /><img src="./content/web/world/lift-3.jpg" alt="Miniature: the vessel chained down on the trailer" width="1000" height="750" loading="lazy" decoding="async" /></picture>
+                <h3 class="disp">Chained and marked</h3>
+                <p>Chained down on the trailer, with reflective markings at the back.</p>
+              </li>
+              <li class="story-step" data-step>
+                <picture><source type="image/avif" srcset="./content/web/world/lift-4.avif" /><img src="./content/web/world/lift-4.jpg" alt="Miniature: the loaded trailer driving away on the road" width="1000" height="750" loading="lazy" decoding="async" /></picture>
+                <h3 class="disp">On the road</h3>
+                <p>With the route and the permits in place, the load leaves for the road.</p>
+              </li>
+            </ol>
+            <a class="story-skip" href="#odc-photos">Skip to the real photos</a>
+            <p class="story-tag">This is a miniature model. The photos below are real.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec-sand" id="odc-photos" data-label="Real ODC loads">
+        <div class="wrap">
+          <h2 class="h-lg stack"><span class="disp" data-split>Real loads,</span><span class="serif accent" data-split data-delay="0.15">on real trailers.</span></h2>
+          <p class="lead" data-fade>These photos show some of the loads we have carried. Client and route details stay private.</p>
+          <ul class="odc-grid">
+            <li class="odc-card" data-fade>
+              <div class="odc-pics">
+                <a href="./content/web/gallery/ODC/ODC%20(9).jpg" data-lightbox="case-1" data-caption="Process equipment" aria-label="Open process equipment photo 1 of 2"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(9).avif" /><img src="./content/web/gallery/ODC/ODC%20(9).jpg" alt="Two silver pressure vessels standing on the yellow deck of a trailer" width="519" height="388" loading="lazy" decoding="async" /></picture></a>
+                <a href="./content/web/gallery/ODC/ODC%20(4).jpg" data-lightbox="case-1" data-caption="Process equipment" aria-label="Open process equipment photo 2 of 2"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(4).avif" /><img src="./content/web/gallery/ODC/ODC%20(4).jpg" alt="Wooden crates and grey equipment strapped to the trailer deck" width="576" height="492" loading="lazy" decoding="async" /></picture></a>
+              </div>
+              <h3 class="disp">Process equipment</h3>
+              <p>Loaded inside a works onto a multi-axle flatbed trailer, with crated parts travelling on the same deck.</p>
+            </li>
+            <li class="odc-card" data-fade data-delay="0.08">
+              <div class="odc-pics">
+                <a href="./content/web/gallery/ODC/ODC%20(6).jpg" data-lightbox="case-2" data-caption="Heavy vessels" aria-label="Open heavy vessels photo 1 of 2"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(6).avif" /><img src="./content/web/gallery/ODC/ODC%20(6).jpg" alt="Long grey vessel with a silver head, chained down on a trailer" width="576" height="417" loading="lazy" decoding="async" /></picture></a>
+                <a href="./content/web/gallery/ODC/ODC%20(5).jpg" data-lightbox="case-2" data-caption="Heavy vessels" aria-label="Open heavy vessels photo 2 of 2"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(5).avif" /><img src="./content/web/gallery/ODC/ODC%20(5).jpg" alt="Dark grey vessel held by chains on a flatbed trailer" width="640" height="478" loading="lazy" decoding="async" /></picture></a>
+              </div>
+              <h3 class="disp">Heavy vessels</h3>
+              <p>Chained down on a flatbed trailer, with reflective markings on the trailer's rear.</p>
+            </li>
+            <li class="odc-card" data-fade data-delay="0.16">
+              <div class="odc-pics">
+                <a href="./content/web/gallery/ODC/ODC%20(18).jpg" data-lightbox="case-3" data-caption="Loaded by crane" aria-label="Open loaded by crane photo 1 of 2"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(18).avif" /><img src="./content/web/gallery/ODC/ODC%20(18).jpg" alt="Blue-grey vessel hanging from an overhead crane in lifting slings" width="785" height="442" loading="lazy" decoding="async" /></picture></a>
+                <a href="./content/web/gallery/ODC/ODC%20(1).jpg" data-lightbox="case-3" data-caption="Loaded by crane" aria-label="Open loaded by crane photo 2 of 2"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/ODC%20(1).avif" /><img src="./content/web/gallery/ODC/ODC%20(1).jpg" alt="The vessel resting on an open-body truck, with the crew beside it" width="1124" height="717" loading="lazy" decoding="async" /></picture></a>
+              </div>
+              <h3 class="disp">Loaded by crane</h3>
+              <p>Lifted by the overhead crane inside a works, lowered onto open-body trucks and secured for the road.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <!-- One picture and one line about the vehicles -->
       <section class="sec sec-paper wf" id="fleet" data-label="Our fleet">
         <div class="wrap wf-it">
@@ -183,9 +256,7 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
-    <script src="js/mini.js" async></script>
   </body>
 </html>

@@ -20,9 +20,9 @@
     <title>Gallery | Omkara Transport Pvt. Ltd.</title>
     <meta
       name="description"
-      content="Photos of over dimension consignments and everyday freight moved by Omkara Transport Pvt. Ltd."
+      content="Real photos of heavy loads, trucks and loading by Omkara Transport Pvt. Ltd.: over dimension cargo, container trucks and everyday freight."
     />
-    <meta name="theme-color" content="#0A0A0D" />
+    <meta name="theme-color" content="#F3F1EC" />
     <link rel="canonical" href="https://www.omkaratransport.com/gallery.html" />
     <link rel="icon" type="image/png" sizes="32x32" href="content/web/icons/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="content/web/icons/favicon.svg" />
@@ -33,7 +33,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Omkara Transport Pvt. Ltd." />
     <meta property="og:title" content="Gallery | Omkara Transport Pvt. Ltd." />
-    <meta property="og:description" content="Photos of over dimension consignments and everyday freight moved by Omkara Transport Pvt. Ltd." />
+    <meta property="og:description" content="Real photos of heavy loads, trucks and loading by Omkara Transport Pvt. Ltd.: over dimension cargo, container trucks and everyday freight." />
     <meta property="og:url" content="https://www.omkaratransport.com/gallery.html" />
     <meta property="og:image" content="https://www.omkaratransport.com/content/web/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -76,53 +76,62 @@
     <div class="page-nav-bar"></div>
 
     <main id="main">
-      <section class="page-hero" id="index-banner" data-label="Gallery">
-        <div class="page-hero-media"><picture><source type="image/avif" srcset="./content/web/gallery/Random/Random%20(1).avif" /><img data-parallax="0.2" src="./content/web/gallery/Random/Random%20(1).jpg" alt="" width="1600" height="645" /></picture></div>
+      <section class="page-hero plain gal-top" id="index-banner" data-day data-label="Gallery">
         <div class="wrap">
-          <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Gallery</span></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Gallery</span></nav>
           <h1>
-            <span class="disp" data-split>Gallery</span>
-            <span class="serif" data-split data-delay="0.2">from the road.</span>
+            <span class="disp">Gallery</span>
+            <span class="serif">from the road.</span>
           </h1>
+          <div class="gal-filter" role="group" aria-label="Choose which photos to see" hidden>
+            <button type="button" data-show="all" aria-pressed="true">All photos <span>19</span></button>
+            <button type="button" data-show="heavy" aria-pressed="false">Heavy loads <span>6</span></button>
+            <button type="button" data-show="trucks" aria-pressed="false">Trucks <span>10</span></button>
+            <button type="button" data-show="loading" aria-pressed="false">Loading <span>3</span></button>
+          </div>
+          <p class="sr-only" role="status" data-gal-status></p>
         </div>
       </section>
 
-      <nav class="gal-tabs" aria-label="Gallery sections">
-        <ul>
-          <li><a href="#ODC">Over Dimension Consignment</a></li>
-          <li><a href="#others">Others</a></li>
-        </ul>
-      </nav>
-
-      <section class="sec sec-night" style="padding-top: 0">
+      <!-- Real photos only. To add one: put a 4:3 copy (720 x 540, .jpg and .avif) in the thumb folder and the
+           full picture beside it, then copy a line below. data-kind is heavy, trucks or loading. -->
+      <section class="sec sec-paper gal-sec" data-day data-label="Photos">
         <div class="wrap">
-          <div class="img-gallery img-gallery-odc" id="ODC" data-label="Over Dimension Consignment">
-            <div class="gal-section-head">
-              <h2 class="h-md stack"><span class="disp" data-split>Over Dimension Consignment</span></h2>
-              <span class="gal-count"></span>
+          <h2 class="sr-only">Photos</h2>
+          <div class="gal-grid" data-gallery>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/Random/omkara-container-truck.jpg" data-lightbox="gallery" data-caption="Orange container truck with the Omkara Transport logo on its side"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/omkara-container-truck.avif" /><img src="./content/web/gallery/Random/thumb/omkara-container-truck.jpg" alt="Orange container truck with the Omkara Transport logo on its side" width="720" height="540" fetchpriority="high" /></picture></a></figure>
+            <figure class="gal-item" data-kind="heavy"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(1).jpg" data-lightbox="gallery" data-caption="Grey vessel being loaded onto an open-body truck, with the crew beside it"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(1).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(1).jpg" alt="Grey vessel being loaded onto an open-body truck, with the crew beside it" width="720" height="540" fetchpriority="high" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/Random/Random%20(23).jpg" data-lightbox="gallery" data-caption="White truck with a long green container, seen from the side"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(23).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(23).jpg" alt="White truck with a long green container, seen from the side" width="720" height="540" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="heavy"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(18).jpg" data-lightbox="gallery" data-caption="Blue-grey vessel hanging from an overhead crane in lifting slings"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(18).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(18).jpg" alt="Blue-grey vessel hanging from an overhead crane in lifting slings" width="720" height="540" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(13).jpg" data-lightbox="gallery" data-caption="Orange truck with its load covered by a grey tarpaulin"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(13).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(13).jpg" alt="Orange truck with its load covered by a grey tarpaulin" width="720" height="540" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/Random/Random%20(8).jpg" data-lightbox="gallery" data-caption="Front of a truck with the OMKARA name above the cab"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(8).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(8).jpg" alt="Front of a truck with the OMKARA name above the cab" width="720" height="540" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="loading"><a class="gal-link" href="./content/web/gallery/Random/Random%20(3).jpg" data-lightbox="gallery" data-caption="Man closing the tailboard of a truck full of blue sacks"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(3).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(3).jpg" alt="Man closing the tailboard of a truck full of blue sacks" width="720" height="540" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(12).jpg" data-lightbox="gallery" data-caption="Orange truck with a tall load under a yellow tarpaulin"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(12).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(12).jpg" alt="Orange truck with a tall load under a yellow tarpaulin" width="720" height="540" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="heavy"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(9).jpg" data-lightbox="gallery" data-caption="Two silver pressure vessels standing on a yellow trailer deck"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(9).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(9).jpg" alt="Two silver pressure vessels standing on a yellow trailer deck" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/Random/Random%20(24).jpg" data-lightbox="gallery" data-caption="OMKARA name and truck drawing painted on a white container"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(24).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(24).jpg" alt="OMKARA name and truck drawing painted on a white container" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="heavy"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(4).jpg" data-lightbox="gallery" data-caption="Wooden crates and grey equipment strapped to a trailer"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(4).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(4).jpg" alt="Wooden crates and grey equipment strapped to a trailer" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(10).jpg" data-lightbox="gallery" data-caption="Front corner of an orange truck with a covered load"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(10).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(10).jpg" alt="Front corner of an orange truck with a covered load" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="loading"><a class="gal-link" href="./content/web/gallery/Random/Random%20(2).jpg" data-lightbox="gallery" data-caption="Blue sacks stacked in the back of an open truck"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(2).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(2).jpg" alt="Blue sacks stacked in the back of an open truck" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(15).jpg" data-lightbox="gallery" data-caption="Back of a truck with its load covered and tied with ropes"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(15).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(15).jpg" alt="Back of a truck with its load covered and tied with ropes" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="heavy"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(6).jpg" data-lightbox="gallery" data-caption="Long grey vessel with a silver end, chained down on a trailer"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(6).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(6).jpg" alt="Long grey vessel with a silver end, chained down on a trailer" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/Random/Random%20(7).jpg" data-lightbox="gallery" data-caption="Hand-painted cab of a container truck"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(7).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(7).jpg" alt="Hand-painted cab of a container truck" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="loading"><a class="gal-link" href="./content/web/gallery/Random/Random%20(4).jpg" data-lightbox="gallery" data-caption="Blue drums stacked and ready for loading"><picture><source type="image/avif" srcset="./content/web/gallery/Random/thumb/Random%20(4).avif" /><img src="./content/web/gallery/Random/thumb/Random%20(4).jpg" alt="Blue drums stacked and ready for loading" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="trucks"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(16).jpg" data-lightbox="gallery" data-caption="Front of an orange truck parked beside a wall"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(16).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(16).jpg" alt="Front of an orange truck parked beside a wall" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <figure class="gal-item" data-kind="heavy"><a class="gal-link" href="./content/web/gallery/ODC/ODC%20(5).jpg" data-lightbox="gallery" data-caption="Dark grey vessel held by chains on a flatbed trailer"><picture><source type="image/avif" srcset="./content/web/gallery/ODC/thumb/ODC%20(5).avif" /><img src="./content/web/gallery/ODC/thumb/ODC%20(5).jpg" alt="Dark grey vessel held by chains on a flatbed trailer" width="720" height="540" loading="lazy" decoding="async" /></picture></a></figure>
+            <div class="gal-card" data-kind="card">
+              <p class="disp">Have something to move?</p>
+              <a class="btn btn-red" data-whatsapp="Hello Omkara Transport, I would like a quote.&#10;Cargo: &#10;Weight: &#10;From: &#10;To: " href="https://wa.me/919350154841"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span>WhatsApp us</span></a>
             </div>
-            <div class="gal-loading" role="progressbar" aria-label="Loading photos"></div>
-            <div class="gal-grid"></div>
-          </div>
-
-          <div class="img-gallery img-gallery-random" id="others" data-label="Others">
-            <div class="gal-section-head">
-              <h2 class="h-md stack"><span class="disp" data-split>Others</span></h2>
-              <span class="gal-count"></span>
-            </div>
-            <div class="gal-loading" role="progressbar" aria-label="Loading photos"></div>
-            <div class="gal-grid"></div>
           </div>
         </div>
       </section>
 
-      <div class="page-cta"></div>
+      <div class="page-cta" data-cta="text"></div>
     </main>
 
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
   </body>

@@ -3,10 +3,12 @@
    services, fleet, offices and track pages (last section)
    --------------------------------------------------------------------------
    html.world-on     set in <head>; the scroll journey, drawn by js/world.js
+   html.world-pics   set in <head> on phones and tablets: the same journey in pictures
    html.world-ready  the 3D has taken over from the still picture
-   html.day          the header sits over a daylight scene (js/init.js)
-   Without world-on (reduced motion, no 3D support) the same text reads as an
-   ordinary page with still pictures.
+   html.closing-ready  the same for the last scene of the page
+   html.day          a full-width scene is on screen: the side rail hides (js/init.js)
+   Without either (reduced motion, very low windows) the same text reads as an
+   ordinary page with a still picture beside each part.
    ========================================================================== */
 #home,
 #closing {
@@ -38,6 +40,10 @@
 #world,
 .w-marks {
   display: none;
+}
+.w-panel,
+.w-marks {
+  z-index: 2;
 }
 .w-shade {
   position: absolute;
@@ -98,15 +104,6 @@ html:not(.world-on) #closing .w-panel {
   gap: 12px;
   margin-top: 26px;
 }
-.w-acts .btn-red {
-  box-shadow: none;
-}
-.w-acts .btn-outline {
-  background: rgba(255, 255, 255, 0.6);
-}
-.w-acts .btn-outline:hover {
-  background: var(--ink);
-}
 .w-fine {
   margin: 18px 0 0;
   font-size: 14px;
@@ -128,42 +125,6 @@ html:not(.world-on) #closing .w-panel {
 .w-nums span {
   font-size: 14px;
   color: var(--ink-2);
-}
-.w-trk {
-  margin-top: 28px;
-  max-width: 440px;
-}
-.w-trk label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.w-trk div {
-  display: flex;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  border: 1px solid rgba(17, 17, 20, 0.2);
-  background: #fff;
-}
-.w-trk div:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 2px var(--ink);
-}
-.w-trk input {
-  flex: 1;
-  border: 0;
-  outline: none;
-  background: none;
-  padding: 0 8px 0 18px;
-}
-.w-trk input::placeholder {
-  color: #6a6d75;
-}
-.w-trk .btn {
-  padding: 14px 22px;
-  box-shadow: none;
 }
 
 /* ---------- Our Focus ---------- */
@@ -216,30 +177,8 @@ html:not(.world-on) #closing .w-panel {
   visibility: hidden;
 }
 
-/* ---------- Header over daylight ---------- */
-html.day:not(.menu-open) .hnav a {
-  color: var(--ink);
-  opacity: 0.85;
-}
-html.day:not(.menu-open) .hnav a:hover,
-html.day:not(.menu-open) .hnav a.on {
-  opacity: 1;
-}
-html.day:not(.menu-open) .hdr.solid {
-  background: rgba(243, 241, 236, 0.88);
-}
-html.day:not(.menu-open) .burger {
-  background: var(--ink);
-}
-.rail {
-  transition: opacity 0.3s;
-}
-html.day .rail {
-  opacity: 0;
-}
-
 /* ---------- The scroll journey ---------- */
-.world-on #home {
+:is(.world-on, .world-pics) #home {
   height: 1150vh;
 }
 .world-on #closing {
@@ -248,8 +187,9 @@ html.day .rail {
   z-index: 2;
   pointer-events: none;
 }
-.world-on #closing .w-still,
-.world-on #closing .w-shade {
+/* the closing scene keeps its still picture until the 3D one is ready */
+.closing-ready #closing .w-still,
+.closing-ready #closing .w-shade {
   display: none;
 }
 .world-on #closing .w-stick {
@@ -270,6 +210,44 @@ html.day .rail {
   overflow: hidden;
   background: var(--paper);
 }
+/* the journey in pictures: the stage stays in view while they change (js/init.js) */
+.world-pics #stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.world-pics #stage .w-shade {
+  z-index: 1;
+}
+.world-pics .w-pic {
+  display: block;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.world-pics .w-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.world-on .w-pic {
+  display: none;
+}
+/* without the journey, each picture stands beside its text */
+html:not(.world-on):not(.world-pics) .w-pic {
+  display: block;
+  margin: 0 var(--gutter);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+html:not(.world-on):not(.world-pics) .w-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 /* everything else slides over the fixed stage */
 .world-on main > :not(#home):not(#closing),
 .world-on .page-footer {
@@ -284,7 +262,7 @@ html.day .rail {
 .world-ready #world {
   opacity: 1;
 }
-.world-on .w-panel {
+:is(.world-on, .world-pics) .w-panel:not(:where(.world-pics #closing *)) {
   position: absolute;
   left: var(--gutter);
   top: 50%;
@@ -295,17 +273,17 @@ html.day .rail {
   display: block;
   will-change: opacity, transform;
 }
-.world-on .w-panel > div {
+:is(.world-on, .world-pics) .w-panel:not(:where(.world-pics #closing *)) > div {
   transform: translateY(-50%);
 }
-.world-on .w-first > div {
+:is(.world-on, .world-pics) .w-first > div {
   transform: translateY(calc(-50% + var(--hdr-h) / 2 - 8px));
 }
-.world-on .w-panel:not(.w-first),
+:is(.world-on, .world-pics) #stage .w-panel:not(.w-first),
 .world-on #closing .w-panel {
   visibility: hidden;
 }
-.world-on .w-marks {
+:is(.world-on, .world-pics) .w-marks {
   position: absolute;
   right: max(2vw, 14px);
   top: 50%;
@@ -354,18 +332,24 @@ html.w-end .w-marks {
 
 /* without the journey: the scenes' text in two columns */
 @media (min-width: 901px) {
-  html:not(.world-on) #stage {
+  html:not(.world-on):not(.world-pics) #stage {
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding-bottom: 40px;
+    align-items: center;
+    row-gap: clamp(28px, 4vw, 64px);
   }
-  html:not(.world-on) .w-first {
+  html:not(.world-on):not(.world-pics) .w-first {
     grid-column: 1 / -1;
   }
 }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 900px) {
+  .world-pics #home {
+    height: 560vh;
+    height: 560svh;
+  }
   .w-shade {
     background: linear-gradient(0deg, var(--paper) 0%, rgba(243, 241, 236, 0.96) 46%, rgba(243, 241, 236, 0) 66%);
   }
@@ -374,15 +358,15 @@ html.w-end .w-marks {
     align-content: end;
     padding-bottom: 92px;
   }
-  .world-on .w-panel {
+  :is(.world-on, .world-pics) .w-panel:not(:where(.world-pics #closing *)) {
     top: auto;
     bottom: 28px;
     left: 18px;
     right: 18px;
     width: auto;
   }
-  .world-on .w-panel > div,
-  .world-on .w-first > div {
+  :is(.world-on, .world-pics) .w-panel:not(:where(.world-pics #closing *)) > div,
+  :is(.world-on, .world-pics) .w-first > div {
     transform: none;
   }
   .w-panel .kicker {
@@ -401,13 +385,6 @@ html.w-end .w-marks {
   .w-acts .btn {
     padding: 14px 20px;
   }
-  .w-trk {
-    margin-top: 14px;
-    max-width: none;
-  }
-  .w-trk label {
-    margin-bottom: 5px;
-  }
   .w-fine {
     margin-top: 12px;
     font-size: 13px;
@@ -418,7 +395,7 @@ html.w-end .w-marks {
   .w-nums b {
     font-size: 28px;
   }
-  .world-on .w-marks {
+  :is(.world-on, .world-pics) .w-marks {
     top: 32%;
     right: 8px;
   }
@@ -438,16 +415,32 @@ html.w-end .w-marks {
 }
 /* the round call and WhatsApp buttons sit in the bottom right corner on phones */
 @media (max-width: 800px) {
-  .world-on .w-panel {
+  :is(.world-on, .world-pics) .w-panel:not(:where(.world-pics #closing *)) {
     right: 74px;
     bottom: calc(22px + env(safe-area-inset-bottom));
   }
-  .world-on .w-first {
+  :is(.world-on, .world-pics) .w-first {
     right: 18px;
   }
-  .world-on .w-trk,
-  .world-on .w-first .w-fine {
+  :is(.world-on, .world-pics) .w-first .w-acts,
+  :is(.world-on, .world-pics) .w-first .w-fine {
     margin-right: 56px;
+  }
+  /* both buttons stay on one line, clear of the round Call button */
+  :is(.world-on, .world-pics) .w-first .w-acts {
+    gap: 8px;
+  }
+  :is(.world-on, .world-pics) .w-first .w-acts .btn {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 8px;
+  }
+}
+
+/* the smallest phones: the first line stays clear of the scene dots */
+@media (max-width: 340px) {
+  :is(.world-on, .world-pics) .w-first .kicker {
+    margin-right: 40px;
   }
 }
 
@@ -459,31 +452,6 @@ html.w-end .w-marks {
 }
 
 /* ---------- Tops of the inner pages: a miniature beside the title ---------- */
-.page-hero.page-day {
-  min-height: 0;
-  background: var(--paper);
-  color: var(--ink);
-  padding: calc(var(--hdr-h) + 24px) 0 clamp(36px, 4vw, 64px);
-}
-.page-day .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(16px, 2vw, 32px);
-  align-items: center;
-}
-.page-day h1 .disp {
-  font-size: clamp(38px, 4.7vw, 76px);
-}
-.page-day h1 .serif {
-  color: var(--red);
-}
-.page-day .crumbs {
-  flex-wrap: wrap;
-  color: var(--ink-2);
-}
-.page-day .crumbs a {
-  color: var(--ink);
-}
 .ph-mini {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -506,15 +474,4 @@ html.w-end .w-marks {
 }
 .ph-mini:has(canvas.live) img {
   visibility: hidden;
-}
-@media (max-width: 900px) {
-  .page-hero.page-day {
-    padding-bottom: 20px;
-  }
-  .page-day .wrap {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .page-day .crumbs {
-    margin-bottom: 18px;
-  }
 }

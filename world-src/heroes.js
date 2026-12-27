@@ -2,17 +2,17 @@ import * as THREE from "three";
 import { Kit, C, plate, sign, rng, contact } from "./kit.js";
 import { stage, ringRoad } from "./diorama.js";
 import * as V from "./vehicles.js";
-import { take } from "./fleet.js";
+import { get, take } from "./fleet.js";
 import { containers, reachStacker } from "./port.js";
 
 /* Miniatures at the top of the inner pages. Only servicesDrive moves (js/mini.js);
    the others are drawn once as still pictures (stills.js). */
 const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const GRASS = 0xc3cba6, LINE = 0xf5f3ee;
-const tree = (k, x, z, s = 1, y = 0) => k.cyl(0.12 * s, 0.18 * s, 1.8 * s, x, y + 0.9 * s, z, 0x9a7a5c, "y", 7).add(new THREE.SphereGeometry(1.25 * s, 16, 11), 0x93a575, x, y + 2.5 * s, z).add(new THREE.SphereGeometry(0.85 * s, 14, 9), 0x82976a, x + 0.6 * s, y + 3.2 * s, z + 0.3 * s);
+export const tree = (k, x, z, s = 1, y = 0) => k.cyl(0.12 * s, 0.18 * s, 1.8 * s, x, y + 0.9 * s, z, 0x9a7a5c, "y", 7).add(new THREE.SphereGeometry(1.25 * s, 16, 11), 0x93a575, x, y + 2.5 * s, z).add(new THREE.SphereGeometry(0.85 * s, 14, 9), 0x82976a, x + 0.6 * s, y + 3.2 * s, z + 0.3 * s);
 const put = (root, v, x, z, ry = 0, y = 0.15) => { v.position.set(x, y, z); v.rotation.y = ry; root.add(v); return v; };
 /* Warehouse with its doors facing +z; centre of the front wall at x, z. */
-function warehouse(k, root, x, z, w, d, h, doors) {
+export function warehouse(k, root, x, z, w, d, h, doors) {
   k.rbox(w, h, d, x, 0.1, z - d / 2, 0xf1ece0, 0.12).box(w + 0.16, 0.5, d + 0.16, x, h - 1.3, z - d / 2, C.red).rbox(w + 0.5, 0.35, d + 0.5, x, h + 0.1, z - d / 2, 0xd9d3c5, 0.08);
   for (let i = -w / 2 + 0.3; i < w / 2; i += 0.7) k.box(0.08, h - 1.5, 0.08, x + i, 0.1, z + 0.02, 0xdcd4c3);
   const st = w / doors; for (let i = 0; i < doors; i++) { const X = x - w / 2 + st * (i + 0.5); k.rbox(3, 3.3, 0.2, X, 0.1, z + 0.06, C.dark, 0.05); for (let j = 0; j < 3; j++) k.box(2.7, 0.28, 0.1, X, 2.4 + j * 0.31, z + 0.16, C.steel); k.rbox(3.4, 0.16, 1.5, X, 3.6, z + 0.7, C.rust, 0.05); }
@@ -152,13 +152,14 @@ export function single(name, L) {
 }
 
 /** Services: the three scenes joined by a road, with one truck driving through them. update(p) takes 0 to 1. */
-export function servicesDrive() {
+export function* servicesDrive() {
   const scene = new THREE.Scene(), X = [0, 68, 134];
   scene.add(new THREE.HemisphereLight(0xe9f0fa, 0xd6cdbd, 2.2));
   const sun = new THREE.DirectionalLight(0xfff5e6, 2.1), e = 46; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 2.5; sun.shadow.normalBias = 0.05; sun.shadow.intensity = 0.8;
   Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 1, far: 150 }); scene.add(sun, sun.target);
   // each scene is shifted so that its open lane lies on z = 0
-  [[highway, 9.4], [supplyChain, 12.6], [everyLoad, 14]].forEach(([make, lane], i) => { const { root } = make(true); root.position.set(X[i], 0, -lane); scene.add(root); });
+  for (const n of ["lcv", "box", "cont", "tarp", "open", "low"]) { get(n); yield; }
+  for (const [i, [make, lane]] of [[highway, 9.4], [supplyChain, 12.6], [everyLoad, 14]].entries()) { const { root } = make(true); root.position.set(X[i], 0, -lane); scene.add(root); yield; }
   // one unbroken two-lane road through all three: the truck keeps to z = 0, the others to z = -4
   const k = new Kit(), A = -60, B = 204, L = B - A, M = (A + B) / 2;
   k.rbox(L, 1.12, 11.2, M, -1.12, -1.3, 0xe6dcc6, 0.35).box(L, 0.1, 8.2, M, 0.07, -2, C.asphalt).box(L, 0.14, 1.9, M, 0, 3.05, GRASS);

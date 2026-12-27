@@ -1,62 +1,63 @@
-import * as THREE from "three";
-import { LOGO } from "virtual:site";
-import { initPlate } from "./kit.js";
-import { renderer, reflections } from "./draw.js";
+import { run, clamp, part, pinned } from "./run.js";
 import { servicesDrive } from "./heroes.js";
 import { closingScene } from "./closing.js";
 import { take } from "./fleet.js";
+import { growthScene, trucksAt } from "./growth.js";
+import { liftScene } from "./lift.js";
+import { officesScene } from "./network.js";
+import { crewScene } from "./crew.js";
 
-// Shadows are the costly part: while moving they are redrawn every third frame, then once more at rest.
-const root = document.documentElement, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-/* Services: <canvas data-drive> behind the pinned service texts. The truck's place on the
-   road follows the scroll, so a new frame is drawn only when something has changed. */
-async function drive(el) {
-  const seq = el.closest("[data-seq]"), pinned = () => seq.classList.contains("is-pinned");
-  // phones and small windows keep the still pictures; start when the section is getting close
-  await new Promise((go) => { const t = () => { const b = seq.getBoundingClientRect(); if (pinned() && b.top < innerHeight * 2.5 && b.bottom > -innerHeight) { removeEventListener("scroll", t); removeEventListener("resize", t); go(); } }; addEventListener("scroll", t, { passive: true }); addEventListener("resize", t); t(); setTimeout(t, 600); setTimeout(t, 2500); });
-  const logo = new Image(); logo.src = LOGO; await Promise.all([logo.decode(), document.fonts.load("800 40px Archivo")]).catch(() => {}); initPlate(logo);
-  const r = renderer(el, true), d = servicesDrive(), cam = new THREE.PerspectiveCamera(20, 1, 5, 600); reflections(r)(d.scene); r.shadowMap.autoUpdate = false;
-  let W = 0, H = 0, q = 1, p = -1, last = performance.now(), slow = 16, seen = 0, n = 0, dead = false, dirty = true, old = false;
-  const off = () => { dead = true; seq.classList.remove("driving"); }; el.addEventListener("webglcontextlost", off);
-  (function frame(now) {
-    if (dead) return; requestAnimationFrame(frame);
-    const b = seq.getBoundingClientRect(), dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
-    if (document.hidden || !pinned() || b.bottom < 0 || b.top > innerHeight || root.classList.contains("menu-open")) return;
-    const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; if (w !== W || h !== H || dirty) { W = w; H = h; dirty = false; p = p < 0 ? p : p + 1e-3; r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * q); r.setSize(W, H, false); cam.aspect = W / H; cam.setViewOffset(W, H, -W * 0.19, -H * 0.02, W, H); cam.updateProjectionMatrix(); }
-    const goal = clamp(-b.top / (b.height - innerHeight), 0, 1), next = p < 0 ? goal : p + (goal - p) * (1 - Math.exp(-dt * 6));
-    const settled = Math.abs(next - p) < 2e-5; if (p >= 0 && settled && !old) { seen = 0; return; }
-    p = next; d.update(p, cam, cam.aspect); old = !settled && n % 3 !== 0; r.shadowMap.needsUpdate = !old; r.render(d.scene, cam); if (++n === 1) seq.classList.add("driving");
-    if (++seen > 20) { slow = slow * 0.93 + dt * 70; if (slow > 26 && q > 0.7) { q -= 0.13; slow = 16; seen = 0; dirty = true; } }
-  })(last);
-  window.OmkaraDrive = { info: () => ({ frames: n, p, q, tris: r.info.render.triangles, calls: r.info.render.calls }) };
+/* The moving scenes of the inner pages. Each one is found by an attribute on its canvas.
+   Until a scene is ready, and wherever this script does not run, the still picture shows. */
+const shift = (x, y) => (cam, w, h) => cam.setViewOffset(w, h, w * x, h * y, w, h);
+const live = (el) => ({ first: () => el.classList.add("live"), lost: () => el.classList.remove("live") });
+
+/* A pinned section with words beside the picture: the words change at the given places in the scroll. */
+function story(el, make, marks, extra) {
+  const sec = el.closest("section"), steps = [...sec.querySelectorAll("[data-step]")], bars = [...sec.querySelectorAll(".story-dots i")], ends = [0, ...marks, 1]; let at = 0;
+  return run(el, function* () { const d = yield* make(), draw = d.update; return { ...d, update(p, cam, asp, dt) { const more = draw(p, cam, asp, dt), s = marks.filter((m) => p >= m).length; if (s !== at) { at = s; steps.forEach((x, i) => x.classList.toggle("on", i === s)); } bars.forEach((b, i) => b.style.setProperty("--k", part(p, ends[i], ends[i + 1]).toFixed(3))); extra?.(p); return more; } }; }, { ...live(el), watch: sec, near: "50% 0px", goal: pinned(sec), view: shift(-0.17, 0) });
 }
-/* "Let's move your cargo": <canvas data-closing>, added by js/init.js. As on the home page, the
-   truck drives in and the camera comes closer with the scroll. */
-async function closing(el) {
-  const sec = el.closest(".cta-day"), pic = el.parentElement;
-  await new Promise((go) => { const io = new IntersectionObserver((v) => { if (v.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "150% 0px" }); io.observe(pic); });
-  const logo = new Image(); logo.src = LOGO; await logo.decode().catch(() => {}); initPlate(logo);
-  const r = renderer(el, false), d = closingScene(take), cam = new THREE.PerspectiveCamera(20, 1, 5, 1400); reflections(r)(d.scene); r.shadowMap.autoUpdate = false;
-  if (innerWidth < 800) d.sun.shadow.mapSize.set(1536, 1536);
-  let W = 0, H = 0, q = 1, set = 0, p = -1, last = performance.now(), slow = 16, seen = 0, n = 0, dead = false, old = false;
-  el.addEventListener("webglcontextlost", () => { dead = true; el.classList.remove("live"); });
-  (function frame(now) {
-    if (dead) return; requestAnimationFrame(frame);
-    const b = pic.getBoundingClientRect(), dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
-    if (document.hidden || b.bottom < 0 || b.top > innerHeight || root.classList.contains("menu-open") || root.classList.contains("lb-open")) return;
-    const w = el.clientWidth, h = el.clientHeight; let draw = false;
-    if (w !== W || h !== H || q !== set) { W = w; H = h; set = q; draw = true; r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * q); r.setSize(W, H, false); cam.aspect = W / H; if (innerWidth > 900) cam.setViewOffset(W, H, -W * 0.13, -H * 0.02, W, H); else cam.setViewOffset(W, H, W * 0.04, H * (sec ? 0.29 : 0.21), W, H); }
-    // with the pinned section: most of the drive happens while it is held on screen; above the contact form: the picture's own way up the screen
-    const s = sec && sec.getBoundingClientRect(), goal = clamp(s ? (innerHeight * 0.6 - s.top) / Math.max(innerHeight * 0.9, s.height - innerHeight * 0.4) : ((innerHeight - b.top) / (innerHeight + b.height)) * 1.3, 0, 1);
-    // links to the form land here directly, so there the truck starts further back and drives in
-    if (p < 0) p = s ? goal : Math.max(0, goal - 0.5);
-    const next = p + (goal - p) * (1 - Math.exp(-dt * (s ? 5.5 : 2.2)));
-    const settled = Math.abs(next - p) < 2e-5; if (!draw && n && settled && !old) { seen = 0; return; }
-    p = next; d.update(p, cam, cam.aspect); old = !settled && n % 3 !== 0; r.shadowMap.needsUpdate = !old; r.render(d.scene, cam); if (++n === 1) el.classList.add("live");
-    if (++seen > 20) { slow = slow * 0.93 + dt * 70; if (slow > 26 && q > 0.7) { q -= 0.13; slow = 16; seen = 0; } }
-  })(last);
-  window.OmkaraClosing = { info: () => ({ frames: n, p, q, tris: r.info.render.triangles, calls: r.info.render.calls }) };
-}
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches, road = document.querySelector("canvas[data-drive]");
-if (road && !still) drive(road).catch((e) => { console.error(e); road.closest("[data-seq]").classList.remove("driving"); });
-if (!still) document.querySelectorAll("canvas[data-closing]").forEach((c) => closing(c).catch((e) => { console.error(e); c.classList.remove("live"); c.closest(".cta-day")?.classList.remove("pin"); }));
+
+const SCENES = {
+  /* Services: the truck behind the pinned texts. Phones and small windows keep the still pictures. */
+  async drive(el) {
+    const seq = el.closest("[data-seq]");
+    if (!seq.classList.contains("is-pinned")) await new Promise((go) => { const t = () => { if (seq.classList.contains("is-pinned")) { removeEventListener("resize", t); go(); } }; addEventListener("resize", t); setTimeout(t, 600); });
+    return run(el, servicesDrive, { watch: seq, alpha: true, near: "150% 0px", goal: pinned(seq), view: shift(-0.19, -0.02), first: () => seq.classList.add("driving"), lost: () => seq.classList.remove("driving") });
+  },
+  /* About: one truck becomes 600. The number beside it is the number of trucks in the picture. */
+  growth(el) {
+    const sec = el.closest("section"), num = sec.querySelector("[data-grow-n]"), unit = sec.querySelector("[data-grow-unit]"); let shown = -1;
+    return story(el, growthScene, [0.3, 0.74], (p) => { const n = trucksAt(p); if (n !== shown) { shown = n; num.textContent = n; unit.textContent = n === 1 ? "truck" : "trucks"; } });
+  },
+  /* ODC Projects: lifted, set down, chained, driven away. */
+  lift: (el) => story(el, liftScene, [0.2, 0.42, 0.7]),
+  /* Offices: the page sends "pick" (a branch name or "hq") and "point"; a click on a pin sends "choose" back. */
+  async offices(el) {
+    let d, s; const box = el.parentNode, page = box.closest(".finder"), card = page.querySelector("[data-card]"), list = page.querySelector(".finder-pick");
+    // the free part of the map: below the header, beside the list, and not under the address card
+    const room = () => { const b = el.getBoundingClientRect(), c = card.getBoundingClientRect(), low = parseFloat(getComputedStyle(card).bottom) || 24, bottom = b.height - low; return { w: b.width, h: b.height, left: Math.max(14, list.getBoundingClientRect().right - b.left + 14), top: 92, right: b.width - 14, bottom: b.height - 22, card: [c.left - b.left, bottom - card.offsetHeight, c.right - b.left, bottom] }; };
+    const at = (e) => { const b = el.getBoundingClientRect(); return s ? d.near(e.clientX - b.left, e.clientY - b.top, b.width, b.height) : null; };
+    el.addEventListener("pick", (e) => { el.dataset.on = e.detail; if (s) { d.pick(e.detail === "hq" ? null : e.detail); d.frame(room()); s.poke(); } });
+    el.addEventListener("point", (e) => { if (s && d.point(e.detail)) s.poke(); });
+    el.addEventListener("pointermove", (e) => { const n = at(e); el.style.cursor = n ? "pointer" : ""; if (s && d.point(n)) s.poke(); });
+    el.addEventListener("click", (e) => { const n = at(e); if (n) el.dispatchEvent(new CustomEvent("choose", { detail: n })); });
+    s = await run(el, function* () { return (d = yield* officesScene()); }, { near: "60% 0px", watch: box, goal: () => 0, view: (cam, w, h) => { cam.setViewOffset(w, h, 0, 0, w, h); d.frame(room(), true); }, first: () => box.classList.add("live"), lost: () => box.classList.remove("live") });
+    if (el.dataset.on && el.dataset.on !== "hq") { d.pick(el.dataset.on); d.frame(room()); s.poke(); }
+    s.map = d.report; return s;
+  },
+  /* Careers: the page sends "pick" with the number of the role; the first one starts by itself. */
+  async crew(el) {
+    let d, s, on = 1; el.addEventListener("pick", (e) => { on = e.detail; if (s) { d.pick(on); s.poke(); } });
+    s = await run(el, function* () { return (d = yield* crewScene()); }, { ...live(el), near: "60% 0px", watch: el.parentNode, goal: () => 0, view: shift(-0.19, 0) });
+    setTimeout(() => { d.pick(on); s.poke(); }, 500); return s;
+  },
+  /* "Let's move your cargo": the truck drives in and the camera comes closer with the scroll. */
+  closing(el) {
+    const sec = el.closest(".cta-day");
+    return run(el, () => closingScene(take), { ...live(el), ease: 5.5, near: "200% 0px", goal: () => { const s = sec.getBoundingClientRect(); return clamp((innerHeight * 0.6 - s.top) / Math.max(innerHeight * 0.9, s.height - innerHeight * 0.4), 0, 1); }, view: (cam, w, h) => (innerWidth > 900 ? shift(-0.13, -0.02) : shift(0.04, 0.29))(cam, w, h) });
+  },
+};
+const say = (window.OmkaraScene = {});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  for (const [name, start] of Object.entries(SCENES)) document.querySelectorAll(`canvas[data-${name}]`).forEach((el) => start(el).then((s) => { say[name] = s; el.dispatchEvent(new Event("ready")); }, (e) => { console.error(e); el.classList.remove("live"); el.closest(".cta-day")?.classList.remove("pin"); el.closest("[data-seq]")?.classList.remove("driving"); }));

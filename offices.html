@@ -20,7 +20,7 @@
     <title>Our Offices | Delhi Head Office & 22 Branches | Omkara Transport</title>
     <meta
       name="description"
-      content="Omkara Transport head office in Delhi and branch offices in Mumbai, Gurgaon, Faridabad, Chandigarh, Gujarat, Rajasthan, Uttarakhand, Bangalore, Chennai, Hyderabad and more."
+      content="Find an Omkara Transport office: the Delhi head office and 22 branches, including Mumbai, Gurgaon, Chandigarh, Pune, Bangalore, Chennai and Hyderabad."
     />
     <meta name="theme-color" content="#F3F1EC" />
     <link rel="canonical" href="https://www.omkaratransport.com/offices.html" />
@@ -33,7 +33,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Omkara Transport Pvt. Ltd." />
     <meta property="og:title" content="Our Offices | Delhi Head Office & 22 Branches | Omkara Transport" />
-    <meta property="og:description" content="Omkara Transport head office in Delhi and branch offices in Mumbai, Gurgaon, Faridabad, Chandigarh, Gujarat, Rajasthan, Uttarakhand, Bangalore, Chennai, Hyderabad and more." />
+    <meta property="og:description" content="Find an Omkara Transport office: the Delhi head office and 22 branches, including Mumbai, Gurgaon, Chandigarh, Pune, Bangalore, Chennai and Hyderabad." />
     <meta property="og:url" content="https://www.omkaratransport.com/offices.html" />
     <meta property="og:image" content="https://www.omkaratransport.com/content/web/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -579,160 +579,240 @@
     <div class="page-nav-bar"></div>
 
     <main id="main">
-      <section class="page-hero page-day" data-day id="index-banner" data-label="Our Offices">
-        <div class="wrap">
-          <div class="ph-text">
-          <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Our Offices</span></nav>
-          <h1>
-            <span class="disp" data-split>Our Offices</span>
-            <span class="serif" data-split data-delay="0.2">across the cities and ports of India.</span>
-          </h1>
+      <!-- Branch finder. Pick a city: a truck drives there from Delhi on the map (js/mini.js, world-src/network.js)
+           and the address opens beside it. On phones, or without 3D, the same on a still map (js/init.js). -->
+      <section class="finder" id="index-banner" data-day data-label="Find a branch">
+        <div class="finder-map" data-hq="42.16,31.81">
+          <div class="finder-zoom">
+            <picture><source type="image/avif" srcset="./content/web/world/map-india.avif" /><img src="./content/web/world/map-india.jpg" alt="Model map of India with the Delhi head office and the 22 branches" width="1200" height="960" fetchpriority="high" /></picture>
+            <svg viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
           </div>
-          <div class="ph-mini"><picture><source type="image/avif" srcset="./content/web/world/top-offices.avif" /><img src="./content/web/world/top-offices.jpg" alt="Relief map of India with the Delhi head office and lanes to the branches" width="1400" height="1050" fetchpriority="high" /></picture></div>
+          <canvas data-offices data-mini aria-hidden="true"></canvas>
+        </div>
+        <div class="wrap finder-in">
+          <div class="finder-pick">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Our Offices</span></nav>
+            <h1>
+              <span class="disp">Our Offices</span>
+              <span class="serif">One head office. 22 branches.</span>
+            </h1>
+            <div class="finder-search">
+              <label class="fld"><input type="search" id="branch-search" autocomplete="off" spellcheck="false" placeholder=" " enterkeyhint="search" /><span>Search a city or pin code</span></label>
+            </div>
+            <div class="finder-select">
+              <label class="fld"><select id="branch-select"><option value="hq">Delhi head office</option><optgroup label="North India"><option value="Delhi">Delhi, Transport Nagar</option><option value="Gurgaon">Gurgaon</option><option value="Faridabad">Faridabad</option><option value="Chandigarh">Chandigarh</option><option value="Baddi">Baddi</option><option value="Haridwar">Haridwar</option><option value="Pant Nagar">Pant Nagar</option></optgroup><optgroup label="Rajasthan"><option value="Jaipur">Jaipur</option><option value="Sikar">Sikar</option><option value="Bhiwadi">Bhiwadi</option></optgroup><optgroup label="Gujarat"><option value="Ahmedabad">Ahmedabad</option><option value="Baroda">Baroda</option><option value="Ankleshwar">Ankleshwar</option><option value="Vapi">Vapi</option><option value="Gandhidham">Gandhidham</option></optgroup><optgroup label="Maharashtra"><option value="Mumbai">Mumbai</option><option value="Bhiwandi">Bhiwandi</option><option value="Pune">Pune</option></optgroup><optgroup label="South India"><option value="Bangalore">Bangalore</option><option value="Chennai">Chennai</option><option value="Hyderabad">Hyderabad</option></optgroup><optgroup label="East India"><option value="Jharkhand">Jamshedpur, Jharkhand</option></optgroup></select><span class="up">Choose a branch</span></label>
+            </div>
+            <nav class="finder-list" aria-label="Branches by region">
+              <div class="finder-group"><p id="r0">North India</p><ul aria-labelledby="r0"><li><a href="#head-office" data-pick="hq">Delhi head office</a></li><li><a href="#office-delhi" data-pick="Delhi">Transport Nagar</a></li><li><a href="#office-gurgaon" data-pick="Gurgaon">Gurgaon</a></li><li><a href="#office-faridabad" data-pick="Faridabad">Faridabad</a></li><li><a href="#office-chandigarh" data-pick="Chandigarh">Chandigarh</a></li><li><a href="#office-baddi" data-pick="Baddi">Baddi</a></li><li><a href="#office-haridwar" data-pick="Haridwar">Haridwar</a></li><li><a href="#office-pant-nagar" data-pick="Pant Nagar">Pant Nagar</a></li></ul></div>
+              <div class="finder-group"><p id="r1">Rajasthan</p><ul aria-labelledby="r1"><li><a href="#office-jaipur" data-pick="Jaipur">Jaipur</a></li><li><a href="#office-sikar" data-pick="Sikar">Sikar</a></li><li><a href="#office-bhiwadi" data-pick="Bhiwadi">Bhiwadi</a></li></ul></div>
+              <div class="finder-group"><p id="r2">Gujarat</p><ul aria-labelledby="r2"><li><a href="#office-ahmedabad" data-pick="Ahmedabad">Ahmedabad</a></li><li><a href="#office-baroda" data-pick="Baroda">Baroda</a></li><li><a href="#office-ankleshwar" data-pick="Ankleshwar">Ankleshwar</a></li><li><a href="#office-vapi" data-pick="Vapi">Vapi</a></li><li><a href="#office-gandhidham" data-pick="Gandhidham">Gandhidham</a></li></ul></div>
+              <div class="finder-group"><p id="r3">Maharashtra</p><ul aria-labelledby="r3"><li><a href="#office-mumbai" data-pick="Mumbai">Mumbai</a></li><li><a href="#office-bhiwandi" data-pick="Bhiwandi">Bhiwandi</a></li><li><a href="#office-pune" data-pick="Pune">Pune</a></li></ul></div>
+              <div class="finder-group"><p id="r4">South India</p><ul aria-labelledby="r4"><li><a href="#office-bangalore" data-pick="Bangalore">Bangalore</a></li><li><a href="#office-chennai" data-pick="Chennai">Chennai</a></li><li><a href="#office-hyderabad" data-pick="Hyderabad">Hyderabad</a></li></ul></div>
+              <div class="finder-group"><p id="r5">East India</p><ul aria-labelledby="r5"><li><a href="#office-jharkhand" data-pick="Jharkhand">Jamshedpur</a></li></ul></div>
+            </nav>
+            <p class="finder-none" role="status" data-none></p>
+          </div>
+          <div class="finder-card" data-card aria-live="polite">
+            <article class="office" id="head-office" data-office-hq data-lon="77.16" data-lat="28.73">
+              <p class="kicker">Head office</p>
+              <h2 class="disp">Omkara Transport P Ltd</h2>
+              <address>660, Sanjay Enclave, Opp. G.T.K. Depot,<br />G.T. Karnal Road, Delhi-33</address>
+              <ul class="office-ph"><li><a href="tel:+91-9350154841">9350154841</a></li><li><a href="tel:+91-9311310041">9311310041</a></li><li><a href="tel:+91-7678698709">7678698709</a></li><li><a href="mailto:accounts@omkaratransport.com">accounts@omkaratransport.com</a></li></ul>
+              <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9350154841"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Delhi head office</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=660%20Sanjay%20Enclave%2C%20Opp.%20G.T.K.%20Depot%2C%20G.T.%20Karnal%20Road%2C%20Delhi%20110033" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Delhi head office (opens in a new tab)</span></span></a></div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- Headquarters -->
-      <section class="sec sec-paper" data-label="Headquarters">
-        <svg class="curve" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path data-curve d="M0 140 C 360 0 1080 0 1440 140 Z" /></svg>
-        <div class="wrap hq">
-          <div>
-            <p class="kicker" data-fade>Head Office · Delhi</p>
-            <h2 class="h-xl stack">
-              <span class="disp" data-split>One head office.</span>
-              <span class="serif accent" data-split data-delay="0.15">22 branches.</span>
+      <section class="sec sec-sand" id="all-branches" data-day data-label="All branches">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 class="h-lg stack">
+              <span class="disp" data-split>All 22 branches,</span>
+              <span class="serif accent" data-split data-delay="0.15">region by region.</span>
             </h2>
           </div>
-          <div class="hq-card" data-office-hq data-lon="77.16" data-lat="28.73" data-fade>
-            <p class="kicker">Headquarters</p>
-            <h3 class="disp">Omkara Transport P Ltd</h3>
-            <p class="serif">The Professional Carriers with Personal Care</p>
-            <address>Head Office:-660, Sanjay Enclave<br />Opp. G.T.K. Depot, G.T. Karnal Road, Delhi-33</address>
-            <dl class="hq-lines">
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:+91-9350154841">+91-9350154841</a>, <a href="tel:+91-9311310041">+91-9311310041</a>, <a href="tel:+91-7678698709">+91-7678698709</a></dd>
+          <div class="regions">
+            <details class="region" open>
+              <summary><h3 class="disp">North India</h3><span>7 branches</span></summary>
+              <div class="office-grid">
+                <article class="office" id="office-delhi" data-office data-name="Delhi" data-lon="77.12" data-lat="28.76" data-map="41.35,30.94,41.86,31.27" data-find="north india new delhi sgtn">
+                  <h4 class="disp">Delhi, Transport Nagar</h4>
+                  <address>AG-468, Sanjay Gandhi Transport Nagar,<br />Delhi – 110042</address>
+                  <ul class="office-ph"><li><a href="tel:+91-9311610041">9311610041</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9311610041"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Delhi, Transport Nagar branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=AG-468%2C%20Sanjay%20Gandhi%20Transport%20Nagar%2C%20Delhi%20110042" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Delhi, Transport Nagar branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-gurgaon" data-office data-name="Gurgaon" data-lon="77.03" data-lat="28.46" data-map="41.53,32.85,41.73,32.25" data-find="north india gurugram haryana">
+                  <h4 class="disp">Gurgaon</h4>
+                  <address>Naharpur Road, Near Anaj Mandi Chowk,<br />Gurgaon – 122001 (H.R.)</address>
+                  <p class="who">Contact person: <b>Gauri Shankar Jangid</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9312403872">9312403872</a></li><li><a href="tel:+91-9350584403">9350584403</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9312403872"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Gurgaon branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Naharpur%20Road%2C%20Near%20Anaj%20Mandi%20Chowk%2C%20Gurgaon%20122001%20Haryana" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Gurgaon branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-faridabad" data-office data-name="Faridabad" data-lon="77.31" data-lat="28.41" data-map="42.49,32.98,42.19,32.44" data-find="north india haryana">
+                  <h4 class="disp">Faridabad</h4>
+                  <address>17/6, Mathura Road, Sarpanch Colony,<br />Faridabad – 121001 (H.R.)</address>
+                  <p class="who">Contact person: <b>Satveer Singh</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9588045418">9588045418</a></li><li><a href="tel:+91-9610650005">9610650005</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9588045418"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Faridabad branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=17/6%2C%20Mathura%20Road%2C%20Sarpanch%20Colony%2C%20Faridabad%20121001%20Haryana" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Faridabad branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-chandigarh" data-office data-name="Chandigarh" data-lon="76.8" data-lat="30.71" data-map="42,26.89,42.65,29.31" data-find="north india punjab mohali">
+                  <h4 class="disp">Chandigarh</h4>
+                  <address>Plot No. 5, Sector 26, Transport Area,<br />Chandigarh – 160026</address>
+                  <p class="who">Contact person: <b>Santosh</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9356606683">9356606683</a></li><li><a href="tel:+91-172-4606683">0172-4606683</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9356606683"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Chandigarh branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plot%20No.%205%2C%20Sector%2026%2C%20Transport%20Area%2C%20Chandigarh%20160026" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Chandigarh branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-baddi" data-office data-name="Baddi" data-lon="76.79" data-lat="30.96" data-map="42.06,26.29,42.75,29.01" data-find="north india himachal">
+                  <h4 class="disp">Baddi</h4>
+                  <address>Near Sangam Hotel, Sai Road,<br />Baddi (H.P.)</address>
+                  <ul class="office-ph"><li><a href="tel:+91-9882236683">9882236683</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9882236683"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Baddi branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Near%20Sangam%20Hotel%2C%20Sai%20Road%2C%20Baddi%20Himachal%20Pradesh" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Baddi branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-haridwar" data-office data-name="Haridwar" data-lon="78.05" data-lat="29.95" data-map="44.55,29.07,43.67,30.73" data-find="north india hardwar">
+                  <h4 class="disp">Haridwar</h4>
+                  <address>Bariar No. 06, Bhadrabad,<br />Haridwar (Uttarakhand)</address>
+                  <ul class="office-ph"><li><a href="tel:+91-9634153841">9634153841</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9634153841"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Haridwar branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bariar%20No.%2006%2C%20Bhadrabad%2C%20Haridwar%20%28Uttarakhand%29" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Haridwar branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-pant-nagar" data-office data-name="Pant Nagar" data-lon="79.4" data-lat="28.98" data-map="47.29,31.82,44.71,32.45" data-find="north india pantnagar uttarakhand">
+                  <h4 class="disp">Pant Nagar</h4>
+                  <address>MIG-495, Awas Vikas, Opp. Himshikhar Property,<br />Rudrapur, Udham Singh Nagar – 263153 (U.K.)</address>
+                  <p class="who">Contact person: <b>Trilok Singh</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9358865110">9358865110</a></li><li><a href="tel:+91-9634153841">9634153841</a></li><li><a href="tel:+91-5944-240025">05944-240025</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9358865110"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Pant Nagar branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=MIG-495%2C%20Awas%20Vikas%2C%20Opp.%20Himshikhar%20Property%2C%20Rudrapur%2C%20Udham%20Singh%20Nagar%20263153%20Uttarakhand" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Pant Nagar branch (opens in a new tab)</span></span></a></div>
+                </article>
               </div>
-              <div>
-                <dt>Website</dt>
-                <dd><a href="https://www.omkaratransport.com/" target="_blank" rel="noopener">www.omkaratransport.com</a></dd>
+            </details>
+            <details class="region">
+              <summary><h3 class="disp">Rajasthan</h3><span>3 branches</span></summary>
+              <div class="office-grid">
+                <article class="office" id="office-jaipur" data-office data-name="Jaipur" data-lon="75.79" data-lat="26.97" data-map="38.48,35.78,39.88,33.34" data-find="rajasthan">
+                  <h4 class="disp">Jaipur</h4>
+                  <address>B-237 E, VKIA Road No. 5, Near Mangala Sariya,<br />Jaipur – 302013</address>
+                  <p class="who">Contact person: <b>Shriram Jangid</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-8503009241">8503009241</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-8503009241"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Jaipur branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=B-237%20E%2C%20VKIA%20Road%20No.%205%2C%20Near%20Mangala%20Sariya%2C%20Jaipur%20302013" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Jaipur branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-sikar" data-office data-name="Sikar" data-lon="75.14" data-lat="27.61" data-map="37.23,34,39.46,32.29" data-find="rajasthan">
+                  <h4 class="disp">Sikar</h4>
+                  <address>Opp. Dispensary No. 2, Devipura Road,<br />Sikar (Rajasthan)</address>
+                  <p class="who">Contact person: <b>Prithviraj Jangid</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9352310041">9352310041</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9352310041"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Sikar branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Opp.%20Dispensary%20No.%202%2C%20Devipura%20Road%2C%20Sikar%20%28Rajasthan%29" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Sikar branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-bhiwadi" data-office data-name="Bhiwadi" data-lon="76.86" data-lat="28.21" data-map="41.32,33,41.6,32.3" data-find="rajasthan">
+                  <h4 class="disp">Bhiwadi</h4>
+                  <address>Shree Ganesh Complex, 1st Floor, Office No. 2, Near MLP High School, Maheshwari,<br />Distt. Rewari (R.J.)</address>
+                  <p class="who">Contact person: <b>Vijay Vashist</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9813384646">9813384646</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9813384646"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Bhiwadi branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shree%20Ganesh%20Complex%2C%201st%20Floor%2C%20Office%20No.%202%2C%20Near%20MLP%20High%20School%2C%20Maheshwari%2C%20Distt.%20Rewari" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Bhiwadi branch (opens in a new tab)</span></span></a></div>
+                </article>
               </div>
-              <div>
-                <dt>Email</dt>
-                <dd><a href="mailto:accounts@omkaratransport.com">accounts@omkaratransport.com</a></dd>
+            </details>
+            <details class="region">
+              <summary><h3 class="disp">Gujarat</h3><span>5 branches</span></summary>
+              <div class="office-grid">
+                <article class="office" id="office-ahmedabad" data-office data-name="Ahmedabad" data-lon="72.6" data-lat="22.99" data-map="29.69,45,34.56,36.79" data-find="gujarat amdavad">
+                  <h4 class="disp">Ahmedabad</h4>
+                  <address>603, P.B. Parekh Tower, Opp. Vanjay Bhawan,<br />Kankaria, Ahmedabad – 22</address>
+                  <p class="who">Contact person: <b>Ramesh Sharma</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9426328041">9426328041</a></li><li><a href="tel:+91-9228801900">9228801900</a></li><li><a href="tel:+91-79-25466923">079-25466923</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9426328041"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Ahmedabad branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=603%2C%20P.B.%20Parekh%20Tower%2C%20Opp.%20Vanjay%20Bhawan%2C%20Kankaria%2C%20Ahmedabad%2022" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Ahmedabad branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-baroda" data-office data-name="Baroda" data-lon="73.21" data-lat="22.31" data-map="30.83,46.96,34.91,37.88" data-find="gujarat vadodara">
+                  <h4 class="disp">Baroda</h4>
+                  <address>46, Dhanlaxmi Complex, Harni Road,<br />Baroda (Gujarat)</address>
+                  <p class="who">Contact person: <b>Dr. D. V. Sharma</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9824569824">9824569824</a></li><li><a href="tel:+91-265-2481131">0265-2481131</a></li><li><a href="tel:+91-9377281139">9377281139</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9824569824"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Baroda branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=46%2C%20Dhanlaxmi%20Complex%2C%20Harni%20Road%2C%20Baroda%20%28Gujarat%29" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Baroda branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-ankleshwar" data-office data-name="Ankleshwar" data-lon="73.0" data-lat="21.63" data-map="30.07,48.68,34.35,38.63" data-find="gujarat anklesvar">
+                  <h4 class="disp">Ankleshwar</h4>
+                  <address>Plot No. 432, Asian Paint Chowkdi, Near New Deep Chemicals, GIDC,<br />Ankleshwar – 393002</address>
+                  <p class="who">Contact person: <b>Kailash Jangid</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-2646-321797">02646-321797</a></li><li><a href="tel:+91-2646-220276">02646-220276</a></li><li><a href="tel:+91-9426740247">9426740247</a></li><li><a href="tel:+91-9376011451">9376011451</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-2646-321797"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Ankleshwar branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plot%20No.%20432%2C%20Asian%20Paint%20Chowkdi%2C%20Near%20New%20Deep%20Chemicals%2C%20GIDC%2C%20Ankleshwar%20393002" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Ankleshwar branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-vapi" data-office data-name="Vapi" data-lon="72.91" data-lat="20.37" data-map="29.34,52,33.66,40.14" data-find="gujarat">
+                  <h4 class="disp">Vapi</h4>
+                  <address>165/98, GIDC Vapi, Opp. Way to Dadra Paper Mill,<br />Vapi – 396195 (Gujarat)</address>
+                  <p class="who">Contact person: <b>Ramesh</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9377926191">9377926191</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9377926191"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Vapi branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=165/98%2C%20GIDC%20Vapi%2C%20Opp.%20Way%20to%20Dadra%20Paper%20Mill%2C%20Vapi%20396195%20%28Gujarat%29" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Vapi branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-gandhidham" data-office data-name="Gandhidham" data-lon="70.13" data-lat="23.08" data-map="24.04,44.03,31.91,35.62" data-find="gujarat kutch kandla">
+                  <h4 class="disp">Gandhidham</h4>
+                  <address>Flat No. 105, Vrindavan Complex, Near B.M.C.B., Sector 9A, Plot No. 20,<br />Gandhidham, Kutch – 370201</address>
+                  <p class="who">Contact person: <b>Kishan Singh</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9924874841">9924874841</a></li><li><a href="tel:+91-9377154841">9377154841</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9924874841"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Gandhidham branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Flat%20No.%20105%2C%20Vrindavan%20Complex%2C%20Near%20B.M.C.B.%2C%20Sector%209A%2C%20Plot%20No.%2020%2C%20Gandhidham%2C%20Kutch%20370201" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Gandhidham branch (opens in a new tab)</span></span></a></div>
+                </article>
               </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <!-- Branch network -->
-      <section class="sec sec-night" data-label="Branch network">
-        <div class="wrap net">
-          <div class="net-map" data-scene="india-map" data-draw></div>
-
-          <div>
-            <div class="sec-head">
-              <p class="kicker" data-fade>Branch offices</p>
-              <h2 class="h-lg stack">
-                <span class="disp" data-split>Across India,</span>
-                <span class="serif accent" data-split data-delay="0.15">branch to branch.</span>
-              </h2>
-              <p class="lead net-lead" data-fade>
-                Point at a branch to see it on the map.
-              </p>
-            </div>
-
-            <div class="office-grid">
-              <article class="office" id="office-mumbai" data-office data-name="Mumbai" data-lon="72.84" data-lat="18.96" data-pin-label="-12,5,end">
-                <h3 class="disp">Mumbai</h3>
-                <p>105, Sterling Chamber, Pune Street,<br />MUMBAI- 400009<span class="who">Contact Person: ASHOK</span>Ph- 022-41228651,40028641 F-022-23748845,9321697083</p>
-              </article>
-              <article class="office" id="office-gurgaon" data-office data-name="Gurgaon" data-lon="77.03" data-lat="28.46" data-pin-label="-12,14,end">
-                <h3 class="disp">Gurgaon</h3>
-                <p>Naharpur Road, Near Anaj Mandi Chowk,<br />Gurgaon-122001 (H.R.)<span class="who">Contact Person: GAURI SHANKAR JANGID</span>Ph- 9312403872, 9350584403</p>
-              </article>
-              <article class="office" id="office-faridabad" data-office data-name="Faridabad" data-lon="77.31" data-lat="28.41">
-                <h3 class="disp">Faridabad</h3>
-                <p>17/6, Mathura Road, Sarpanch Colony,<br />Faridabad -121001 (H.R.)<span class="who">Contact Person: SATVEER SINGH</span>Ph- 9588045418,9610650005</p>
-              </article>
-              <article class="office" id="office-chandigarh" data-office data-name="Chandigarh" data-lon="76.8" data-lat="30.71" data-pin-label="-12,5,end">
-                <h3 class="disp">Chandigarh</h3>
-                <p>Plot No.5, Sector-26, Transport Area,<br />Chandigarh-160026<span class="who">Contact Person: SANTOSH</span>Ph- 9356606683, 01724606683</p>
-              </article>
-              <article class="office" id="office-gandhidham" data-office data-name="Gandhidham" data-lon="70.13" data-lat="23.08" data-pin-label="0,-12,middle">
-                <h3 class="disp">Gandhidham</h3>
-                <p>FLAT NO.-105, Vrindavan complex, Near B.M.C.B., SEC.-9A, PLOT NO.20<br />Gandhidham- KUTCH-370201<span class="who">Contact Person: KISHAN SINGH</span>Ph- 9924874841, 9377154841</p>
-              </article>
-              <article class="office" id="office-pant-nagar" data-office data-name="Pant Nagar" data-lon="79.4" data-lat="28.98">
-                <h3 class="disp">Pant Nagar</h3>
-                <p>MIG-495, Awas Vikas, opp.Himshikher property<br />Rudrapur, Udhamsingh Nagar-263153 (U.K.)<span class="who">Contact Person: Trilok Singh</span>Ph- 9358865110, 9634153841, 05944-240025</p>
-              </article>
-              <article class="office" id="office-vapi" data-office data-name="Vapi" data-lon="72.91" data-lat="20.37" data-pin-label="-12,5,end">
-                <h3 class="disp">Vapi</h3>
-                <p>165/98, GIDC Vapi Opp. Way to Dadra Paper Mill, VAPI - 396195 (Gujarat)<span class="who">Contact Person: RAMESH</span>Ph- 9377926191</p>
-              </article>
-              <article class="office" id="office-pune" data-office data-name="Pune" data-lon="73.77" data-lat="18.65" data-pin-label="10,16,start">
-                <h3 class="disp">Pune</h3>
-                <p>7A, Vineet Residency, Sec-24, Plot N.90, Pradhi Karan<br />Nigdi, Pune-410044,<span class="who">Contact Person: SUBHASH</span>Ph- 09371014573,9326653781,82</p>
-              </article>
-              <article class="office" id="office-bhiwandi" data-office data-name="Bhiwandi" data-lon="73.06" data-lat="19.3" data-pin-label="10,-6,start">
-                <h3 class="disp">Bhiwandi</h3>
-                <p>BGTA Compound, Anjur Phata, Bhiwandi<span class="who">Contact Person: NARESH</span>Ph- 02522-271993,9320253841</p>
-              </article>
-              <article class="office" id="office-delhi" data-office data-name="Delhi" data-lon="77.12" data-lat="28.76" data-pin-label="-12,-6,end">
-                <h3 class="disp">Delhi</h3>
-                <p>AG-468, Sanjay Gandhi Transport Nagar<br />DELHI 110042,<br />Ph- 9311610041</p>
-              </article>
-              <article class="office" id="office-ankleshwar" data-office data-name="Ankleshwar" data-lon="73.0" data-lat="21.63" data-pin-label="-12,5,end">
-                <h3 class="disp">Ankleshwar</h3>
-                <p>Plot No.432, Asian Paint Chowkdi,<br />Near New Deep Chemicals, GIDC<br />Ankleshwar- 393002,<span class="who">Contact Person: KAILASH JANGID</span>Ph- 02646-321797, 220276, 09426740247 , 09376011451</p>
-              </article>
-              <article class="office" id="office-ahmedabad" data-office data-name="Ahmedabad" data-lon="72.6" data-lat="22.99" data-pin-label="-12,5,end">
-                <h3 class="disp">Ahmedabad</h3>
-                <p>603, P.B. Parekh Tower<br />opp.Vanjay Bhawan,Kankaria, Ahmedabad-22<span class="who">Contact Person: Ramesh Sharma</span>Ph- 09426328041, 09228801900, 079-25466923</p>
-              </article>
-              <article class="office" id="office-baroda" data-office data-name="Baroda" data-lon="73.21" data-lat="22.31">
-                <h3 class="disp">Baroda</h3>
-                <p>46 Dhanlaxmi Complex, Harni Road,<br />Baroda [GUJ]<span class="who">Contact Person: Dr.D.V.Sharma</span>Ph- 09824569824,0265-2481131 9377281139</p>
-              </article>
-              <article class="office" id="office-jaipur" data-office data-name="Jaipur" data-lon="75.79" data-lat="26.97">
-                <h3 class="disp">Jaipur</h3>
-                <p>B-237 E, VKIA ROAD NO. 5, NEAR MANGALA SARIYA,<br />JAIPUR - 302013<span class="who">Contact Person: Shriram Jangid</span>ph- +918503009241</p>
-              </article>
-              <article class="office" id="office-bangalore" data-office data-name="Bangalore" data-lon="77.51" data-lat="13.05" data-pin-label="-12,5,end">
-                <h3 class="disp">Bangalore</h3>
-                <p>No.124,Kudregere main road Madanayakanahalli<br />Madavara post.near Harish Compound, Bangalore-23<span class="who">Contact Person: Satyabir Sharma</span>Ph- 09342743841,09379480136, 080-32432422</p>
-              </article>
-              <article class="office" id="office-sikar" data-office data-name="Sikar" data-lon="75.14" data-lat="27.61" data-pin-label="-12,5,end">
-                <h3 class="disp">Sikar</h3>
-                <p>Opp.Dispensary no.2, Devipura Road,<br />Sikar [RAJ]<span class="who">Contact Person: Prithviraj Jangid</span>Ph- 09352310041</p>
-              </article>
-              <article class="office" id="office-haridwar" data-office data-name="Haridwar" data-lon="78.05" data-lat="29.95">
-                <h3 class="disp">Haridwar</h3>
-                <p>Bariar No.06 , Bhadrabad,<br />Haridwar [Uttarakhand]<br />Ph- 09634153841</p>
-              </article>
-              <article class="office" id="office-jharkhand" data-office data-name="Jharkhand" data-lon="86.2" data-lat="22.8">
-                <h3 class="disp">Jharkhand</h3>
-                <p>Room no.16, Transport nagar, Dimna Chowk, Mango, Jamshedpur-831018 [Jharkhand]<span class="who">Contact Person: Shivkumar Agrawal</span>Ph- 09204783995,09334643995,08407000105</p>
-              </article>
-              <article class="office" id="office-bhiwadi" data-office data-name="Bhiwadi" data-lon="76.86" data-lat="28.21" data-pin-label="-12,12,end">
-                <h3 class="disp">Bhiwadi</h3>
-                <p>Shree Ganesh Complex, 1st floor, Office No.2<br />Near MLP High School, Maheshwari,<br />Distt. Rewari(R.J)<span class="who">Contact Person: Vijay Vashist</span>Ph- 9813384646</p>
-              </article>
-              <article class="office" id="office-baddi" data-office data-name="Baddi" data-lon="76.79" data-lat="30.96">
-                <h3 class="disp">Baddi</h3>
-                <p>Near Sangam Hotel,<br />Sai Road,<br />Baddi(H.P)<br />Ph- 9882236683</p>
-              </article>
-              <article class="office" id="office-chennai" data-office data-name="Chennai" data-lon="80.27" data-lat="13.08">
-                <h3 class="disp">Chennai</h3>
-                <p>Rajesh Sharma: 9361571421, 9367627197</p>
-              </article>
-              <article class="office" id="office-hyderabad" data-office data-name="Hyderabad" data-lon="78.47" data-lat="17.38">
-                <h3 class="disp">Hyderabad</h3>
-                <p>Contact Number: 9396272128</p>
-              </article>
-            </div>
+            </details>
+            <details class="region">
+              <summary><h3 class="disp">Maharashtra</h3><span>3 branches</span></summary>
+              <div class="office-grid">
+                <article class="office" id="office-mumbai" data-office data-name="Mumbai" data-lon="72.84" data-lat="18.96" data-map="28.6,55.78,32.91,41.86" data-find="maharashtra bombay">
+                  <h4 class="disp">Mumbai</h4>
+                  <address>105, Sterling Chamber, Pune Street,<br />Mumbai – 400009</address>
+                  <p class="who">Contact person: <b>Ashok</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-22-41228651">022-41228651</a></li><li><a href="tel:+91-22-40028641">022-40028641</a></li><li><a href="tel:+91-9321697083">9321697083</a></li><li>Fax 022-23748845</li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-22-41228651"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Mumbai branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=105%2C%20Sterling%20Chamber%2C%20Pune%20Street%2C%20Mumbai%20400009" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Mumbai branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-bhiwandi" data-office data-name="Bhiwandi" data-lon="73.06" data-lat="19.3" data-map="29.26,54.93,33.31,41.54" data-find="maharashtra">
+                  <h4 class="disp">Bhiwandi</h4>
+                  <address>BGTA Compound, Anjur Phata,<br />Bhiwandi</address>
+                  <p class="who">Contact person: <b>Naresh</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-2522-271993">02522-271993</a></li><li><a href="tel:+91-9320253841">9320253841</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-2522-271993"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Bhiwandi branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=BGTA%20Compound%2C%20Anjur%20Phata%2C%20Bhiwandi" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Bhiwandi branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-pune" data-office data-name="Pune" data-lon="73.77" data-lat="18.65" data-map="30.66,56.92,33.78,42.66" data-find="maharashtra poona">
+                  <h4 class="disp">Pune</h4>
+                  <address>7A, Vineet Residency, Sector 24, Plot No. 90, Pradhikaran,<br />Nigdi, Pune – 410044</address>
+                  <p class="who">Contact person: <b>Subhash</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9371014573">9371014573</a></li><li><a href="tel:+91-9326653781">9326653781</a></li><li><a href="tel:+91-9326653782">9326653782</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9371014573"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Pune branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=7A%2C%20Vineet%20Residency%2C%20Sector%2024%2C%20Plot%20No.%2090%2C%20Pradhikaran%2C%20Nigdi%2C%20Pune%20410044" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Pune branch (opens in a new tab)</span></span></a></div>
+                </article>
+              </div>
+            </details>
+            <details class="region">
+              <summary><h3 class="disp">South India</h3><span>3 branches</span></summary>
+              <div class="office-grid">
+                <article class="office" id="office-bangalore" data-office data-name="Bangalore" data-lon="77.51" data-lat="13.05" data-map="37.46,73.95,35.27,51.47" data-find="south india bengaluru karnataka">
+                  <h4 class="disp">Bangalore</h4>
+                  <address>No. 124, Kudregere Main Road, Madanayakanahalli, Madavara Post, Near Harish Compound,<br />Bangalore – 23</address>
+                  <p class="who">Contact person: <b>Satyabir Sharma</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9342743841">9342743841</a></li><li><a href="tel:+91-9379480136">9379480136</a></li><li><a href="tel:+91-80-32432422">080-32432422</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9342743841"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Bangalore branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=No.%20124%2C%20Kudregere%20Main%20Road%2C%20Madanayakanahalli%2C%20Madavara%20Post%2C%20Near%20Harish%20Compound%2C%20Bangalore%2023" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Bangalore branch (opens in a new tab)</span></span></a></div>
+                </article>
+                <article class="office" id="office-chennai" data-office data-name="Chennai" data-lon="80.27" data-lat="13.08" data-map="44.24,74.78,38.4,52.7" data-find="south india madras tamil nadu">
+                  <h4 class="disp">Chennai</h4>
+                  <p class="office-na">Please call for the address.</p>
+                  <p class="who">Contact person: <b>Rajesh Sharma</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9361571421">9361571421</a></li><li><a href="tel:+91-9367627197">9367627197</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9361571421"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Chennai branch</span></span></a></div>
+                </article>
+                <article class="office" id="office-hyderabad" data-office data-name="Hyderabad" data-lon="78.47" data-lat="17.38" data-map="41.37,61.9,38.41,46.35" data-find="south india telangana">
+                  <h4 class="disp">Hyderabad</h4>
+                  <p class="office-na">Please call for the address.</p>
+                  <ul class="office-ph"><li><a href="tel:+91-9396272128">9396272128</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9396272128"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Hyderabad branch</span></span></a></div>
+                </article>
+              </div>
+            </details>
+            <details class="region">
+              <summary><h3 class="disp">East India</h3><span>1 branch</span></summary>
+              <div class="office-grid">
+                <article class="office" id="office-jharkhand" data-office data-name="Jharkhand" data-lon="86.2" data-lat="22.8" data-map="61.28,49.58,49.52,42.96" data-find="east india tatanagar">
+                  <h4 class="disp">Jamshedpur, Jharkhand</h4>
+                  <address>Room No. 16, Transport Nagar, Dimna Chowk, Mango,<br />Jamshedpur – 831018 (Jharkhand)</address>
+                  <p class="who">Contact person: <b>Shivkumar Agrawal</b></p>
+                  <ul class="office-ph"><li><a href="tel:+91-9204783995">9204783995</a></li><li><a href="tel:+91-9334643995">9334643995</a></li><li><a href="tel:+91-8407000105">8407000105</a></li></ul>
+                  <div class="office-acts"><a class="btn btn-red btn-s" href="tel:+91-9204783995"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call<span class="sr-only"> the Jamshedpur, Jharkhand branch</span></span></a><a class="btn btn-outline btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Room%20No.%2016%2C%20Transport%20Nagar%2C%20Dimna%20Chowk%2C%20Mango%2C%20Jamshedpur%20831018%20%28Jharkhand%29" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Directions<span class="sr-only"> to the Jamshedpur, Jharkhand branch (opens in a new tab)</span></span></a></div>
+                </article>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -743,7 +823,6 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
   </body>

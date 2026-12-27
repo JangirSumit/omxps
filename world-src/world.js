@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { Kit, C, matte, plate, sign, contact, rng } from "./kit.js";
 import * as V from "./vehicles.js";
 import { take as copy } from "./fleet.js";
-import { createPort, PORT } from "./port.js";
-import { createClosing } from "./closing.js";
+import { portParts, PORT } from "./port.js";
+import { closingParts } from "./closing.js";
 
 export const PAPER = 0xf3f1ec;
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -80,7 +80,7 @@ function ground() {
   slab(k, [new THREE.Vector2(-420, -z1), new THREE.Vector2(-420, -z0), ...L].reverse(), 5, 0, -5, 0, 0xdfdacd);
   slab(k, [...Rr, ...[[1500, z1], [1500, -40], [548, -40], [530, -46], [518, -60], [511, -90], [514, -140], [505, -200], [512, -270], [500, z0]].map((p) => new THREE.Vector2(p[0], -p[1]))].reverse(), 5, 0, -5, 0, 0xdfdacd);
   const o = k.build(false);
-  const w = new THREE.Mesh(new THREE.PlaneGeometry(130, 620), new THREE.MeshStandardMaterial({ color: 0x9dbcc4, roughness: 0.22, metalness: 0.1 }));
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(130, 620), new THREE.MeshPhongMaterial({ color: 0xc3e4ed, specular: 0x10181a, shininess: 40 }));
   w.rotation.x = -Math.PI / 2; w.position.set(322, -2.6, -40); w.receiveShadow = true; o.add(w);
   return o;
 }
@@ -96,24 +96,26 @@ function bridge(k, fn, len, curve, decks, dw, rail) {
 const seek = (fn, len) => (x) => { let a = 0, b = len; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; fn(m).x < x ? (a = m) : (b = m); } return a; };
 const highS = seek(at, HL), routeS = (x) => { let a = 60, b = RL; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; routeAt(m, 0, 0).x < x ? (a = m) : (b = m); } return a; };
 
-function roads() {
+function* roads() {
   const k = new Kit(), f = at;
   ribbon(k, f, 0, HL, -12.4, 12.4, 0.05, 0xd0cabb);
   for (const s of [-1, 1]) {
-    ribbon(k, f, 0, HL, s * 1.1, s * 10.6, 0.1, C.asphalt);
-    ribbon(k, f, 0, HL, s * 1.35, s * 1.52, 0.13, 0xf2c14a); ribbon(k, f, 0, HL, s * 10.05, s * 10.22, 0.13, 0xf5f3ee);
+    yield; ribbon(k, f, 0, HL, s * 1.1, s * 10.6, 0.1, C.asphalt); yield;
+    ribbon(k, f, 0, HL, s * 1.35, s * 1.52, 0.13, 0xf2c14a); yield; ribbon(k, f, 0, HL, s * 10.05, s * 10.22, 0.13, 0xf5f3ee); yield;
     for (let d = 0; d < HL; d += 9) ribbon(k, f, d, d + 3.6, s * 5.32, s * 5.48, 0.13, 0xf5f3ee, 4);
   }
-  ribbon(k, f, 0, HL, -1.0, 1.0, 0.24, C.sage);
+  yield; ribbon(k, f, 0, HL, -1.0, 1.0, 0.24, C.sage); yield;
   for (let d = 4; d < HL; d += 5) { const p = at(d); if (Math.abs(p.x - riverX(p.z)) > RW + 2) k.add(new THREE.SphereGeometry(0.62, 9, 6), d % 2 ? C.sageD : 0x8a9c70, p.x, 0.6, p.z); }
   ribbon(k, routeAt, 46, 118, -4.2, 4.2, 0.085, C.asphalt);                      // slip road
   ribbon(k, routeAt, 46, 98, -3.95, -3.8, 0.12, 0xf5f3ee); ribbon(k, routeAt, 46, 118, 3.8, 3.95, 0.12, 0xf5f3ee);
   ribbon(k, routeAt, routeS(566), routeS(640), -4.4, 4.4, 0.13, C.asphalt);        // port access road
+  yield;
   // second road
-  ribbon(k, far, 0, B2L, -5.6, 5.6, 0.04, 0xd0cabb); ribbon(k, far, 0, B2L, -4.3, 4.3, 0.09, C.asphalt);
+  ribbon(k, far, 0, B2L, -5.6, 5.6, 0.04, 0xd0cabb); yield; ribbon(k, far, 0, B2L, -4.3, 4.3, 0.09, C.asphalt); yield;
   for (const o of [-4, 4]) ribbon(k, far, 0, B2L, o - 0.08, o + 0.08, 0.12, 0xf5f3ee);
   for (let d = 0; d < B2L; d += 9) ribbon(k, far, d, d + 3.6, -0.08, 0.08, 0.12, 0xf5f3ee, 4);
-  bridge(k, f, HL, H, [-6.2, 6.2], 11.6, 11.6); bridge(k, far, B2L, B2, [0], 11, 5.2);
+  yield; bridge(k, f, HL, H, [-6.2, 6.2], 11.6, 11.6); yield; bridge(k, far, B2L, B2, [0], 11, 5.2);
+  yield;
   // street lights
   for (let d = 30; d < HL - 30; d += 34) {
     const p = at(d), t = H.getTangentAt(d / HL);
@@ -124,14 +126,15 @@ function roads() {
       k.bar([p.x, 9, p.z], [e.x, 9.5, e.z], 0.1, 0xa9aeb2).box(1.0, 0.12, 0.34, e.x, 9.46, e.z, C.white, [0, Math.atan2(-t.z, t.x) + Math.PI / 2, 0]);
     }
   }
-  return k.build(true, 60);
+  return yield* k.pieces(true, 60);
 }
 
-function warehouse(root) {
+function* warehouse(root) {
   const k = new Kit(), X0 = -26, X1 = 18, Z0 = -27, Z1 = -6, HT = 7, PF = 1.15;
   k.rbox(X1 - X0 + 1.2, PF, Z1 - Z0 + 5, (X0 + X1) / 2, 0, (Z0 + Z1) / 2 + 2, C.concrete, 0.1);        // raised floor + dock
   for (let x = X0; x < X1; x += 2) k.box(1, 0.22, 0.06, x + 0.5, PF - 0.3, -1.45, C.yellow).box(1, 0.22, 0.06, x + 1.5, PF - 0.3, -1.45, C.dark);
   const W = 0xf1ece0, W2 = 0xdfd8c8, docks = [-20, -12, -4, 4, 12];
+  yield;
   // front wall with real door openings
   const edges = [X0, ...docks.flatMap((d) => [d - 1.9, d + 1.9]), X1];
   for (let i = 0; i < edges.length; i += 2) k.box(edges[i + 1] - edges[i], HT - PF, 0.35, (edges[i] + edges[i + 1]) / 2, PF, Z1, W);
@@ -145,6 +148,7 @@ function warehouse(root) {
   k.box(X1 - X0, 0.5, 0.1, (X0 + X1) / 2, 6.35, Z1 + 0.2, C.red);
   k.box(X1 - X0, HT - PF, 0.35, (X0 + X1) / 2, PF, Z0, W2).box(0.35, HT - PF, Z1 - Z0, X0, PF, (Z0 + Z1) / 2, W2).box(0.35, 3.2, Z1 - Z0, X1, PF, (Z0 + Z1) / 2, W);
   for (let x = X0 + 1; x < X1; x += 1.1) k.box(0.12, HT - PF, 0.1, x, PF, Z0 + 0.22, 0xcfc7b5);
+  yield;
   // gable roof: closed on the left, open trusses on the right to look inside
   const zc = (Z0 + Z1) / 2, hw = (Z1 - Z0) / 2 + 0.8, rise = 2.9, ang = Math.atan2(rise, hw), len = Math.hypot(rise, hw), cut = -6;
   for (const s of [-1, 1]) {
@@ -159,10 +163,11 @@ function warehouse(root) {
     for (const s of [-1, 1]) k.bar([x, HT, zc + s * 5], [x, HT + rise * 0.53, zc + s * 5], 0.1, col).bar([x, HT, zc + s * 5], t, 0.1, col).box(0.3, HT - PF, 0.3, x, PF, s > 0 ? Z1 - 0.3 : Z0 + 0.4, col);
   }
   for (const f of [0, 0.5, 1]) for (const s of [-1, 1]) k.bar([cut, HT + rise * (1 - f), zc + s * f * hw * 0.93], [X1, HT + rise * (1 - f), zc + s * f * hw * 0.93], 0.11, C.steelD);
+  yield;
   // racking
   const q = rng(31);
   for (const z of [-25.2, -20.6, -16.2]) for (let b = 0; b < 8; b++) {
-    const x = -5 + b * 2.75;
+    const x = -5 + b * 2.75; yield;
     for (const s of [-0.55, 0.55]) k.box(0.1, 5.4, 0.1, x - 1.37, PF, z + s, C.blue).box(0.1, 5.4, 0.1, x + 1.37, PF, z + s, C.blue);
     for (let h = 0; h < 3; h++) {
       const y = PF + h * 1.75;
@@ -173,18 +178,20 @@ function warehouse(root) {
   [[-9, -4, 0], [-7.5, -4, 1], [-0.5, -3.6, 2], [8, -4.2, 0], [9.3, -4.2, 0], [15.6, -3.8, 1], [-16, -3.9, 2], [8.3, -10, 1], [0, -10, 0], [-1.4, -10, 2]].forEach((p) => V.pallet(k, p[0], PF, p[1], p[2]));
   V.worker(k, 1.6, PF, -3.2); V.worker(k, 6.9, PF, -2.7, C.blue); V.worker(k, -13.6, PF, -3); V.worker(k, 13.8, PF, -3.1, C.blue); V.worker(k, 6.6, PF, -11);
   for (let i = 0; i < 5; i++) k.box(0.9, 0.23 * (i + 1), 0.34, 17.6, 0, 0.3 - i * 0.34, C.concrete);
-  const o = k.build();
+  yield; const o = yield* k.pieces();
   o.add(plate(8.2, -13.9, 0, Z1 + 0.25)); o.children.at(-1).position.y = 0; root.add(o);
+  yield;
   // big logo board on the closed roof side of the front wall
   o.children.at(-1).position.set(-23.0 + 7, 8.2, Z1 + 0.3);
   const post = new Kit(); post.box(0.2, 3, 0.2, -19, 6.8, Z1 + 0.1, C.dark).box(0.2, 3, 0.2, -13, 6.8, Z1 + 0.1, C.dark); root.add(post.build());
 }
 
-function yard(root) {
+function* yard(root) {
   const k = new Kit();
   k.rbox(88, 0.16, 57, 0, -0.06, -2.5, 0xddd6c8, 0.06);
   for (const x of [-24, -16, -8, 0, 8, 16]) k.box(0.16, 0.02, 12, x, 0.1, 5.2, 0xf8f6f0);
   for (let x = -40; x < 40; x += 5) k.box(2.4, 0.02, 0.16, x, 0.1, 18.5 + 4, 0xf0b323);
+  yield;
   // boundary wall and gate
   const wall = (x, z, w, d) => { k.box(w, 1.5, d, x, 0, z, 0xeae3d4).box(w + 0.12, 0.14, d + 0.12, x, 1.5, z, C.rust); };
   wall(0, 26, 88, 0.35); wall(-44, -2.5, 0.35, 57); wall(0, -31, 88, 0.35); wall(44, -9, 0.35, 44); wall(44, 25, 0.35, 2);
@@ -192,61 +199,72 @@ function yard(root) {
   k.rbox(0.9, 1.7, 12.6, 44, 6.0, 18.5, C.white, 0.08);
   k.rbox(3, 2.6, 3, 40.4, 0, 10.5, C.white, 0.08).rbox(3.6, 0.22, 3.6, 40.4, 2.6, 10.5, C.rust, 0.05).pane(1.8, 0.9, 0.05, 40.4, 1.2, 12.02).pane(0.05, 0.9, 1.8, 41.92, 1.2, 10.5);
   k.bar([41, 1.1, 13.6], [41, 7.5, 15.4], 0.14, C.red);
+  yield;
   // office
   k.rbox(13, 3.4, 10, 32.5, 0, -21, C.white, 0.08).rbox(13, 3.3, 10, 32.5, 3.5, -21, C.white, 0.08).rbox(13.8, 0.35, 10.8, 32.5, 6.9, -21, 0xd9d3c5, 0.06).rbox(13.5, 0.22, 10.5, 32.5, 3.36, -21, C.rust, 0.04);
   for (const y of [0.9, 4.4]) { for (let i = 0; i < 5; i++) if (!(y < 1 && i === 2)) k.pane(1.9, 1.6, 0.08, 27.7 + i * 2.4, y, -15.97); for (let i = 0; i < 4; i++) k.pane(0.08, 1.6, 1.7, 39.03, y, -24.6 + i * 2.4); }
   k.pane(1.9, 2.5, 0.1, 32.5, 0.1, -15.96).rbox(3.4, 0.2, 2.2, 32.5, 2.8, -15, C.rust, 0.05).cyl(0.06, 0.06, 2.8, 31, 1.4, -14.1, C.dark).cyl(0.06, 0.06, 2.8, 34, 1.4, -14.1, C.dark);
   k.rbox(1.6, 1, 1.6, 29, 7.2, -23, C.steel, 0.1).cyl(0.8, 0.8, 1.5, 36.5, 8, -23, 0x3d4247, "y", 24);
+  yield;
   // containers
   const box = (c, x, y, z, L = 6.06) => k.corrugated(L, 2.55, 2.44, x, y, z, c, c === C.rust ? C.rustD : undefined);
   box(C.rust, 30, 0.1, -7.5); box(C.steelD, 36.4, 0.1, -7.5); box(C.green, 30, 2.66, -7.5); box(C.rust, 33.2, 0.1, -4.6, 12.2); box(0x4d6a86, 36.2, 0.1, -1.7); box(C.rust, 29.9, 0.1, -1.7);
+  yield;
   // loose goods and people
   [[-34, -14, 1], [-32.6, -14, 1], [-34, -12.4, 1], [-34, -8, 2], [-32.6, -8, 2], [-34, -5, 0], [22, -8, 0], [22, -6.5, 0], [23.4, -8, 2]].forEach((p) => V.pallet(k, p[0], 0.1, p[1], p[2]));
   for (let i = 0; i < 18; i++) k.cyl(0.3, 0.3, 0.92, -38 + (i % 6) * 0.68, 0.56, -18 + Math.floor(i / 6) * 0.68, C.blue, "y", 16);
   V.worker(k, 7.4, 0.1, 5.6); V.worker(k, 21, 0.1, 9, C.blue); V.worker(k, -7.9, 0.1, 8.5); V.worker(k, -29, 0.1, -6); V.worker(k, 40.4, 0.1, 13, C.blue); V.worker(k, 32.6, 0.1, -12.6, C.white); V.worker(k, 33.5, 0.1, -12.2, C.steelD);
-  const o = k.build(); root.add(o);
+  yield; const o = yield* k.pieces(); root.add(o);
   o.add(plate(4.2, 33.2, 1.5, -3.36), plate(3.2, 29.9, 1.4, -0.46), plate(5, 32.5, 5.6, -15.86));
   o.children.at(-1).scale.setScalar(0.72); o.children.at(-1).position.y = 7.9;
   const g1 = sign("OMKARA TRANSPORT", 10, 1.15, "#ffffff", "#e10a0a"); g1.position.set(44.5, 6.86, 18.5); g1.rotation.y = Math.PI / 2; root.add(g1);
   for (const [x, z, w, d] of [[-4, -14, 52, 32], [32.5, -21, 18, 15], [33, -4.6, 17, 12]]) { const c = contact(w, d, 0.42); c.position.set(x, 0.12, z); root.add(c); }
   const place = (v, x, z, r) => { v.position.set(x, 0.1, z); v.rotation.y = r; root.add(v); };
   const S = -Math.PI / 2;
-  place(V.boxTruck(C.rust, C.red), -20, 4, S); place(V.openTruck("drums"), -12, 3.4, S); place(V.lcv(), 12, 1.1, S);
+  yield; place(V.boxTruck(C.rust, C.red), -20, 4, S); yield; place(V.openTruck("drums"), -12, 3.4, S); yield; place(V.lcv(), 12, 1.1, S); yield;
   place(V.containerTruck(C.green), -30, 11.5, 0.0); place(V.openTruck("tarp", C.teal), 24, 9.4, Math.PI);
   place(V.car(), 27, -11.6, S); place(V.car(0x8d3b2a), 37.4, -11.8, S);
 }
 
-function countryside(root) {
+function* countryside(root) {
   const k = new Kit(), q = rng(77), free = (x, z, r) => roadDist(x, z) > 15 + r && farDist(x, z) > 8 + r && !(x > 500 - r && z < 66 + r) && Math.abs(x - riverX(z)) > RW + 3 + r && !(x > -52 - r && x < 52 + r && z > -38 - r && z < 30 + r) && !(x > 40 && x < 116 && z > 8 - r && z < 40);
   const placed = [], clear = (x, z, r) => placed.every((p) => Math.hypot(p[0] - x, p[1] - z) > p[2] + r);
+  yield;
   // contour-cut hills, like layered card on an architect's model
-  [[96, -100, 40, 6], [186, -118, 56, 9], [262, -96, 32, 5], [402, -112, 44, 8], [20, -108, 40, 5], [-76, -126, 50, 7], [-120, -10, 40, 4], [290, -170, 56, 8], [90, -184, 70, 10], [410, -190, 44, 9], [700, 168, 60, 7], [860, 190, 70, 9]].forEach(([x, z, r, n], i) => {
+  for (const [i, [x, z, r, n]] of [[96, -100, 40, 6], [186, -118, 56, 9], [262, -96, 32, 5], [402, -112, 44, 8], [20, -108, 40, 5], [-76, -126, 50, 7], [-120, -10, 40, 4], [290, -170, 56, 8], [90, -184, 70, 10], [410, -190, 44, 9], [700, 168, 60, 7], [860, 190, 70, 9]].entries()) {
+    yield;
     placed.push([x, z, r]);
     for (let j = 0; j < n; j++) {
       const t = j / n, col = new THREE.Color(0xb9c19c).lerp(new THREE.Color(0xe9e3cf), t).getHex();
       slab(k, blob(r * (1 - t * 0.86), 13 + i * 7, 0.72), 1.5, x + j * 0.8, j * 1.5, z - j * 0.5, col);
     }
-  });
+  }
+  yield;
   // fields
   for (let i = 0, n = 0; i < 900 && n < 70; i++) {
+    if (i % 40 === 39) yield;
     const x = -160 + q() * 760, z = -120 + q() * 270, w = 18 + q() * 20, d = 13 + q() * 13, r = Math.hypot(w, d) / 2;
     if (!free(x, z, r) || !clear(x, z, r)) continue;
-    placed.push([x, z, r]); n++;
+    placed.push([x, z, r]); n++; yield;
     const c = [C.sage, C.field, C.earth, 0xc3cb9f, 0xd8cd9b][Math.floor(q() * 5)], dk = new THREE.Color(c).multiplyScalar(0.86).getHex(), ry = (q() - 0.5) * 0.5, cs = Math.cos(ry), sn = Math.sin(ry);
     k.box(w, 0.2, d, x, 0, z, c, [0, ry, 0]);
     for (let j = -d / 2 + 0.8; j < d / 2; j += 1.35) k.box(w - 1, 0.12, 0.42, x + j * sn, 0.2, z + j * cs, dk, [0, ry, 0]);
   }
+  yield;
   // villages
   for (const [cx, cz] of [[236, 46], [282, -22], [368, 62], [140, 72], [450, 72]]) for (let i = 0; i < 14; i++) {
+    if (i % 5 === 0) yield;
     const x = cx + (q() - 0.5) * 34, z = cz + (q() - 0.5) * 24, w = 4 + q() * 4, d = 4 + q() * 3, h = 2.8 + Math.floor(q() * 2.4) * 2.6;
     if (!free(x, z, 5) || !clear(x, z, 4)) continue;
     placed.push([x, z, 5]);
     k.box(w, h, d, x, 0, z, [C.white, C.cream, 0xe8cdb0, 0xd9dfdc][i % 4]).box(w + 0.3, 0.35, d + 0.3, x, h, z, 0xd9d3c5).box(1.4, 1.2, 1.4, x + w * 0.2, h + 0.3, z, i % 3 ? 0x3d4247 : C.white);
     k.pane(w * 0.6, 1, 0.06, x, 1.1, z + d / 2).pane(0.06, 1, d * 0.5, x + w / 2, 1.1, z);
   }
+  yield;
   // pylons
   let prev;
   for (let s = 40; s < HL; s += 62) {
+    yield;
     const p = at(s, 30); if (p.x < 60 || p.x > 500 || Math.abs(p.x - riverX(p.z)) < RW + 4) { continue; }
     const h = 17, c = 0xa3a8ab;
     for (const a of [-1, 1]) for (const b of [-1, 1]) k.bar([p.x + a * 1.7, 0, p.z + b * 1.7], [p.x + a * 0.25, h, p.z + b * 0.25], 0.14, c);
@@ -256,11 +274,12 @@ function countryside(root) {
     if (prev) arms.forEach((a, i) => { let l = prev[i]; for (let j = 1; j <= 8; j++) { const t = j / 8, n = [prev[i][0] + (a[0] - prev[i][0]) * t, prev[i][1] - 7 * t * (1 - t), prev[i][2] + (a[2] - prev[i][2]) * t]; k.bar(l, n, 0.035, 0x8c9092); l = n; } });
     prev = arms;
   }
-  root.add(k.build(true, 60));
+  root.add(yield* k.pieces(true, 60));
+  yield;
   // trees
   const list = [];
   const tree = (x, z, s, ok) => { if (ok || (free(x, z, 1.5) && clear(x, z, 0.5))) list.push([x, z, s]); };
-  for (let i = 0; i < 3600 && list.length < 760; i++) tree(-170 + q() * 1120, -130 + q() * 290, 0.75 + q() * 0.75);
+  for (let i = 0; i < 3600 && list.length < 760; i++) { tree(-170 + q() * 1120, -130 + q() * 290, 0.75 + q() * 0.75); if (i % 80 === 79) yield; }
   for (let s = 0; s < HL; s += 8.5) for (const o of [-17, 17]) { const p = at(s + q() * 4, o + (q() - 0.5) * 2.5); if ((p.x < 520 || o < 0)) tree(p.x, p.z, 0.8 + q() * 0.5); }
   [[-40, 22], [-34, 23], [-26, 23.4], [-18, 23], [-10, 23.6], [22, -26], [24, -14], [41, -28], [41, -15], [41.4, 4], [-41, -26], [-41, -20], [-41, -2], [-41, 6], [22, 24], [30, 23.6], [36, 23.8]].forEach((p) => tree(p[0], p[1], 0.85 + q() * 0.4, true));
   const crown = new THREE.SphereGeometry(1, 12, 8), a = crown.attributes.position;
@@ -335,7 +354,8 @@ const DEPART = 0.2;
 LEAD.forEach((k, i) => (k[1] = i ? routeS(k[1]) : S0));
 const leadS = (p) => key(p, 1, LEAD);
 
-export function createWorld(reflect) {
+/** The whole world, built in small steps; the port and the closing scene come later, one by one (parts). */
+export function* worldParts() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(PAPER);
   scene.fog = new THREE.Fog(PAPER, 200, 500);
@@ -343,30 +363,31 @@ export function createWorld(reflect) {
   sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); sun.shadow.radius = 2.2; sun.shadow.normalBias = 0.05; sun.shadow.bias = -0.0003; sun.shadow.intensity = 0.82;
   scene.add(hemi, sun, sun.target);
 
-  scene.add(ground(), roads());
-  yard(scene); warehouse(scene); countryside(scene);
+  scene.add(ground()); yield; scene.add(yield* roads()); yield;
+  yield* yard(scene); yield* warehouse(scene); yield* countryside(scene);
   let ts = 0; while (at(ts).x < 176) ts++;
-  toll(scene, ts);
+  yield; toll(scene, ts); yield;
 
   const gs = routeS(603), gp = routeAt(gs, 0, 0.1), gq = routeAt(gs + 2, 0, 0.1);
   const CZ = 6000;
   let port, closing;
-  // the yard and road come first; the rest is built after the page is showing
-  const build = {
-    port: () => (port = createPort(scene, { p: gp, r: Math.atan2(-(gq.z - gp.z), gq.x - gp.x) })).update(0),
-    closing: () => { closing = createClosing(CZ, copy); scene.add(closing.group); },
+  // the yard and road come first; these are built while the page is already showing
+  const parts = {
+    *port() { const g = new THREE.Group(); port = yield* portParts(g, { p: gp, r: Math.atan2(-(gq.z - gp.z), gq.x - gp.x) }); port.update(0); return g; },
+    *closing() { closing = yield* closingParts(CZ, copy); return closing.group; },
   };
-  const need = (n) => { if (!build[n]) return; const f = build[n]; delete build[n]; f(); zone = ""; reflect(scene); };
+  const ready = {}, show = (n, g) => { scene.add(g); ready[n] = true; zone = ""; };
 
   const lead = copy("box"), fork = V.forklift(), fork2 = V.forklift();
   const take = (n) => { const v = copy(n); scene.add(v); return v; };
+  for (const n of ["cont", "tarp", "lcv", "box", "drums", "car", "blue", "low", "car2"]) { copy(n); yield; }
   scene.add(lead, fork, fork2);
   // travelling with the lead truck: two ahead on its route, others behind on the highway
   const ahead = [take("cont"), take("tarp")], behind = [take("cont"), take("lcv"), take("box"), take("drums"), take("cont")];
   const oncoming = ["cont", "lcv", "box", "car", "drums", "blue", "low", "car2", "box", "tarp", "cont", "lcv", "box", "car", "cont", "drums"].map(take);
   const distant = ["box", "cont", "tarp", "lcv", "box", "blue", "drums", "cont", "box", "car2"].map(take);
   // the machine: pulling truck, trailer, pushing truck, escort cars front and rear
-  const machine = V.machineTrailer(), pull = V.heavyTractor(C.red), push = V.heavyTractor(C.teal), escorts = [V.car(C.white), V.car(C.white)];
+  yield; const machine = V.machineTrailer(); yield; const pull = V.heavyTractor(C.red), push = V.heavyTractor(C.teal), escorts = [V.car(C.white), V.car(C.white)];
   const lampMat = new THREE.MeshBasicMaterial({ color: 0xff8a1f });
   escorts.forEach((e) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 1.1), lampMat); l.position.set(-0.4, 1.64, 0); e.add(l); const b = sign("OVERSIZE LOAD", 1.5, 0.42, "#f0b323", "#25262b"); b.position.set(-1.5, 1.7, 0); b.rotation.y = -Math.PI / 2; b.scale.z = 0.5; e.add(b); });
   scene.add(machine, pull, push, ...escorts);
@@ -384,12 +405,11 @@ export function createWorld(reflect) {
   function update(p, time, camera, aspect) {
     // 0 to 1 is the journey; above 1 is the closing scene at the end of the page
     const z = p > 1 ? "close" : "world";
-    if (z === "close") need("closing"); else if (p > 0.6) need("port");
     if (zone !== z) {
       zone = z; for (const c of scene.children) if (!c.isLight && c !== sun.target) c.visible = z === (c === closing?.group ? "close" : "world");
       sun.color.setHex(z === "close" ? 0xffe2b8 : 0xfff5e6);
     }
-    if (z === "close") closing.update(p - 1); else world(p, time);
+    if (z === "close") closing?.update(p - 1); else world(p, time);
     view(p, camera, aspect);
   }
   function world(p, time) {
@@ -403,7 +423,7 @@ export function createWorld(reflect) {
     lampMat.color.setHex(time * 2.4 % 1 < 0.5 ? 0xff8a1f : 0xffd9a0);
     oncoming.forEach((o, i) => { const L = HL - 40; ride(o, at, L + 20 - ((time * 11 + i * (L / oncoming.length)) % L), i % 2 ? -FAST - 0.1 : -LANE, -1); });
     distant.forEach((o, i) => { const L = B2L - 40, d = i % 2 ? 1 : -1, q = (time * (d > 0 ? 9 : 10) + i * (L / distant.length)) % L; ride(o, far, d > 0 ? 20 + q : L + 20 - q, d * 2.1, d); });
-    if (p > 0.5 && port) port.update(time);
+    if (p > 0.5 && ready.port) port.update(time);
 
     // forklifts: out with a pallet, back empty
     const cyc = (f, x, z0, z1, off, per) => {
@@ -443,5 +463,5 @@ export function createWorld(reflect) {
     sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
   }
   const lowShadow = () => { sun.shadow.mapSize.set(1536, 1536); sun.shadow.map?.dispose(); sun.shadow.map = null; };
-  return { scene, update, lowShadow, need, left: () => Object.keys(build) };
+  return { scene, update, lowShadow, parts, show, ready };
 }

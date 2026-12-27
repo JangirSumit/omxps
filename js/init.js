@@ -3,15 +3,13 @@
  *
  * Renders the shared header, full-screen menu, journey rail, footer,
  * membership block and closing call-to-action into each page, builds the
- * photo galleries, and wires the lightbox, enquiry form and office map.
- * Animations live in js/motion.js; illustrated scenes in js/scenes.js.
+ * photo galleries, and wires the lightbox, enquiry form and branch finder.
+ * Animations live in js/motion.js; the moving miniatures in js/world.js (home
+ * page) and js/mini.js (inner pages), both built from world-src/.
  */
-/* extra: left out of the header bar on narrower desktops, where there is no
-   room; always in the full-screen menu and the footer. */
 var NAV_LINKS = [
   { href: "index.html", label: "Home", page: "home" },
   { href: "services.html", label: "Services", page: "services" },
-  { href: "odc-projects.html", label: "ODC Projects", page: "odc", extra: true },
   { href: "gallery.html", label: "Gallery", page: "gallery" },
   { href: "offices.html", label: "Our Offices", page: "offices" },
   { href: "about.html", label: "About Us", page: "about" },
@@ -37,8 +35,6 @@ var CONTACT = {
 var STRINGS = {
   skip: "Skip to content",
   home: "Omkara Transport home",
-  quote: "Get a Quote",
-  quoteLower: "Get a quote",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   tagline: "The Professional Carriers with Personal Care",
@@ -63,15 +59,7 @@ var STRINGS = {
   call: "Call",
   newTab: " (opens in a new tab)",
   greeting: CONTACT.whatsappGreeting,
-  greetingFor: function (svc) {
-    return `Hello Omkara Transport, I would like a quote for ${svc}.`;
-  },
   greetingTrack: "Hello Omkara Transport, I would like a status update on my consignment. LR/GR number: ",
-  odc: "Over Dimension Consignment",
-  odcAlt: "Over dimension consignment moved by Omkara Transport",
-  openPhoto: function (n) {
-    return `Open gallery photo ${n}`;
-  },
   viewer: "Image viewer",
   closeViewer: "Close image viewer",
   prevImage: "Previous image",
@@ -181,22 +169,26 @@ function boot() {
   var footer = document.querySelector(".page-footer");
   if (footer) footer.innerHTML = getFooterBar();
   replaceWithHtml(".page-membership", getMembership());
-  replaceWithHtml(".page-cta", getCallToAction());
+  var cta = document.querySelector(".page-cta");
+  if (cta) replaceWithHtml(".page-cta", getCallToAction(cta.getAttribute("data-cta")));
   appendHtml("body", getQuickContact());
-  renderGalleryImages();
   renderHomeScreenGallery();
 
-  if (window.OmkaraScenes) window.OmkaraScenes.mountAll();
   initMenu();
   initQuickContact();
   initLightbox();
+  initGallery();
   initEnquiryForm();
+  initMap();
   initTrackForm();
   initCareersForm();
-  initClosingScene();
+  initWorld();
+  initMiniatures();
+  initCrew();
   initDaylight();
   initWhatsappLinks();
-  initOfficeMap();
+  initOffices();
+  initJourney();
   initFleetNav();
   initVideo();
   initRoadClip();
@@ -216,8 +208,7 @@ function getNavBar() {
   var page = currentPage();
   var links = NAV_LINKS.map(function (l) {
     var on = l.page === page;
-    var cls = [on && "on", l.extra && "nav-x"].filter(Boolean).join(" ");
-    return `<a href="${l.href}"${cls ? ` class="${cls}"` : ""}${on ? ' aria-current="page"' : ""}><span>${l.label}</span></a>`;
+    return `<a href="${l.href}"${on ? ' class="on" aria-current="page"' : ""}><span>${l.label}</span></a>`;
   }).join("");
   var menuLinks = NAV_LINKS.map(function (l, i) {
     var on = l.page === page;
@@ -232,7 +223,6 @@ function getNavBar() {
         <img src="./content/web/logo-omkara-header.png" alt="Omkara Transport Pvt. Ltd. — The Professional Carrier With Personal Care" width="330" height="106" />
       </a>
       <nav class="hnav" aria-label="Main">${links}</nav>
-      <a href="contact.html#enquiry" class="hcta"><span>${t("quote")}</span>${ARROW}</a>
       <button type="button" class="burger" aria-expanded="false" aria-controls="nav-mobile" aria-label="${t("openMenu")}"><span></span><span></span></button>
     </div>
   </header>
@@ -253,10 +243,8 @@ function getFooterBar() {
   var connect = NAV_LINKS.concat(FOOTER_LINKS).map(function (l) {
     return `<li><a href="${l.href}">${l.label}</a></li>`;
   }).join("");
-  var tag = `<span class="serif">${t("tagline")}</span><i aria-hidden="true">✦</i>`;
-
   return `
-  <div class="foot-marq" aria-hidden="true"><div>${tag}${tag}${tag}${tag}</div></div>
+  <div class="wrap"><p class="foot-tag serif">${t("tagline")}.</p></div>
   <div class="wrap foot-grid">
     <div class="foot-about">
       <a href="index.html" class="logo-plate big" aria-label="${t("home")}">
@@ -272,8 +260,8 @@ function getFooterBar() {
     </nav>
     <div class="foot-col foot-hq">
       <h2 class="foot-h">${t("footHq")}</h2>
-      <p><b>Omkara Transport P Ltd</b><br />${t("tagline")}</p>
       <address>
+        <b>Omkara Transport P Ltd</b><br />
         Head Office:-660, Sanjay Enclave,<br />Opp. G.T.K. Depot, G.T. Karnal Road, Delhi-33
       </address>
       <p class="foot-tel">
@@ -316,7 +304,7 @@ function getMembership() {
     })
     .join("");
   return `
-  <section class="sec sec-paper members" data-label="${t("membership")}">
+  <section class="sec sec-sand members" data-label="${t("membership")}">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker" data-fade>${t("associations")}</p>
@@ -327,55 +315,131 @@ function getMembership() {
   </section>`;
 }
 
-function getCallToAction() {
-  return `
-  <section class="cta-day" data-day data-label="${t("ctaLabel")}">
-    <div class="cta-stick">
-    <picture class="day-pic"><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/closing-phone.avif" /><source type="image/avif" srcset="./content/web/world/closing-wide.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/closing-phone.jpg" /><img src="./content/web/world/closing-wide.jpg" alt="" width="1800" height="1013" loading="lazy" decoding="async" /></picture>
-    <div class="cta-in wrap">
+/* Closing section. kind: "" the moving miniature, "still" the same scene as a
+   still picture (Track, Careers), "text" words and buttons only (Gallery). */
+function getCallToAction(kind) {
+  var words = `
       <h2 class="cta-h">
         <span class="disp" data-split>${t("cta1")}</span>
         <span class="serif" data-split data-delay="0.15">${t("cta2")}</span>
       </h2>
       <p class="cta-p" data-fade>${t("ctaP")}</p>
       <div class="cta-actions" data-fade data-delay="0.15">
-        <a class="btn btn-red mag" href="contact.html#enquiry"><span>${t("quoteLower")}</span>${ARROW}</a>
-        <a class="btn btn-outline" href="tel:+91-9350154841">+91-9350154841</a>
+        <a class="btn btn-red mag" href="tel:+919350154841"><span>Call +91-9350154841</span></a>
         <a class="btn btn-outline" href="mailto:md@omkaratransport.com">md@omkaratransport.com</a>
-      </div>
-    </div>
+      </div>`;
+  if (kind === "text") {
+    return `<section class="sec sec-paper cta-text" data-label="${t("ctaLabel")}"><div class="wrap">${words}</div></section>`;
+  }
+  return `
+  <section class="cta-day" data-day data-label="${t("ctaLabel")}">
+    <div class="cta-stick">
+    <picture class="day-pic"><source type="image/avif" media="(max-width: 600px)" srcset="./content/web/world/closing-phone.avif" /><source type="image/avif" srcset="./content/web/world/closing-wide.avif" /><source media="(max-width: 600px)" srcset="./content/web/world/closing-phone.jpg" /><img src="./content/web/world/closing-wide.jpg" alt="" width="1800" height="1013" loading="lazy" decoding="async" />${kind === "still" ? "" : '<canvas data-closing data-mini aria-hidden="true"></canvas>'}</picture>
+    <div class="cta-in wrap">${words}</div>
     </div>
   </section>`;
 }
 
-/* The closing picture comes alive as on the home page: js/mini.js draws the moving
-   scene over it. The script is fetched only when the visitor gets near. The picture
-   stays with reduced motion or without 3D. */
-function initClosingScene() {
+/* Home. Laptops load the 3D world (js/world.js). Phones, tablets and devices
+   without 3D get the same journey in pictures: each one glides a little with the
+   scroll and gives way to the next, and nothing heavy is loaded. js/world.js
+   calls back with "worldpics" if the graphics chip gives up. */
+function initWorld() {
   var root = document.documentElement;
-  var pics = document.querySelectorAll(".day-pic");
-  if (!pics.length || !root.classList.contains("motion") || !("IntersectionObserver" in window)) return;
-  var gl = null;
-  try {
-    gl = document.createElement("canvas").getContext("webgl2");
-  } catch (e) {}
-  if (!gl) return;
-  var ext = gl.getExtension("WEBGL_lose_context");
-  if (ext) ext.loseContext();
-  function unpin() {
-    Array.prototype.forEach.call(document.querySelectorAll(".cta-day.pin"), function (s) {
-      s.classList.remove("pin");
+  var home = document.getElementById("home");
+  if (!home) return;
+  var started = false;
+  function pictures() {
+    if (started) return;
+    started = true;
+    root.classList.remove("world-on", "world-ready", "closing-ready");
+    root.classList.add("world-pics");
+    var stage = document.getElementById("stage");
+    var pics = [stage.querySelector(".w-still")].concat(Array.prototype.slice.call(stage.querySelectorAll(".w-pic")));
+    var texts = Array.prototype.slice.call(stage.querySelectorAll("[data-panel]"));
+    var marks = Array.prototype.slice.call(stage.querySelectorAll(".w-marks a"));
+    var n = pics.length;
+    var asked = false;
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function show(el, o, move) {
+      var key = o.toFixed(3) + move;
+      if (el.shown === key) return;
+      el.shown = key;
+      el.style.opacity = o;
+      el.style.visibility = o ? "visible" : "hidden";
+      el.style.transform = move;
+    }
+    function draw() {
+      asked = false;
+      var b = home.getBoundingClientRect();
+      if (b.bottom < 0) return;
+      var t = clamp(-b.top / Math.max(1, b.height - window.innerHeight)) * (n - 0.35);
+      var on = Math.min(n - 1, Math.floor(t + 0.12));
+      pics.forEach(function (el, i) {
+        var o = i ? clamp((t - i + 0.22) / 0.3) : 1;
+        // the next picture covers this one completely: no need to paint it
+        if (t - i > 1.1) o = 0;
+        show(el, o, "scale(" + (1.02 + 0.1 * clamp((t - i + 0.22) / 1.3)).toFixed(4) + ")");
+        // fetch the next picture a little early
+        if (i && t > i - 1.6 && !el.asked) { el.asked = true; el.querySelector("img").loading = "eager"; }
+      });
+      texts.forEach(function (el, i) {
+        var o = (i ? clamp((t - i - 0.02) / 0.16) : 1) * (i < n - 1 ? clamp((i + 0.8 - t) / 0.16) : 1);
+        show(el, o, "translateY(" + ((t - i < 0.4 ? 1 - o : o - 1) * 22).toFixed(1) + "px)");
+        el.inert = o < 0.4;
+      });
+      marks.forEach(function (m, i) {
+        m.classList.toggle("on", i === on);
+        if (i === on) m.setAttribute("aria-current", "step"); else m.removeAttribute("aria-current");
+      });
+    }
+    function ask() { if (!asked) { asked = true; requestAnimationFrame(draw); } }
+    marks.forEach(function (m, i) {
+      m.addEventListener("click", function (e) {
+        e.preventDefault();
+        var top = home.offsetTop + ((i ? i + 0.35 : 0) / (n - 0.35)) * (home.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: top, behavior: "smooth" });
+      });
     });
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    draw();
   }
-  Array.prototype.forEach.call(pics, function (pic) {
-    var c = document.createElement("canvas");
-    c.setAttribute("data-closing", "");
-    c.setAttribute("aria-hidden", "true");
-    pic.appendChild(c);
-    var sec = pic.closest(".cta-day");
-    if (sec) sec.classList.add("pin");
-  });
-  if (document.querySelector('script[src="js/mini.js"]')) return;
+  window.addEventListener("worldpics", pictures);
+  if (root.classList.contains("world-pics")) return pictures();
+  if (!root.classList.contains("world-on")) return;
+  if ((navigator.connection && navigator.connection.saveData) || !hasWebGL()) return pictures();
+  var s = document.createElement("script");
+  s.src = "js/world.js";
+  s.async = true;
+  s.onerror = pictures;
+  document.body.appendChild(s);
+}
+function hasWebGL() {
+  try {
+    var gl = document.createElement("canvas").getContext("webgl2");
+    var ext = gl && gl.getExtension("WEBGL_lose_context");
+    if (ext) ext.loseContext();
+    return !!gl;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* The miniatures of the inner pages: <canvas data-mini data-...>. js/mini.js is
+   fetched only when the visitor gets near one, and only where it will be used:
+   not on phones and small tablets, with reduced motion or data saving, or
+   without 3D support. There the still pictures stay. html.live marks pages
+   where the scenes may run, so sections can make room for them. */
+function initMiniatures() {
+  var root = document.documentElement;
+  var all = document.querySelectorAll("canvas[data-mini]");
+  if (!all.length || currentPage() === "home") return;
+  var saver = navigator.connection && navigator.connection.saveData;
+  root.classList.remove("live"); // set early by pages that open with a scene
+  if (saver || !root.classList.contains("motion") || !window.matchMedia("(min-width: 901px) and (min-height: 560px)").matches || !("IntersectionObserver" in window)) return;
+  if (!hasWebGL()) return;
+  root.classList.add("live");
   var io = new IntersectionObserver(
     function (entries) {
       if (!entries.some(function (e) { return e.isIntersecting; })) return;
@@ -383,13 +447,13 @@ function initClosingScene() {
       var s = document.createElement("script");
       s.src = "js/mini.js";
       s.async = true;
-      s.onerror = unpin;
+      s.onerror = function () { root.classList.remove("live"); };
       document.body.appendChild(s);
     },
     { rootMargin: "250% 0px" }
   );
-  Array.prototype.forEach.call(pics, function (pic) {
-    io.observe(pic);
+  Array.prototype.forEach.call(all, function (c) {
+    io.observe(c.closest("section") || c);
   });
 }
 
@@ -399,8 +463,11 @@ var ICON_PHONE =
 
 function initQuickContact() {
   var root = document.documentElement;
+  var finder = document.querySelector(".finder");
   function update() {
-    root.classList.toggle("qc-on", window.scrollY > 320);
+    // Offices on wide screens: the address card with its Call button is in that corner first
+    var from = finder && window.innerWidth > 900 ? finder.offsetHeight - window.innerHeight + 110 : 320;
+    root.classList.toggle("qc-on", window.scrollY > Math.max(320, from));
   }
   update();
   window.addEventListener("scroll", update, { passive: true });
@@ -416,8 +483,7 @@ function quickContactGreeting() {
   if (currentPage() === "track") {
     return t("greetingTrack");
   }
-  var file = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-  return file === "odc-projects.html" ? t("greetingFor", "Heavy Lift & ODC") : t("greeting");
+  return t("greeting");
 }
 
 function getQuickContact() {
@@ -429,7 +495,8 @@ function getQuickContact() {
 }
 
 /* ---------- Galleries ---------- */
-/* Originals stay in content/gallery; the site serves lighter copies from
+/* The full-size originals are kept outside the website, in
+   ../omxps-photo-originals/content/gallery. The site serves lighter copies from
    content/web/gallery (full size for the lightbox, thumb/ for the grid). */
 function webImage(folder, file, thumb) {
   var name = file.replace(/\.[a-z]+$/i, ".jpg");
@@ -448,101 +515,89 @@ function picture(src, imgAttrs) {
   return avif ? `<picture><source type="image/avif" srcset="${avif}" />${img}</picture>` : img;
 }
 
-/* Thumbnail sizes (width, height), so the grid keeps its shape while photos
-   load. ODC: in photo order. Random: keyed by file number, because some
-   numbers were removed. Update these if gallery photos change. */
-var THUMB_SIZES = {
-  ODC: [[720,540],[720,540],[324,720],[324,720],[720,324],[324,720],[324,720],[324,720],[720,324],[540,720],[540,720],[720,540],[720,540],[540,720],[540,720],[540,720],[540,720],[720,540],[720,540]],
-  Random: {1:[720,290],2:[349,720],3:[349,720],4:[349,720],5:[349,720],6:[349,720],7:[349,720],8:[349,720],9:[720,291],15:[720,291],16:[720,291],17:[349,720],22:[720,480],23:[720,495],24:[405,720]},
-};
-
-/* "Others" photos shown on the gallery page, in display order (file numbers
-   in content/web/gallery/Random; 10-14 and 18-21 were taken out). */
-var RANDOM_PHOTOS = [22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 24, 15, 16, 17, 23];
-
-function sizeAttrs(folder, n) {
-  var sizes = THUMB_SIZES[folder];
-  var wh = sizes && (Array.isArray(sizes) ? sizes[n - 1] : sizes[n]);
-  return wh ? `width="${wh[0]}" height="${wh[1]}"` : "";
-}
-
-/* n is the position shown to visitors; fileN (optional) the photo's file
-   number when it differs. */
-function galleryItem(folder, file, n, total, group, caption, fileN) {
-  var full = webImage(folder, file, false);
-  var src = webImage(folder, file, true);
-  return `
-    <figure class="gal-item" data-fade data-delay="${((n - 1) % 3) * 0.08}">
-      <a href="${full}" class="gal-link" data-lightbox="${group}" data-caption="${caption} · ${n} of ${total}" aria-label="Open ${caption} photo ${n} of ${total}">
-        ${picture(src, `alt="${caption} photo ${n} by Omkara Transport" ${sizeAttrs(folder, fileN || n)} loading="lazy" decoding="async"`)}
-      </a>
-    </figure>`;
-}
-
-function renderGalleryImages() {
-  if (!document.querySelector(".img-gallery-odc") && !document.querySelector(".img-gallery-random")) {
-    return;
-  }
-  renderODCImages();
-  renderRandomImages();
-  Array.prototype.forEach.call(document.querySelectorAll(".gal-loading"), function (el) {
-    el.remove();
-  });
-}
-
-function setText(selector, text) {
-  var el = document.querySelector(selector);
-  if (el) el.textContent = text;
-}
-
-function renderODCImages() {
-  var total = 19;
-  var odc = "";
-  for (let n = 1; n <= total; n++) {
-    odc += galleryItem("ODC", `ODC (${n}).jpeg`, n, total, "odc", "Over Dimension Consignment");
-  }
-  appendHtml(".img-gallery-odc .gal-grid", odc);
-  setText(".img-gallery-odc .gal-count", total + " photos");
-}
-
-function renderRandomImages() {
-  var total = RANDOM_PHOTOS.length;
-  var html = "";
-  RANDOM_PHOTOS.forEach(function (file, i) {
-    html += galleryItem("Random", `Random (${file}).jpg`, i + 1, total, "others", "Omkara on the road", file);
-  });
-  appendHtml(".img-gallery-random .gal-grid", html);
-  setText(".img-gallery-random .gal-count", total + " photos");
-}
+/* Home gallery: three of these photos, picked at random on each visit.
+   [folder, file number, description] */
+var HOME_PHOTOS = [
+  ["Random", 8, "Front of a truck with the OMKARA name above the cab"],
+  ["Random", 24, "OMKARA name and truck drawing painted on a white container"],
+  ["Random", 7, "Hand-painted cab of a container truck"],
+  ["ODC", 9, "Two silver pressure vessels standing on a yellow trailer deck"],
+  ["ODC", 18, "Blue-grey vessel hanging from an overhead crane in lifting slings"],
+  ["ODC", 13, "Orange truck with its load covered by a grey tarpaulin"],
+  ["ODC", 12, "Orange truck with a tall load under a yellow tarpaulin"],
+];
 
 function renderHomeScreenGallery() {
   var target = document.querySelector(".home-screen-gallery");
-  if (!target) {
-    return;
-  }
-
-  var randoms = [];
-  while (randoms.length != 3) {
-    var random = Math.floor(Math.random() * 19) + 1;
-    if (randoms.indexOf(random) < 0) {
-      randoms.push(random);
-    }
-  }
-
-  var gallery = randoms
-    .map(function (n, i) {
-      var full = webImage("ODC", `ODC (${n}).jpeg`, false);
-      var src = webImage("ODC", `ODC (${n}).jpeg`, true);
-      return `
-      <figure class="hg-item hg-${i + 1}">
-        <a href="${full}" class="hg-frame" data-reveal data-lightbox="home" data-caption="${t("odc")}" aria-label="${t("openPhoto", i + 1)}">
-          ${picture(src, `alt="${t("odcAlt")}" ${sizeAttrs("ODC", n)} data-zoom loading="lazy" decoding="async"`)}
+  if (!target) return;
+  var left = HOME_PHOTOS.slice();
+  var html = "";
+  for (var i = 1; i <= 3; i++) {
+    var p = left.splice(Math.floor(Math.random() * left.length), 1)[0];
+    var file = `${p[0]} (${p[1]}).jpg`;
+    html += `
+      <figure class="hg-item hg-${i}">
+        <a href="${webImage(p[0], file, false)}" class="hg-frame" data-reveal data-lightbox="home" data-caption="${p[2]}">
+          ${picture(webImage(p[0], file, true), `alt="${p[2]}" width="720" height="540" data-zoom loading="lazy" decoding="async"`)}
         </a>
       </figure>`;
-    })
-    .join("");
+  }
+  target.insertAdjacentHTML("beforeend", html);
+}
 
-  target.insertAdjacentHTML("beforeend", gallery);
+/* Gallery page: the buttons sort the photos into groups. Photos that stay
+   glide to their new place, so you see where each one went. The old
+   addresses gallery.html#ODC and #others open the matching group. */
+function initGallery() {
+  var grid = document.querySelector("[data-gallery]");
+  if (!grid) return;
+  var bar = document.querySelector(".gal-filter");
+  var status = document.querySelector("[data-gal-status]");
+  var items = Array.prototype.slice.call(grid.children);
+  var buttons = Array.prototype.slice.call(bar.querySelectorAll("[data-show]"));
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  bar.hidden = false;
+
+  function pick(kind, quiet) {
+    var glide = !quiet && !still.matches && grid.animate;
+    var from = items.map(function (el) {
+      return el.hidden || !glide ? null : el.getBoundingClientRect();
+    });
+    var shown = 0;
+    items.forEach(function (el) {
+      var k = el.dataset.kind;
+      el.hidden = kind !== "all" && k !== "card" && k !== kind;
+      if (!el.hidden && k !== "card") shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.show === kind));
+    });
+    if (!quiet) status.textContent = shown + " photos shown";
+    if (!glide) return;
+    var to = items.map(function (el) {
+      return el.hidden ? null : el.getBoundingClientRect();
+    });
+    items.forEach(function (el, i) {
+      if (!to[i] || to[i].top > window.innerHeight + 200) return;
+      var a = from[i];
+      el.animate(
+        a
+          ? [{ transform: `translate(${a.left - to[i].left}px, ${a.top - to[i].top}px)` }, { transform: "none" }]
+          : [{ transform: "scale(0.86)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+    });
+  }
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-show]");
+    if (b && b.getAttribute("aria-pressed") !== "true") pick(b.dataset.show);
+  });
+  function fromHash() {
+    var kind = { "#ODC": "heavy", "#others": "trucks" }[location.hash];
+    if (kind) pick(kind, true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 }
 
 /* ---------- Full-screen menu ---------- */
@@ -663,7 +718,7 @@ function initLightbox() {
     var thumb = a.querySelector("img");
     var my = ++token;
     var shift = Math.min(120, window.innerWidth * 0.2);
-    cap.textContent = a.dataset.caption || "";
+    cap.textContent = (a.dataset.caption || "") + (list.length > 1 ? " · " + (idx + 1) + " of " + list.length : "");
     box.classList.toggle("single", list.length < 2);
 
     if (dir && !img.hidden) {
@@ -700,7 +755,9 @@ function initLightbox() {
   function open(a) {
     clearTimeout(closeT);
     var group = a.dataset.lightbox;
-    list = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox="' + group + '"]'));
+    list = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox="' + group + '"]')).filter(function (x) {
+      return !x.closest("[hidden]"); // only the photos on show
+    });
     opener = a;
     show(list.indexOf(a), 0);
     box.hidden = false;
@@ -848,6 +905,27 @@ function initEnquiryForm() {
     if (val) form.querySelector(p[1]).value = val.slice(0, 300);
   });
 
+  // The two road signs above the form
+  var signs = form.querySelector(".signs");
+  var pair = Array.prototype.slice.call(form.querySelectorAll("[data-sign]")).map(function (b) {
+    return { sign: b, empty: b.textContent, field: document.getElementById(b.dataset.sign) };
+  });
+  function paint() {
+    pair.forEach(function (x) {
+      var city = x.field.value.trim();
+      x.sign.textContent = city || x.empty;
+      x.sign.style.fontSize = "";
+      var room = x.sign.parentNode.clientWidth - 16;
+      var wide = x.sign.scrollWidth;
+      if (wide > room) x.sign.style.fontSize = Math.max(9, (parseFloat(getComputedStyle(x.sign).fontSize) * room) / wide) + "px";
+    });
+    signs.classList.toggle("go", pair.every(function (x) { return x.field.value.trim().length > 2; }));
+  }
+  pair.forEach(function (x) {
+    x.field.addEventListener("input", paint);
+  });
+  paint();
+
   wireLeadForm(form, {
     noun: t("enquiryNoun"),
     sendLabel: t("sendEnquiry"),
@@ -884,6 +962,34 @@ function initEnquiryForm() {
     },
     sent: t("enquirySent"),
   });
+}
+
+/* The Google map takes a few seconds: it starts just before it comes into view, with a loading picture in its place. */
+function initMap() {
+  var box = document.querySelector("[data-map-frame]");
+  if (!box) return;
+  var frame = box.querySelector("iframe");
+  var note = box.querySelector("[data-map-wait] span");
+  function start() {
+    frame.addEventListener("load", function () {
+      box.classList.add("ready");
+      note.textContent = "";
+    });
+    frame.src = frame.dataset.src;
+    setTimeout(function () {
+      if (!box.classList.contains("ready")) note.textContent = "The map is slow today. Please use the Google Maps button.";
+    }, 12000);
+  }
+  if (!("IntersectionObserver" in window)) return start();
+  var io = new IntersectionObserver(
+    function (v) {
+      if (!v.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      start();
+    },
+    { rootMargin: "100% 0px" }
+  );
+  io.observe(box);
 }
 
 function initTrackForm() {
@@ -980,7 +1086,7 @@ function initCareersForm() {
   });
 }
 
-/* ---------- Home: header colours over the daylight scenes ---------- */
+/* ---------- Full-width scenes: the rail at the side steps aside ---------- */
 function initDaylight() {
   var scenes = document.querySelectorAll("[data-day]");
   if (!scenes.length || !("IntersectionObserver" in window)) return;
@@ -1220,26 +1326,281 @@ function initFleetNav() {
   });
 }
 
-/* ---------- Offices: cards and map pins highlight each other ---------- */
-function initOfficeMap() {
-  var map = document.querySelector(".net-map");
-  if (!map) return;
-  function mark(id) {
-    Array.prototype.forEach.call(map.querySelectorAll("[data-for]"), function (el) {
-      el.classList.toggle("is-active", el.getAttribute("data-for") === id);
+/* ---------- Careers: each role shows its people in the yard ---------- */
+function initCrew() {
+  var sec = document.querySelector(".crew");
+  if (!sec) return;
+  var canvas = sec.querySelector("canvas");
+  var roles = Array.prototype.slice.call(sec.querySelectorAll(".crew-role"));
+  // "Apply as a driver" also chooses the role in the form
+  sec.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-apply]");
+    var select = document.getElementById("c-role");
+    if (a && select) select.value = a.dataset.apply;
+  });
+  if (!document.documentElement.classList.contains("live")) return; // pictures and all texts are on show
+  roles.forEach(function (li) {
+    var h = li.querySelector("h2");
+    h.innerHTML = `<button type="button" aria-expanded="${li.classList.contains("on")}">${h.textContent}</button>`;
+    h.firstChild.addEventListener("click", function () {
+      roles.forEach(function (x) {
+        x.classList.toggle("on", x === li);
+        x.querySelector("button").setAttribute("aria-expanded", String(x === li));
+      });
+      canvas.dispatchEvent(new CustomEvent("pick", { detail: +li.dataset.role }));
     });
-    map.classList.toggle("has-active", !!id);
+  });
+}
+
+/* ---------- Track: a truck picture follows the road with the scroll ---------- */
+function initJourney() {
+  var sec = document.querySelector("[data-journey]");
+  if (!sec) return;
+  var ways = JSON.parse(sec.querySelector("[data-way]").textContent);
+  var map = sec.querySelector(".journey-map");
+  var truck = sec.querySelector("[data-truck]");
+  var steps = Array.prototype.slice.call(sec.querySelectorAll(".journey-step"));
+  var small = window.matchMedia("(max-width: 900px)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var place = -1, id = 0, last = 0;
+
+  function draw() {
+    var set = small.matches ? ways.tall : ways.wide;
+    var way = set.way, i = 1;
+    while (i < way.length - 1 && way[i][1] < place) i++;
+    var a = way[i - 1], b = way[i];
+    var k = Math.max(0, Math.min(1, (place - a[1]) / (b[1] - a[1] || 1)));
+    var w = map.clientWidth, h = map.clientHeight, side = (w * set.size) / 100;
+    var f = k < 0.5 ? a[2] : b[2]; // which of the 36 sides of the truck
+    truck.style.width = side + "px";
+    truck.style.transform = `translate(${(((a[0] + (b[0] - a[0]) * k) * w) / 100 - side / 2).toFixed(1)}px, ${(((a[1] + (b[1] - a[1]) * k) * h) / 100 - side / 2).toFixed(1)}px)`;
+    truck.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 20}%`;
+    steps.forEach(function (s, n) {
+      s.classList.toggle("on", still.matches || place >= set.stops[n] - 1.5);
+    });
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-office]"), function (card) {
-    card.addEventListener("mouseenter", function () { mark(card.id); });
-    card.addEventListener("focusin", function () { mark(card.id); });
-    card.addEventListener("mouseleave", function () { mark(null); });
+  function goal() {
+    var way = (small.matches ? ways.tall : ways.wide).way;
+    if (still.matches) return way[Math.round(way.length * 0.55)][1];
+    var b = map.getBoundingClientRect();
+    return Math.max(way[0][1], Math.min(way[way.length - 1][1], ((window.innerHeight * 0.56 - b.top) / b.height) * 100));
+  }
+  function frame(now) {
+    var dt = Math.min(0.1, (now - last) / 1000), to = goal();
+    last = now;
+    var next = place < 0 ? to : place + (to - place) * (1 - Math.exp(-dt * 5));
+    if (Math.abs(next - to) < 0.02) next = to;
+    if (next !== place) {
+      place = next;
+      draw();
+    }
+    id = place === to ? 0 : requestAnimationFrame(frame);
+  }
+  function wake() {
+    if (id) return;
+    last = performance.now();
+    id = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(
+    function (v) {
+      var on = v[v.length - 1].isIntersecting;
+      window[on ? "addEventListener" : "removeEventListener"]("scroll", wake, { passive: true });
+      if (!on) return;
+      sec.classList.add("near");
+      wake();
+    },
+    { rootMargin: "60% 0px" }
+  ).observe(sec);
+  window.addEventListener("resize", function () {
+    if (place >= 0) draw();
+    wake();
   });
-  Array.prototype.forEach.call(map.querySelectorAll(".map-pin"), function (pin) {
-    pin.addEventListener("mouseenter", function () { mark(pin.getAttribute("data-for")); });
-    pin.addEventListener("focus", function () { mark(pin.getAttribute("data-for")); });
-    pin.addEventListener("mouseleave", function () { mark(null); });
+}
+
+/* ---------- Offices: search or pick a branch, see the road to it, get the address ---------- */
+function initOffices() {
+  var finder = document.querySelector(".finder");
+  if (!finder) return;
+  var root = document.documentElement;
+  var slot = finder.querySelector("[data-card]");
+  var head = document.getElementById("head-office");
+  var box = finder.querySelector(".finder-map");
+  var canvas = finder.querySelector("canvas");
+  var zoom = finder.querySelector(".finder-zoom");
+  var svg = zoom.querySelector("svg");
+  var search = document.getElementById("branch-search");
+  var select = document.getElementById("branch-select");
+  var none = finder.querySelector("[data-none]");
+  var chips = Array.prototype.slice.call(finder.querySelectorAll("[data-pick]"));
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var branches = {};
+  var current = "hq";
+  // Phones: every region starts closed, so the list below the map is short.
+  var first = document.querySelector("details.region[open]");
+  if (first && window.innerWidth <= 600 && !location.hash) first.open = false;
+  var ride = 0;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-office]"), function (el) {
+    branches[el.dataset.name] = {
+      el: el,
+      map: el.dataset.map.split(",").map(Number),
+      text: (el.dataset.name + " " + el.dataset.find + " " + el.textContent).toLowerCase(),
+    };
   });
+  root.classList.add("finder-js");
+
+  /* The still map (phones, no 3D): the road is drawn from Delhi and a small truck runs along it. */
+  function drawRoute(name) {
+    cancelAnimationFrame(ride);
+    if (box.classList.contains("live")) return;
+    var b = branches[name];
+    zoom.style.transform = "";
+    svg.innerHTML = "";
+    if (!b) return;
+    var k = 0.8; // the picture is 100 wide and 80 high; places are given in percent
+    var hq = box.dataset.hq.split(",").map(Number);
+    var x0 = hq[0], y0 = hq[1] * k;
+    var x1 = b.map[0], y1 = b.map[1] * k;
+    var cx = b.map[2], cy = b.map[3] * k;
+    var unit = Math.max(zoom.clientWidth / 100, zoom.clientHeight / 80);
+    var z = Math.max(1, Math.min(4.5, 26 / Math.max(Math.hypot(x1 - x0, y1 - y0), 1)));
+    if (z > 1) {
+      // come closer, with the middle of the road in the middle of the picture
+      var lim = function (v, side) {
+        var m = (side / 2) * (1 - 1 / z); // the picture always fills the box
+        return Math.max(-m, Math.min(m, v));
+      };
+      var mx = lim(((x0 + x1) / 2 - 50) * unit, zoom.clientWidth);
+      var my = lim(((y0 + y1) / 2 - 40) * unit, zoom.clientHeight);
+      zoom.style.transform = `scale(${z.toFixed(2)}) translate(${(-mx).toFixed(1)}px, ${(-my).toFixed(1)}px)`;
+    }
+    var s = 1 / (unit * z); // one pixel on the screen
+    var d = `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`;
+    svg.innerHTML = `
+      <path d="${d}" fill="none" stroke="#62646a" stroke-width="${7 * s}" stroke-linecap="round" />
+      <path d="${d}" fill="none" stroke="#fff" stroke-width="${1.2 * s}" stroke-dasharray="${5 * s} ${5 * s}" />
+      <circle cx="${x1}" cy="${y1}" r="${8 * s}" fill="#e10a0a" stroke="#fff" stroke-width="${2.5 * s}" />
+      <g data-t><g transform="scale(${s})"><rect x="-17" y="-6" width="25" height="12" rx="1.5" fill="#b8512c" stroke="#fff" stroke-width="1" /><path d="M-13 -2.5H4M-13 2.5H4" stroke="#8f3d1f" stroke-width="1" /><rect x="9.5" y="-5.5" width="9" height="11" rx="2.5" fill="#fff" stroke="#c9c4b8" stroke-width=".6" /><rect x="14.5" y="-4" width="2.2" height="8" rx="1" fill="#26333f" /></g></g>`;
+    var road = svg.querySelector("path");
+    var truck = svg.querySelector("[data-t]");
+    var len = road.getTotalLength();
+    function put(t) {
+      var at = len * (0.05 + 0.8 * t);
+      var p = road.getPointAtLength(at), q = road.getPointAtLength(at + len * 0.02);
+      truck.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${(Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI})`);
+    }
+    if (len / s < 90) return truck.remove(); // next door to Delhi: only the pin
+    put(still.matches ? 1 : 0);
+    if (still.matches) return;
+    var t0 = performance.now();
+    ride = requestAnimationFrame(function step(now) {
+      var t = Math.min(1, Math.max(0, (now - t0 - 250) / 1900));
+      put(t * t * (3 - 2 * t));
+      if (t < 1) ride = requestAnimationFrame(step);
+    });
+  }
+
+  function card(name) {
+    slot.textContent = "";
+    if (name === "hq") {
+      slot.appendChild(head);
+    } else {
+      var a = branches[name].el.cloneNode(true);
+      a.removeAttribute("id");
+      a.insertAdjacentHTML("afterbegin", '<p class="kicker">Branch office</p>');
+      slot.appendChild(a);
+    }
+    if (still.matches || !slot.animate) return;
+    slot.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }
+
+  function pick(name, quiet) {
+    if (name !== "hq" && !branches[name]) return;
+    chips.forEach(function (c) {
+      if (c.dataset.pick === name) c.setAttribute("aria-current", "true");
+      else c.removeAttribute("aria-current");
+    });
+    select.value = name;
+    if (name === current) return;
+    current = name;
+    card(name);
+    drawRoute(name);
+    canvas.dispatchEvent(new CustomEvent("pick", { detail: name }));
+    if (quiet) return;
+    history.replaceState(null, "", name === "hq" ? location.pathname : "#" + branches[name].el.id);
+    // on tablets the map is below the buttons: bring it into view
+    if (window.innerWidth <= 900 && window.innerWidth > 600) box.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+  }
+
+  /* The names of the places come first: "pune" is the Pune branch, not Pune Street in
+     Mumbai. Only when no name fits, the addresses, people and pin codes are searched. */
+  function match(q) {
+    var places = { hq: { name: " delhi new delhi head office north india", text: (head.textContent + " 110033").toLowerCase() } };
+    Object.keys(branches).forEach(function (n) {
+      var b = branches[n];
+      places[n] = { name: ` ${n} ${b.el.querySelector("h4").textContent} ${b.el.dataset.find}`.toLowerCase(), text: b.text };
+    });
+    var all = Object.keys(places);
+    var named = all.filter(function (n) { return places[n].name.indexOf(" " + q) >= 0; });
+    return named.length ? named : all.filter(function (n) { return places[n].text.indexOf(q) >= 0; });
+  }
+  search.addEventListener("input", function () {
+    var q = search.value.trim().toLowerCase();
+    var hits = q ? match(q) : [];
+    chips.forEach(function (c) {
+      c.parentNode.hidden = !!q && hits.indexOf(c.dataset.pick) < 0;
+    });
+    Array.prototype.forEach.call(finder.querySelectorAll(".finder-group"), function (g) {
+      g.hidden = !g.querySelector("li:not([hidden])");
+    });
+    none.innerHTML = q && !hits.length ? `No branch found there. Our head office can help: <a href="tel:+91-9350154841">+91-9350154841</a>` : "";
+    if (hits.length === 1 && q.length > 2) pick(hits[0], window.innerWidth <= 900);
+  });
+  search.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var q = search.value.trim().toLowerCase();
+    var hits = q ? match(q) : [];
+    if (hits.length) pick(hits[0]);
+  });
+  select.addEventListener("change", function () {
+    pick(select.value);
+  });
+  finder.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-pick]");
+    if (!a) return;
+    e.preventDefault();
+    pick(a.dataset.pick);
+  });
+  ["pointerover", "pointerout"].forEach(function (type) {
+    finder.addEventListener(type, function (e) {
+      var a = e.target.closest("[data-pick]");
+      if (a) canvas.dispatchEvent(new CustomEvent("point", { detail: type === "pointerover" ? a.dataset.pick : null }));
+    });
+  });
+  canvas.addEventListener("choose", function (e) {
+    pick(e.detail);
+  });
+
+  /* offices.html#office-mumbai opens that branch */
+  var moved = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (type) {
+    window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+  });
+  function fromHash() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!el || !el.dataset.name) return;
+    pick(el.dataset.name, true);
+    // the browser goes to the address further down; the finder at the top shows the same one
+    [60, 250, 600].forEach(function (ms) {
+      setTimeout(function () {
+        if (!moved) window.scrollTo({ top: 0, behavior: "instant" });
+      }, ms);
+    });
+  }
+  window.addEventListener("hashchange", fromHash);
+  pick("hq", true);
+  if (document.readyState === "complete") fromHash();
+  else window.addEventListener("load", fromHash);
 }
 
 /* Start last, once every value and function above is defined. */

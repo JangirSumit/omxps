@@ -90,11 +90,14 @@ export class Kit {
     return this;
   }
   /** cell > 0 splits the result into strips along x, so off-screen parts are skipped. */
-  build(shadow = true, cell = 0) {
+  build(shadow, cell) { const g = this.pieces(shadow, cell); let r; do r = g.next(); while (!r.done); return r.value; }
+  /** build() with a pause after each mesh, for scenes made while the page is in use */
+  *pieces(shadow = true, cell = 0) {
     const o = new THREE.Group(), jobs = [];
     for (const [all, mat] of [[this.m, matte], [this.g, glass]]) {
-      const bins = new Map();
+      const bins = new Map(); let c = 0;
       for (const g of all) {
+        if (++c % 400 === 0) yield;
         let b = 0;
         if (cell) { g.computeBoundingBox(); const { min, max } = g.boundingBox; b = max.x - min.x > cell * 2 ? "long" : Math.floor((min.x + max.x) / 2 / cell); }
         bins.has(b) ? bins.get(b).push(g) : bins.set(b, [g]);
@@ -102,10 +105,14 @@ export class Kit {
       for (const l of bins.values()) jobs.push([l, mat]);
     }
     for (const [list, mat] of jobs) {
-      const mesh = new THREE.Mesh(mergeGeometries(list), mat);
+      // long lists are joined in handfuls first, so that no single step takes long
+      let some = list;
+      if (list.length > 160) { some = []; for (let i = 0; i < list.length; i += 120) { some.push(mergeGeometries(list.slice(i, i + 120))); yield; } }
+      const mesh = new THREE.Mesh(mergeGeometries(some), mat); if (some !== list) some.forEach((g) => g.dispose());
       mesh.castShadow = shadow; mesh.receiveShadow = true;
       o.add(mesh);
       list.forEach((g) => g.dispose());
+      yield;
     }
     return o;
   }

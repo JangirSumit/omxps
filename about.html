@@ -10,6 +10,8 @@
       (function (d) {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         d.classList.add("motion");
+        // room for the opening scene; js/init.js takes this off again if the device has no 3D
+        if (window.matchMedia("(min-width: 901px) and (min-height: 560px)").matches) d.classList.add("live");
         setTimeout(function () {
           if (window.OmkaraMotion && window.OmkaraMotion.started) return;
           d.classList.remove("motion");
@@ -20,9 +22,9 @@
     <title>About Us | Omkara Transport Pvt. Ltd.</title>
     <meta
       name="description"
-      content="The history of Omkara Transport Pvt. Ltd., founded by Om Prakash Jangid in 1999: an IBA approved transporter with its head office in Delhi and branches across India."
+      content="The history of Omkara Transport, founded by Om Prakash Jangid in 1999: an IBA approved transporter with its head office in Delhi and branches across India."
     />
-    <meta name="theme-color" content="#0A0A0D" />
+    <meta name="theme-color" content="#F3F1EC" />
     <link rel="canonical" href="https://www.omkaratransport.com/about.html" />
     <link rel="icon" type="image/png" sizes="32x32" href="content/web/icons/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="content/web/icons/favicon.svg" />
@@ -33,7 +35,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Omkara Transport Pvt. Ltd." />
     <meta property="og:title" content="About Us | Omkara Transport Pvt. Ltd." />
-    <meta property="og:description" content="The history of Omkara Transport Pvt. Ltd., founded by Om Prakash Jangid in 1999: an IBA approved transporter with its head office in Delhi and branches across India." />
+    <meta property="og:description" content="The history of Omkara Transport, founded by Om Prakash Jangid in 1999: an IBA approved transporter with its head office in Delhi and branches across India." />
     <meta property="og:url" content="https://www.omkaratransport.com/about.html" />
     <meta property="og:image" content="https://www.omkaratransport.com/content/web/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -76,23 +78,43 @@
     <div class="page-nav-bar"></div>
 
     <main id="main">
-      <section class="page-hero" id="index-banner" data-label="About Us">
-        <div class="page-hero-media"><picture><source type="image/avif" srcset="./content/web/hero-about.avif" /><img data-parallax="0.2" src="./content/web/hero-about.jpg" alt="" width="1440" height="581" /></picture></div>
-        <div class="wrap">
-          <nav class="crumbs" aria-label="Breadcrumb" data-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>About Us</span></nav>
-          <h1>
-            <span class="disp" data-split>About Us</span>
-            <span class="serif" data-split data-delay="0.2">the professional carriers with personal care.</span>
-          </h1>
+      <!-- One truck becomes 600: the picture pulls back with the scroll (js/mini.js, world-src/growth.js).
+           On phones, with reduced motion or without 3D: two still pictures with the same words. -->
+      <section class="story story-grow" id="index-banner" data-day data-label="About Us">
+        <div class="story-stick">
+          <canvas data-growth data-mini aria-hidden="true"></canvas>
+          <div class="wrap story-in">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>About Us</span></nav>
+            <h1>
+              <span class="disp">About Us</span>
+              <span class="serif">the professional carriers with personal care.</span>
+            </h1>
+            <p class="grow-n" aria-hidden="true"><b class="disp" data-grow-n>1</b> <span data-grow-unit>truck</span></p>
+            <div class="story-steps">
+              <div class="story-step on" data-step>
+                <picture><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/growth-1-phone.avif" /><source type="image/avif" srcset="./content/web/world/growth-1.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/growth-1-phone.jpg" /><img src="./content/web/world/growth-1.jpg" alt="Miniature: one Omkara truck on the Delhi to Mumbai road, beside a milestone marked 1999" width="1800" height="1125" fetchpriority="high" /></picture>
+                <h2 class="disp">1999: one truck</h2>
+                <p>Om Prakash Jangid bought a single truck and ran it on the Delhi to Mumbai route.</p>
+              </div>
+              <div class="story-step" data-step>
+                <h2 class="disp">Load by load</h2>
+                <p>That truck grew into a fleet running on the major routes of India, with Delhi as the headquarters.</p>
+              </div>
+              <div class="story-step" data-step>
+                <picture><source type="image/avif" media="(max-width: 900px)" srcset="./content/web/world/growth-600-phone.avif" /><source type="image/avif" srcset="./content/web/world/growth-600.avif" /><source media="(max-width: 900px)" srcset="./content/web/world/growth-600-phone.jpg" /><img src="./content/web/world/growth-600.jpg" alt="Miniature: 600 Omkara trucks side by side on their lanes, seen from above" width="1800" height="1125" loading="lazy" /></picture>
+                <h2 class="disp">Today: 600 trucks</h2>
+                <p>Every truck in this picture stands for one of ours. More than 500 people keep them moving.</p>
+              </div>
+            </div>
+            <a class="story-skip" href="#history">Skip to our history</a>
+          </div>
         </div>
       </section>
 
       <!-- History -->
-      <section class="sec sec-paper" data-label="History">
-        <svg class="curve" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path data-curve d="M0 140 C 360 0 1080 0 1440 140 Z" /></svg>
+      <section class="sec sec-paper" id="history" data-label="History">
         <div class="wrap split">
           <div class="split-copy span-l5">
-            <span class="big-year disp" aria-hidden="true" data-fade>1999</span>
             <p class="kicker" data-fade>Since 1999</p>
             <h2 class="h-lg stack"><span class="disp" data-split>History</span></h2>
             <div data-fade>
@@ -113,24 +135,20 @@
           </div>
           <div class="split-media history-media span-r6">
             <div class="frame" data-reveal>
-              <picture><source type="image/avif" srcset="./content/web/history-truck.avif" /><img data-zoom src="./content/web/history-truck.jpg" alt="Black and white photo of an Omkara truck" width="1400" height="933" loading="lazy" /></picture>
+              <picture><source type="image/avif" srcset="./content/web/history-truck-bw.avif" /><img data-zoom src="./content/web/history-truck-bw.jpg" alt="Black and white front view of an Omkara truck, with the company name painted above the cab" width="656" height="820" loading="lazy" /></picture>
             </div>
-            <figure class="mile" aria-hidden="true">
-              <div class="mile-img" data-scene="milestone"></div>
-              <figcaption>1999 · one truck, Delhi to Mumbai.</figcaption>
-            </figure>
           </div>
         </div>
       </section>
 
       <!-- About Us -->
-      <section class="sec sec-night" data-label="Who we are">
+      <section class="sec sec-sand" data-label="Who we are">
         <svg class="curve" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path data-curve d="M0 140 C 360 0 1080 0 1440 140 Z" /></svg>
         <div class="wrap">
           <div class="split">
             <div class="split-media about-media span-l5">
-              <div class="arch" data-reveal>
-                <picture><source type="image/avif" srcset="./content/web/about-us.avif" /><img data-zoom src="./content/web/about-us.jpg" alt="Omkara Transport signboard painted on the side of a company truck" width="574" height="721" loading="lazy" /></picture>
+              <div class="frame" data-reveal>
+                <picture><source type="image/avif" srcset="./content/web/about-us.avif" /><img data-zoom src="./content/web/about-us.jpg" alt="The Omkara Transport name painted on the side of a company truck" width="574" height="322" loading="lazy" /></picture>
               </div>
             </div>
             <div class="split-copy span-r6">
@@ -221,7 +239,7 @@
       </section>
 
       <!-- Leadership: Managing Director and Director -->
-      <section class="sec sec-night" aria-label="Leadership">
+      <section class="sec sec-sand" aria-label="Leadership">
         <div class="wrap split rev" data-label="From MD's Desk">
           <div class="split-copy ceo-copy">
             <p class="kicker" data-fade>Managing Director</p>
@@ -313,7 +331,7 @@
         </div>
       </section>
 
-      <section class="sec sec-red" data-label="Commitments" aria-labelledby="commitH">
+      <section class="sec sec-paper" data-label="Commitments" aria-labelledby="commitH">
         <div class="wrap">
           <h2 id="commitH" class="commit-h">
             <span class="serif">To ensure the development of the company,</span>
@@ -337,7 +355,6 @@
     <footer class="page-footer foot"></footer>
 
     <!--  Scripts-->
-    <script src="js/scenes.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/init.js"></script>
   </body>
